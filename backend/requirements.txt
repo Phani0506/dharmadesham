@@ -1,7 +1,9 @@
 fastapi
 uvicorn
 google-generativeai
+google-genai
 faiss-cpu
 numpy
 python-dotenv
 pydantic
+sentence-transformers

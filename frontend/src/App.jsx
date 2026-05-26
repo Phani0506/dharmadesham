@@ -4,6 +4,75 @@ import './App.css';
 
 const API_URL = '/api/chat'; // Proxied to backend via Vite
 
+const renderCategoryIcon = (id) => {
+  switch (id) {
+    case 'vedas':
+      return (
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="gold-glow">
+          <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z" />
+          <path d="M6 6h10" />
+          <path d="M6 10h10" />
+          <path d="M6 14h10" />
+        </svg>
+      );
+    case 'smritis':
+      return (
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="gold-glow">
+          <path d="M12 17c-2-2-4-2.5-5-1s-1.5 3.5 1.5 4.5" />
+          <path d="M12 17c-3-1-5.5-1-6.5.5s-.5 3.5 2.5 4" />
+          <path d="M12 17c2-2 4-2.5 5-1s1.5 3.5-1.5 4.5" />
+          <path d="M12 17c3-1 5.5-1 6.5.5s.5 3.5-2.5 4" />
+          <path d="M12 6c-1.5 3-3 6-3 8.5s1.5 3.5 3 4.5c1.5-1 3-2 3-4.5S13.5 9 12 6Z" fill="#fbbf24" fillOpacity="0.1" />
+          <path d="M7 14c-1.5-1.5-3-.5-3.5 1.5s1.5 3.5 3.5 3.5" />
+          <path d="M17 14c1.5-1.5 3-.5 3.5 1.5s-1.5 3.5-3.5 3.5" />
+        </svg>
+      );
+    case 'puranas':
+      return (
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="gold-glow">
+          <path d="M8 21h12a2 2 0 0 0 2-2v-2H10v2a2 2 0 0 1-2 2Z" />
+          <path d="M18 3H6a2 2 0 0 0-2 2v2h12V5a2 2 0 0 1 2-2Z" />
+          <path d="M4 7v10a4 4 0 0 0 4 4h10V5H8a4 4 0 0 0-4 4Z" />
+          <path d="M8 9h6" />
+          <path d="M8 13h6" />
+          <path d="M8 17h4" />
+        </svg>
+      );
+    case 'rishis':
+      return (
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="gold-glow">
+          <path d="M12 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" fill="#fbbf24" fillOpacity="0.1" />
+          <path d="M12 4V2" />
+          <path d="M11 2h2" />
+          <path d="M6 19c0-3.5 2.5-6 6-6s6 2.5 6 6" />
+          <path d="M9 19c.5-1.5 1.5-2 3-2s2.5.5 3 2" />
+          <path d="M8 21h8a2 2 0 0 0 2-2v-1H6v1a2 2 0 0 0 2 2Z" />
+          <path d="M10 9c0 1.5 1 3 2 3s2-1.5 2-3v-1H10v1Z" />
+        </svg>
+      );
+    case 'shastras':
+      return (
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="gold-glow">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16c0 1.1.9 2 2 2h12a2 2 0 0 0 2-2V8l-6-6Z" />
+          <path d="M14 3v5h5" />
+          <path d="M16 13H8" />
+          <path d="M16 17H8" />
+          <path d="M10 9H8" />
+        </svg>
+      );
+    case 'bhagavadpadas':
+      return (
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="gold-glow">
+          <path d="M10.5 7.5C10 5.5 8 4 6 4S2 5.5 2 7.5s2 4 4.5 4.5M6.5 12c-2.5.5-4 2-4 4s1.5 4 4 4 4.5-2 5.5-4.5M12 15.5c2 1.5 4.5 1.5 6-.5M12.5 11c2.5-2.5 4.5-3.5 6.5-1s-1.5 4.5-4.5 4.5" />
+          <path d="M16 5.5c1.5-1 3.5-1 4.5.5" />
+          <circle cx="21" cy="4" r="0.75" fill="#fbbf24" />
+        </svg>
+      );
+    default:
+      return null;
+  }
+};
+
 function App() {
   const [currentView, setCurrentView] = useState('LANDING'); // LANDING, SUBMENU, CHAT
   const [messages, setMessages] = useState([]);
@@ -20,7 +89,7 @@ function App() {
     { id: 'smritis', name: 'Smritis', disabled: false },
     { id: 'puranas', name: 'Puranas', disabled: true },
     { id: 'rishis', name: 'Rishis', disabled: true },
-    { id: 'shastrams', name: 'Shastrams', disabled: true },
+    { id: 'shastras', name: 'Shastras', disabled: true },
     { id: 'bhagavadpadas', name: 'Bhagavadpadas', disabled: true },
   ];
 
@@ -145,6 +214,21 @@ function App() {
     <div className="app-container" style={{ backgroundImage: `url(${bgImage})` }}>
       <div className="overlay"></div>
 
+      {/* Cinematic Cosmic Glowing Atmosphere */}
+      {currentView === 'LANDING' && (
+        <>
+          <div className="cosmic-glow cyan-aura"></div>
+          <div className="cosmic-glow blue-aura"></div>
+          <div className="cosmic-glow gold-bloom"></div>
+          <div className="particle p1"></div>
+          <div className="particle p2"></div>
+          <div className="particle p3"></div>
+          <div className="particle p4"></div>
+          <div className="particle p5"></div>
+          <div className="particle p6"></div>
+        </>
+      )}
+
       <header>
         <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
           <button className="menu-btn" onClick={() => setIsSidebarOpen(true)}>
@@ -187,13 +271,21 @@ function App() {
       </div>
       {isSidebarOpen && <div className="sidebar-overlay" onClick={() => setIsSidebarOpen(false)}></div>}
 
-      <div className="content-wrapper">
+      <div className={`content-wrapper ${currentView === 'SUBMENU' ? 'centered-layout' : ''}`}>
         {currentView === 'LANDING' && (
           <>
             <div className="hero">
               <h2>Ancient Wisdom, Modern Quest</h2>
+              <div className="diamond-separator">
+                <span className="line"></span>
+                <span className="diamond">♦</span>
+                <span className="diamond small">♦</span>
+                <span className="diamond">♦</span>
+                <span className="line"></span>
+              </div>
               <p>Explore the vast repository of Vedic texts.<br />Select a category to begin your journey.</p>
             </div>
+            
             <div className="category-grid">
               {categories.map((cat) => (
                 <div
@@ -201,32 +293,54 @@ function App() {
                   className={`category-card ${cat.disabled ? 'disabled' : ''}`}
                   onClick={() => handleCategoryClick(cat)}
                 >
+                  <div className="card-icon">
+                    {renderCategoryIcon(cat.id)}
+                  </div>
                   <h3>{cat.name}</h3>
                 </div>
               ))}
+            </div>
+
+            <div className="lotus-separator">
+              <span className="line"></span>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" strokeWidth="1.5">
+                <path d="M12 17c-2-2-4-2.5-5-1s-1.5 3.5 1.5 4.5M12 17c2-2 4-2.5 5-1s1.5 3.5-1.5 4.5M12 6c-1.5 3-3 6-3 8.5s1.5 3.5 3 4.5c1.5-1 3-2 3-4.5S13.5 9 12 6Z" fill="#fbbf24" fillOpacity="0.2" />
+              </svg>
+              <span className="line"></span>
             </div>
           </>
         )}
 
         {currentView === 'SUBMENU' && (
-          <div className="category-grid" style={{ maxWidth: '400px' }}>
-            <div className="category-card" onClick={() => handleTextClick('GITA')}>
-              <h3>Bhagavad Gita</h3>
-              <p style={{ fontSize: '0.9rem', color: '#94a3b8', marginTop: '0.5rem' }}>
-                The Song of God
-              </p>
-            </div>
-            <div className="category-card" onClick={() => handleTextClick('RAMAYANA')}>
-              <h3>Ramayana</h3>
-              <p style={{ fontSize: '0.9rem', color: '#94a3b8', marginTop: '0.5rem' }}>
-                The Epic of Rama
-              </p>
-            </div>
-            <div className="category-card" onClick={() => handleTextClick('MAHABHARATA')}>
-              <h3>Mahabharata</h3>
-              <p style={{ fontSize: '0.9rem', color: '#94a3b8', marginTop: '0.5rem' }}>
-                The Great Battle of Dharma
-              </p>
+          <div className="submenu-container">
+            <div className="category-grid">
+              <div className="category-card" onClick={() => handleTextClick('GITA')}>
+                <div className="card-icon">
+                  {renderCategoryIcon('bhagavadpadas')}
+                </div>
+                <div>
+                  <h3>Bhagavad Gita</h3>
+                  <p className="card-subtitle">The Song of God</p>
+                </div>
+              </div>
+              <div className="category-card" onClick={() => handleTextClick('RAMAYANA')}>
+                <div className="card-icon">
+                  {renderCategoryIcon('smritis')}
+                </div>
+                <div>
+                  <h3>Ramayana</h3>
+                  <p className="card-subtitle">The Epic of Rama</p>
+                </div>
+              </div>
+              <div className="category-card" onClick={() => handleTextClick('MAHABHARATA')}>
+                <div className="card-icon">
+                  {renderCategoryIcon('puranas')}
+                </div>
+                <div>
+                  <h3>Mahabharata</h3>
+                  <p className="card-subtitle">The Great Battle of Dharma</p>
+                </div>
+              </div>
             </div>
           </div>
         )}
