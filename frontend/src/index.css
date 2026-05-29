@@ -6,7 +6,7 @@
 
 body {
   font-family: 'Outfit', 'Inter', system-ui, -apple-system, sans-serif;
-  background-color: #050b18;
+  background: radial-gradient(circle at center, #090e1a 0%, #03060f 100%);
   color: #f8fafc;
   height: 100vh;
   width: 100vw;

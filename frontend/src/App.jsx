@@ -211,33 +211,7 @@ function App() {
   }
 
   return (
-    <div className="app-container" style={{ backgroundImage: `url(${bgImage})` }}>
-      <div className="overlay"></div>
-
-      {/* Cinematic Cosmic Glowing Atmosphere */}
-      {currentView === 'LANDING' && (
-        <>
-          <div className="cosmic-glow cyan-aura"></div>
-          <div className="cosmic-glow blue-aura"></div>
-          <div className="cosmic-glow gold-bloom"></div>
-          <div className="particle p1"></div>
-          <div className="particle p2"></div>
-          <div className="particle p3"></div>
-          <div className="particle p4"></div>
-          <div className="particle p5"></div>
-          <div className="particle p6"></div>
-        </>
-      )}
-
-      <header>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-          <button className="menu-btn" onClick={() => setIsSidebarOpen(true)}>
-            <Menu size={24} color="#e2e8f0" />
-          </button>
-          <h1 onClick={() => setCurrentView('LANDING')}>Dharmadesham</h1>
-        </div>
-      </header>
-
+    <div className="app-container">
       <div className={`history-sidebar ${isSidebarOpen ? 'open' : ''}`}>
         <div className="sidebar-header">
           <h2>Chat History</h2>
@@ -271,7 +245,35 @@ function App() {
       </div>
       {isSidebarOpen && <div className="sidebar-overlay" onClick={() => setIsSidebarOpen(false)}></div>}
 
-      <div className={`content-wrapper ${currentView === 'SUBMENU' ? 'centered-layout' : ''}`}>
+      <div 
+        className={`content-wrapper ${currentView !== 'LANDING' ? 'centered-layout' : ''}`}
+        style={{ backgroundImage: `url(${bgImage})` }}
+      >
+        <div className="overlay"></div>
+
+        <header>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+            <button className="menu-btn" onClick={() => setIsSidebarOpen(true)}>
+              <Menu size={24} color="#e2e8f0" />
+            </button>
+            <h1 onClick={() => setCurrentView('LANDING')}>Dharmadesham</h1>
+          </div>
+        </header>
+
+        {/* Cinematic Cosmic Glowing Atmosphere */}
+        {currentView === 'LANDING' && (
+          <>
+            <div className="cosmic-glow cyan-aura"></div>
+            <div className="cosmic-glow blue-aura"></div>
+            <div className="cosmic-glow gold-bloom"></div>
+            <div className="particle p1"></div>
+            <div className="particle p2"></div>
+            <div className="particle p3"></div>
+            <div className="particle p4"></div>
+            <div className="particle p5"></div>
+            <div className="particle p6"></div>
+          </>
+        )}
         {currentView === 'LANDING' && (
           <>
             <div className="hero">
