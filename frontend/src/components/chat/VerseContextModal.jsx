@@ -1,0 +1,53 @@
+import React from 'react';
+import { X } from 'lucide-react';
+
+export default function VerseContextModal({ modalData, onClose }) {
+  if (!modalData) return null;
+
+  const { citation, mode, isDemo } = modalData;
+
+  return (
+    <div className="dd-modal-backdrop" onClick={onClose}>
+      <div className="dd-modal-sheet" onClick={(e) => e.stopPropagation()}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
+          <div>
+            {isDemo && <span className="dd-demo-badge" style={{ marginBottom: 4 }}>DEMO SAMPLE</span>}
+            <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: 18 }}>
+              {mode === 'related' ? 'Related Scriptural Verses' : citation.reference || 'Scriptural Context'}
+            </h3>
+          </div>
+          <button type="button" className="dd-icon-btn" onClick={onClose} aria-label="Close modal">
+            <X size={16} />
+          </button>
+        </div>
+
+        {mode === 'context' ? (
+          <div>
+            <div className="dd-verse-box" style={{ marginTop: 4 }}>
+              <div className="dd-verse-sanskrit">{citation.sanskrit}</div>
+              <span className="dd-verse-ref">{citation.reference}</span>
+              <div className="dd-verse-translation">{citation.translation}</div>
+            </div>
+            <h4 style={{ fontFamily: 'var(--font-serif)', fontSize: 14.5, margin: '12px 0 5px' }}>
+              Historical & Philosophical Context
+            </h4>
+            <p style={{ fontSize: 12.5, lineHeight: 1.5, color: '#4d3322' }}>
+              {citation.fullContext || 'Context details will be populated from the canonical scripture database.'}
+            </p>
+          </div>
+        ) : (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+            {(citation.relatedVerses || []).map((rel, idx) => (
+              <div key={idx} className="dd-verse-box" style={{ margin: 0 }}>
+                <span className="dd-verse-ref">{rel.reference}</span>
+                {rel.sanskrit && <div className="dd-verse-sanskrit">{rel.sanskrit}</div>}
+                <div className="dd-verse-translation">{rel.translation || rel.summary}</div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+

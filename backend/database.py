@@ -1,7 +1,10 @@
+import json
 import sqlite3
 import uuid
+from pathlib import Path
 
-DB_FILE = "chats.db"
+BACKEND_DIR = Path(__file__).resolve().parent
+DB_FILE = BACKEND_DIR / "chats.db"
 
 def get_connection():
     return sqlite3.connect(DB_FILE)
@@ -34,6 +37,13 @@ def init_db():
             FOREIGN KEY (chat_id) REFERENCES chats (id)
         )
     ''')
+    
+    # Add metadata_json column for Phase 1 structured grounding metadata
+    try:
+        c.execute("ALTER TABLE messages ADD COLUMN metadata_json TEXT DEFAULT NULL")
+    except sqlite3.OperationalError:
+        pass # Column already exists
+        
     conn.commit()
     conn.close()
 
@@ -59,15 +69,22 @@ def get_messages(chat_id: str):
     conn = get_connection()
     conn.row_factory = sqlite3.Row
     c = conn.cursor()
-    c.execute("SELECT role, content, created_at FROM messages WHERE chat_id = ? ORDER BY created_at ASC", (chat_id,))
+    c.execute("SELECT role, content, metadata_json, created_at FROM messages WHERE chat_id = ? ORDER BY created_at ASC", (chat_id,))
     rows = c.fetchall()
     conn.close()
-    return [dict(row) for row in rows]
+    result = []
+    for r in rows:
+        d = dict(r)
+        raw_meta = d.pop("metadata_json", None)
+        d["metadata"] = json.loads(raw_meta) if raw_meta else None
+        result.append(d)
+    return result
 
-def add_message(chat_id: str, role: str, content: str):
+def add_message(chat_id: str, role: str, content: str, metadata: dict = None):
     conn = get_connection()
     c = conn.cursor()
-    c.execute("INSERT INTO messages (chat_id, role, content) VALUES (?, ?, ?)", (chat_id, role, content))
+    metadata_json = json.dumps(metadata) if metadata else None
+    c.execute("INSERT INTO messages (chat_id, role, content, metadata_json) VALUES (?, ?, ?, ?)", (chat_id, role, content, metadata_json))
     c.execute("UPDATE chats SET updated_at = CURRENT_TIMESTAMP WHERE id = ?", (chat_id,))
     
     if role == 'user':

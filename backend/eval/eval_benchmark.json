@@ -1,0 +1,327 @@
+[
+  {
+    "query_id": "q_01",
+    "query": "how to control the restless and unsteady mind through practice and detachment",
+    "category": "english_conceptual",
+    "target_scripture": "GITA",
+    "expected_verse_ids": ["GITA_06_035"],
+    "split": "calibration",
+    "notes": "Bhagavad Gita 6.35 on controlling the flickering mind via abhyasa and vairagya."
+  },
+  {
+    "query_id": "q_02",
+    "query": "performing prescribed duties without attachment to the results or fruits of action",
+    "category": "english_conceptual",
+    "target_scripture": "GITA",
+    "expected_verse_ids": ["GITA_02_047"],
+    "split": "calibration",
+    "notes": "Bhagavad Gita 2.47 on Nishkama Karma."
+  },
+  {
+    "query_id": "q_03",
+    "query": "marks and qualities of a sthitaprajna person who has given up all selfish desires of the mind",
+    "category": "english_conceptual",
+    "target_scripture": "GITA",
+    "expected_verse_ids": ["GITA_02_055"],
+    "split": "eval",
+    "notes": "Bhagavad Gita 2.55 on the definition of a person of steady intellect."
+  },
+  {
+    "query_id": "q_04",
+    "query": "abandoning all varieties of dharma and taking refuge in the Supreme alone",
+    "category": "english_conceptual",
+    "target_scripture": "GITA",
+    "expected_verse_ids": ["GITA_18_066"],
+    "split": "eval",
+    "notes": "Bhagavad Gita 18.66 on supreme surrender (Sharanagati)."
+  },
+  {
+    "query_id": "q_05",
+    "query": "Rama is the personification of righteousness dharma truth and virtuous conduct",
+    "category": "english_conceptual",
+    "target_scripture": "RAMAYANA",
+    "expected_verse_ids": ["RAM_03_037_013"],
+    "split": "calibration",
+    "notes": "Ramayana Aranya Kanda 37.13: Ramo vigrahavan dharmah."
+  },
+  {
+    "query_id": "q_06",
+    "query": "truth and compassion form the eternal foundation of kingdom and righteous royal duty",
+    "category": "english_conceptual",
+    "target_scripture": "RAMAYANA",
+    "expected_verse_ids": ["RAM_02_109_010"],
+    "split": "calibration",
+    "notes": "Ramayana Ayodhya Kanda 109.10: Satyam evanrsamsam ca rajavrttam sanatanam."
+  },
+  {
+    "query_id": "q_07",
+    "query": "Valmiki seeks to know who in this world is endowed with all virtues and supreme prowess",
+    "category": "english_conceptual",
+    "target_scripture": "RAMAYANA",
+    "expected_verse_ids": ["RAM_01_001_002"],
+    "split": "eval",
+    "notes": "Ramayana Bala Kanda 1.2: Questioning Narada about the ideal virtuous man."
+  },
+  {
+    "query_id": "q_08",
+    "query": "Rama enters the dense Dandaka forest to visit the hermitage of ascetics",
+    "category": "english_conceptual",
+    "target_scripture": "RAMAYANA",
+    "expected_verse_ids": ["RAM_03_001_001"],
+    "split": "eval",
+    "notes": "Ramayana Aranya Kanda 1.1: Entry into Dandakaranya."
+  },
+  {
+    "query_id": "q_09",
+    "query": "what is found here regarding dharma wealth pleasure and liberation is found elsewhere",
+    "category": "english_conceptual",
+    "target_scripture": "MAHABHARATA",
+    "expected_verse_ids": ["MBH_01_056_033"],
+    "split": "calibration",
+    "notes": "Mahabharata Adi Parva 56.33 on the four purusharthas."
+  },
+  {
+    "query_id": "q_10",
+    "query": "crying out with uplifted arms that dharma yields both wealth and pleasure yet nobody listens",
+    "category": "english_conceptual",
+    "target_scripture": "MAHABHARATA",
+    "expected_verse_ids": ["MBH_18_005_049"],
+    "split": "calibration",
+    "notes": "Mahabharata Svargarohana Parva 5.49 (Bharata Savitri)."
+  },
+  {
+    "query_id": "q_11",
+    "query": "salutations to Narayana and Nara the foremost of men and Goddess Saraswati before reciting Jaya",
+    "category": "english_conceptual",
+    "target_scripture": "MAHABHARATA",
+    "expected_verse_ids": ["MBH_01_001_001"],
+    "split": "eval",
+    "notes": "Mahabharata opening mangalacharana verse."
+  },
+  {
+    "query_id": "q_12",
+    "query": "the sages gathered at Shaunaka sacrifice question Sauti about the sacred ancient histories",
+    "category": "english_conceptual",
+    "target_scripture": "MAHABHARATA",
+    "expected_verse_ids": ["MBH_01_001_002"],
+    "split": "eval",
+    "notes": "Mahabharata Book 1 Chapter 1 Shloka 2: Brahmarshis welcome Sauti."
+  },
+  {
+    "query_id": "q_13",
+    "query": "karmany evadhikaras te ma phalesu kadacana",
+    "category": "sanskrit_iast_keyword",
+    "target_scripture": "GITA",
+    "expected_verse_ids": ["GITA_02_047"],
+    "split": "calibration",
+    "notes": "Verbatim IAST keyword search for Gita 2.47."
+  },
+  {
+    "query_id": "q_14",
+    "query": "yogasthah kuru karmani sangam tyaktva dhananjaya",
+    "category": "sanskrit_iast_keyword",
+    "target_scripture": "GITA",
+    "expected_verse_ids": ["GITA_02_048"],
+    "split": "calibration",
+    "notes": "Verbatim IAST keyword search for Gita 2.48."
+  },
+  {
+    "query_id": "q_15",
+    "query": "yada yada hi dharmasya glanir bhavati bharata",
+    "category": "sanskrit_iast_keyword",
+    "target_scripture": "GITA",
+    "expected_verse_ids": ["GITA_04_007"],
+    "split": "eval",
+    "notes": "Verbatim IAST keyword search for Gita 4.7."
+  },
+  {
+    "query_id": "q_16",
+    "query": "sarva dharman parityajya mam ekam saranam vraja",
+    "category": "sanskrit_iast_keyword",
+    "target_scripture": "GITA",
+    "expected_verse_ids": ["GITA_18_066"],
+    "split": "eval",
+    "notes": "Verbatim IAST keyword search for Gita 18.66."
+  },
+  {
+    "query_id": "q_17",
+    "query": "tapah svadhyaya niratam tapasvi vagvidam varam",
+    "category": "sanskrit_iast_keyword",
+    "target_scripture": "RAMAYANA",
+    "expected_verse_ids": ["RAM_01_001_001"],
+    "split": "calibration",
+    "notes": "Verbatim IAST keyword search for Ramayana 1.1.1."
+  },
+  {
+    "query_id": "q_18",
+    "query": "ramo vigrahavan dharmah sadhuh satyaparakramah",
+    "category": "sanskrit_iast_keyword",
+    "target_scripture": "RAMAYANA",
+    "expected_verse_ids": ["RAM_03_037_013"],
+    "split": "calibration",
+    "notes": "Verbatim IAST keyword search for Ramayana 3.37.13."
+  },
+  {
+    "query_id": "q_19",
+    "query": "satyam evanrsamsam ca rajavrttam sanatanam",
+    "category": "sanskrit_iast_keyword",
+    "target_scripture": "RAMAYANA",
+    "expected_verse_ids": ["RAM_02_109_010"],
+    "split": "eval",
+    "notes": "Verbatim IAST keyword search for Ramayana 2.109.10."
+  },
+  {
+    "query_id": "q_20",
+    "query": "konvasmin sampratam loke gunavan kashca viryavan",
+    "category": "sanskrit_iast_keyword",
+    "target_scripture": "RAMAYANA",
+    "expected_verse_ids": ["RAM_01_001_002"],
+    "split": "eval",
+    "notes": "Verbatim IAST keyword search for Ramayana 1.1.2."
+  },
+  {
+    "query_id": "q_21",
+    "query": "narayanam namaskrtya naram caiva narottamam",
+    "category": "sanskrit_iast_keyword",
+    "target_scripture": "MAHABHARATA",
+    "expected_verse_ids": ["MBH_01_001_001"],
+    "split": "calibration",
+    "notes": "Verbatim IAST keyword search for Mahabharata 1.1.1."
+  },
+  {
+    "query_id": "q_22",
+    "query": "dharme carthe ca kame ca mokse ca bharatarsabha",
+    "category": "sanskrit_iast_keyword",
+    "target_scripture": "MAHABHARATA",
+    "expected_verse_ids": ["MBH_01_056_033"],
+    "split": "calibration",
+    "notes": "Verbatim IAST keyword search for Mahabharata 1.56.33."
+  },
+  {
+    "query_id": "q_23",
+    "query": "urdhva bahur viraumy esa na ca kascic chrnoti me",
+    "category": "sanskrit_iast_keyword",
+    "target_scripture": "MAHABHARATA",
+    "expected_verse_ids": ["MBH_18_005_049"],
+    "split": "eval",
+    "notes": "Verbatim IAST keyword search for Mahabharata 18.5.49."
+  },
+  {
+    "query_id": "q_24",
+    "query": "lomaharsanaputrah sautih pauraniko naimisaranaye",
+    "category": "sanskrit_iast_keyword",
+    "target_scripture": "MAHABHARATA",
+    "expected_verse_ids": ["MBH_01_001_001"],
+    "split": "eval",
+    "notes": "Verbatim IAST keyword search for Mahabharata 1.1.1."
+  },
+  {
+    "query_id": "q_25",
+    "query": "Dhritarashtra asks Sanjaya what happened on the holy battlefield of Kurukshetra",
+    "category": "narrative_lookup",
+    "target_scripture": "GITA",
+    "expected_verse_ids": ["GITA_01_001"],
+    "split": "calibration",
+    "notes": "Narrative query for opening of Bhagavad Gita."
+  },
+  {
+    "query_id": "q_26",
+    "query": "Arjuna is overcome with grief and casts aside his bow and arrows in the chariot",
+    "category": "narrative_lookup",
+    "target_scripture": "GITA",
+    "expected_verse_ids": ["GITA_01_047"],
+    "split": "calibration",
+    "notes": "Narrative query for Arjuna Vishada Yoga conclusion."
+  },
+  {
+    "query_id": "q_27",
+    "query": "Krishna shows his supreme cosmic Vishvarupa form blazing with radiant splendour",
+    "category": "narrative_lookup",
+    "target_scripture": "GITA",
+    "expected_verse_ids": ["GITA_11_012"],
+    "split": "eval",
+    "notes": "Narrative query for Vishvarupa manifestation."
+  },
+  {
+    "query_id": "q_28",
+    "query": "Arjuna sees the entire universe with its manifold divisions resting in the body of Krishna",
+    "category": "narrative_lookup",
+    "target_scripture": "GITA",
+    "expected_verse_ids": ["GITA_11_013"],
+    "split": "eval",
+    "notes": "Narrative query for cosmic form vision."
+  },
+  {
+    "query_id": "q_29",
+    "query": "sage Narada visits the hermitage of Valmiki and describes the virtuous qualities of Rama",
+    "category": "narrative_lookup",
+    "target_scripture": "RAMAYANA",
+    "expected_verse_ids": ["RAM_01_001_001"],
+    "split": "calibration",
+    "notes": "Narrative query for opening scene of Valmiki Ramayana."
+  },
+  {
+    "query_id": "q_30",
+    "query": "Valmiki is filled with sorrow upon seeing a hunter kill one of a mating pair of krauncha birds",
+    "category": "narrative_lookup",
+    "target_scripture": "RAMAYANA",
+    "expected_verse_ids": ["RAM_01_002_014"],
+    "split": "calibration",
+    "notes": "Narrative query for birth of the shloka."
+  },
+  {
+    "query_id": "q_31",
+    "query": "Rama accompanied by Lakshmana and Sita enters the Dandaka forest",
+    "category": "narrative_lookup",
+    "target_scripture": "RAMAYANA",
+    "expected_verse_ids": ["RAM_03_001_001"],
+    "split": "eval",
+    "notes": "Narrative query for entry into Aranya Kanda."
+  },
+  {
+    "query_id": "q_32",
+    "query": "Maricha warns Ravana not to oppose Rama calling him dharma personified",
+    "category": "narrative_lookup",
+    "target_scripture": "RAMAYANA",
+    "expected_verse_ids": ["RAM_03_037_013"],
+    "split": "eval",
+    "notes": "Narrative query for Maricha's warning to Ravana."
+  },
+  {
+    "query_id": "q_33",
+    "query": "Sauti Ugrashrava arrives at the sacrifice of Shaunaka Kulapati in the Naimisha forest",
+    "category": "narrative_lookup",
+    "target_scripture": "MAHABHARATA",
+    "expected_verse_ids": ["MBH_01_001_001"],
+    "split": "calibration",
+    "notes": "Narrative query for Mahabharata narrator arrival."
+  },
+  {
+    "query_id": "q_34",
+    "query": "the rishis of Naimisharanya invite Sauti to take a seat and narrate sacred stories",
+    "category": "narrative_lookup",
+    "target_scripture": "MAHABHARATA",
+    "expected_verse_ids": ["MBH_01_001_002"],
+    "split": "calibration",
+    "notes": "Narrative query for Shaunaka's hermitage assembly."
+  },
+  {
+    "query_id": "q_35",
+    "query": "Vyasa declares the universal scope of the Mahabharata that whatever is here is found everywhere",
+    "category": "narrative_lookup",
+    "target_scripture": "MAHABHARATA",
+    "expected_verse_ids": ["MBH_01_056_033"],
+    "split": "eval",
+    "notes": "Narrative query for Mahabharata universal proclamation."
+  },
+  {
+    "query_id": "q_36",
+    "query": "Vyasa raises his arms lamenting that no one follows dharma even though it yields wealth and pleasure",
+    "category": "narrative_lookup",
+    "target_scripture": "MAHABHARATA",
+    "expected_verse_ids": ["MBH_18_005_049"],
+    "split": "eval",
+    "notes": "Narrative query for Vyasa's lament in Bharata Savitri."
+  }
+]
+

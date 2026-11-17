@@ -1,19 +1,82 @@
-* {
+:root {
+  --paper: #fff5e8;
+  --paper2: #f8e8d4;
+  --paper-card: #fff8ef;
+  --ink: #3d2114;
+  --ink-soft: #604631;
+  --muted: #806958;
+  --saffron: #d86d1c;
+  --saffron2: #f39a35;
+  --deep: #71300f;
+  --deep2: #3b1b0c;
+  --gold: #d7a45c;
+  --line: #ead4bd;
+  --line-strong: #dfC3a4;
+  --green: #397a3d;
+  --amber-bg: #fef3c7;
+  --amber-text: #92400e;
+  --shadow: 0 12px 30px rgba(107, 53, 21, 0.1);
+  --shadow-sm: 0 4px 12px rgba(105, 59, 22, 0.08);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --font-serif: Georgia, 'Playfair Display', 'Times New Roman', serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-devanagari: 'Noto Serif Devanagari', Georgia, serif;
+}
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
+html {
+  min-height: 100%;
+  background: #ead9c4;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
 body {
-  font-family: 'Outfit', 'Inter', system-ui, -apple-system, sans-serif;
-  background: radial-gradient(circle at center, #090e1a 0%, #03060f 100%);
-  color: #f8fafc;
-  height: 100vh;
-  width: 100vw;
-  overflow: hidden;
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  background:
+    radial-gradient(ellipse at 10% 0%, #fff8ef 0, transparent 38%),
+    linear-gradient(135deg, #f5e6d4, #ead2b9);
+  min-height: 100svh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
 #root {
-  height: 100%;
+  min-height: 100svh;
+  min-height: 100dvh;
   width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+img {
+  max-width: 100%;
+  display: block;
 }

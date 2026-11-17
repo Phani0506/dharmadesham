@@ -1,400 +1,281 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { ArrowRight, Send, ChevronLeft, Loader2, Menu, X, MessageSquare } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
 import './App.css';
-
-const API_URL = '/api/chat'; // Proxied to backend via Vite
-
-const renderCategoryIcon = (id) => {
-  switch (id) {
-    case 'vedas':
-      return (
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="gold-glow">
-          <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z" />
-          <path d="M6 6h10" />
-          <path d="M6 10h10" />
-          <path d="M6 14h10" />
-        </svg>
-      );
-    case 'smritis':
-      return (
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="gold-glow">
-          <path d="M12 17c-2-2-4-2.5-5-1s-1.5 3.5 1.5 4.5" />
-          <path d="M12 17c-3-1-5.5-1-6.5.5s-.5 3.5 2.5 4" />
-          <path d="M12 17c2-2 4-2.5 5-1s1.5 3.5-1.5 4.5" />
-          <path d="M12 17c3-1 5.5-1 6.5.5s.5 3.5-2.5 4" />
-          <path d="M12 6c-1.5 3-3 6-3 8.5s1.5 3.5 3 4.5c1.5-1 3-2 3-4.5S13.5 9 12 6Z" fill="#fbbf24" fillOpacity="0.1" />
-          <path d="M7 14c-1.5-1.5-3-.5-3.5 1.5s1.5 3.5 3.5 3.5" />
-          <path d="M17 14c1.5-1.5 3-.5 3.5 1.5s-1.5 3.5-3.5 3.5" />
-        </svg>
-      );
-    case 'puranas':
-      return (
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="gold-glow">
-          <path d="M8 21h12a2 2 0 0 0 2-2v-2H10v2a2 2 0 0 1-2 2Z" />
-          <path d="M18 3H6a2 2 0 0 0-2 2v2h12V5a2 2 0 0 1 2-2Z" />
-          <path d="M4 7v10a4 4 0 0 0 4 4h10V5H8a4 4 0 0 0-4 4Z" />
-          <path d="M8 9h6" />
-          <path d="M8 13h6" />
-          <path d="M8 17h4" />
-        </svg>
-      );
-    case 'rishis':
-      return (
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="gold-glow">
-          <path d="M12 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" fill="#fbbf24" fillOpacity="0.1" />
-          <path d="M12 4V2" />
-          <path d="M11 2h2" />
-          <path d="M6 19c0-3.5 2.5-6 6-6s6 2.5 6 6" />
-          <path d="M9 19c.5-1.5 1.5-2 3-2s2.5.5 3 2" />
-          <path d="M8 21h8a2 2 0 0 0 2-2v-1H6v1a2 2 0 0 0 2 2Z" />
-          <path d="M10 9c0 1.5 1 3 2 3s2-1.5 2-3v-1H10v1Z" />
-        </svg>
-      );
-    case 'shastras':
-      return (
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="gold-glow">
-          <path d="M14 2H6a2 2 0 0 0-2 2v16c0 1.1.9 2 2 2h12a2 2 0 0 0 2-2V8l-6-6Z" />
-          <path d="M14 3v5h5" />
-          <path d="M16 13H8" />
-          <path d="M16 17H8" />
-          <path d="M10 9H8" />
-        </svg>
-      );
-    case 'bhagavadpadas':
-      return (
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="gold-glow">
-          <path d="M10.5 7.5C10 5.5 8 4 6 4S2 5.5 2 7.5s2 4 4.5 4.5M6.5 12c-2.5.5-4 2-4 4s1.5 4 4 4 4.5-2 5.5-4.5M12 15.5c2 1.5 4.5 1.5 6-.5M12.5 11c2.5-2.5 4.5-3.5 6.5-1s-1.5 4.5-4.5 4.5" />
-          <path d="M16 5.5c1.5-1 3.5-1 4.5.5" />
-          <circle cx="21" cy="4" r="0.75" fill="#fbbf24" />
-        </svg>
-      );
-    default:
-      return null;
-  }
-};
+import TopBar from './components/layout/TopBar';
+import BottomNav from './components/layout/BottomNav';
+import Toast from './components/common/Toast';
+import HomeScreen from './screens/HomeScreen';
+import ChatScreen from './screens/ChatScreen';
+import KnowledgeScreen from './screens/KnowledgeScreen';
+import VerifyScreen from './screens/VerifyScreen';
+import SavedScreen from './screens/SavedScreen';
+import {
+  DEMO_CHAT_MESSAGES,
+  INITIAL_SAVED_ITEMS
+} from './data/mockData';
+import {
+  fetchChatSessions,
+  fetchChatMessages,
+  createChatSession,
+  sendChatQuery
+} from './services/api';
 
 function App() {
-  const [currentView, setCurrentView] = useState('LANDING'); // LANDING, SUBMENU, CHAT
-  const [messages, setMessages] = useState([]);
-  const [inputValue, setInputValue] = useState('');
+  const [activeScreen, setActiveScreen] = useState('home'); // 'home' | 'chat' | 'knowledge' | 'verify' | 'saved'
+  const [knowledgeSection, setKnowledgeSection] = useState('hub');
+  const [messages, setMessages] = useState(DEMO_CHAT_MESSAGES);
   const [isLoading, setIsLoading] = useState(false);
   const [chatHistory, setChatHistory] = useState([]);
   const [currentChatId, setCurrentChatId] = useState(null);
   const [currentTextType, setCurrentTextType] = useState('GITA');
-  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-  const messagesEndRef = useRef(null);
+  const [savedItems, setSavedItems] = useState(() => {
+    try {
+      const raw = localStorage.getItem('dd_saved_items');
+      return raw ? JSON.parse(raw) : INITIAL_SAVED_ITEMS;
+    } catch {
+      return INITIAL_SAVED_ITEMS;
+    }
+  });
+  const [toastMsg, setToastMsg] = useState('');
+  const toastTimerRef = useRef(null);
 
-  const categories = [
-    { id: 'vedas', name: 'Vedas', disabled: true },
-    { id: 'smritis', name: 'Smritis', disabled: false },
-    { id: 'puranas', name: 'Puranas', disabled: true },
-    { id: 'rishis', name: 'Rishis', disabled: true },
-    { id: 'shastras', name: 'Shastras', disabled: true },
-    { id: 'bhagavadpadas', name: 'Bhagavadpadas', disabled: true },
-  ];
-
-  const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  const showToast = (msg) => {
+    setToastMsg(msg);
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = setTimeout(() => setToastMsg(''), 2200);
   };
 
   useEffect(() => {
-    scrollToBottom();
-  }, [messages, isLoading]);
+    try {
+      localStorage.setItem('dd_saved_items', JSON.stringify(savedItems));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [savedItems]);
 
+  // Load existing backend chat sessions on mount (preserving GET /api/chats)
   useEffect(() => {
-    fetchChats();
+    loadBackendChats();
   }, []);
 
-  const fetchChats = async () => {
+  const loadBackendChats = async () => {
     try {
-      const res = await fetch('/api/chats');
-      if (res.ok) {
-        const data = await res.json();
-        setChatHistory(data);
+      const list = await fetchChatSessions();
+      if (Array.isArray(list)) {
+        setChatHistory(list);
       }
-    } catch (e) {
-      console.error('Failed to load chats', e);
+    } catch {
+      // Backend may be offline during frontend-only preview; keep empty list silently
     }
   };
 
-  const handleLoadChat = async (chatId) => {
+  const handleSelectChat = async (chatId) => {
     try {
-      const res = await fetch(`/api/chats/${chatId}`);
-      if (res.ok) {
-        const data = await res.json();
-        const chatInfo = chatHistory.find(c => c.id === chatId);
-        if (chatInfo && chatInfo.text_type) {
-          setCurrentTextType(chatInfo.text_type);
-        }
-        setCurrentChatId(chatId);
-        setMessages(data);
-        setCurrentView('CHAT');
-        setIsSidebarOpen(false);
+      const historyMsgs = await fetchChatMessages(chatId);
+      const chatInfo = chatHistory.find((c) => c.id === chatId);
+      if (chatInfo?.text_type) {
+        setCurrentTextType(chatInfo.text_type);
       }
-    } catch (e) {
-      console.error('Failed to load chat history', e);
+      setCurrentChatId(chatId);
+      setMessages(historyMsgs);
+      setActiveScreen('chat');
+    } catch {
+      showToast('Could not load backend chat session');
     }
   };
 
-  const handleCategoryClick = (category) => {
-    if (category.disabled) return;
-    if (category.id === 'smritis') {
-      setCurrentView('SUBMENU');
-    }
-  };
-
-  const handleTextClick = async (textType) => {
-    setIsSidebarOpen(false);
+  const handleStartNewChat = async (textType = 'GITA') => {
     setCurrentTextType(textType);
     try {
-      const res = await fetch('/api/chats', { 
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text_type: textType }),
-      });
-      if (res.ok) {
-        const data = await res.json();
-        setCurrentChatId(data.chat_id);
-        const greeting = textType === 'RAMAYANA' 
+      const data = await createChatSession(textType);
+      setCurrentChatId(data.chat_id);
+      const greeting =
+        textType === 'RAMAYANA'
           ? 'Welcome, seeker. I am an oracle of the Ramayana. How may its boundless wisdom guide you today?'
           : textType === 'MAHABHARATA'
           ? 'Jai Shri Krishna. I am here to illuminate the eternal wisdom of the Mahabharata. What seeks your heart today?'
           : 'O seeker of Truth, I am here to share the profound wisdom of the Bhagavad Gita. What queries burden your mind today?';
-        setMessages([{ role: 'bot', content: greeting }]);
-        setCurrentView('CHAT');
-        fetchChats();
-      }
-    } catch (e) {
-      console.error('Failed to start a new chat', e);
+      setMessages([
+        {
+          id: `greeting_${Date.now()}`,
+          role: 'bot',
+          content: greeting,
+          timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+          isDemo: false
+        }
+      ]);
+      setActiveScreen('chat');
+      loadBackendChats();
+    } catch {
+      // Graceful fallback if FastAPI backend is not running
+      setCurrentChatId(null);
+      setMessages(DEMO_CHAT_MESSAGES);
+      setActiveScreen('chat');
+      showToast(`Switched context to ${textType} (Demo Preview Mode)`);
     }
   };
 
-  const handleSendMessage = async (e) => {
-    e.preventDefault();
-    if (!inputValue.trim() || isLoading) return;
-
-    const query = inputValue.trim();
-    setMessages((prev) => [...prev, { role: 'user', content: query }]);
-    setInputValue('');
+  const handleSendMessage = async (query) => {
+    const userMsg = {
+      id: `user_${Date.now()}`,
+      role: 'user',
+      content: query,
+      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+    };
+    setMessages((prev) => [...prev, userMsg]);
     setIsLoading(true);
 
     try {
-      const response = await fetch(API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ query, chat_id: currentChatId, text_type: currentTextType }),
+      const botMsg = await sendChatQuery({
+        query,
+        chatId: currentChatId,
+        textType: currentTextType
       });
-
-      if (!response.ok) {
-        throw new Error('Failed to fetch response from the Oracle.');
-      }
-
-      const data = await response.json();
-      setMessages((prev) => [...prev, { role: 'bot', content: data.answer }]);
-      
-      // Refresh history to update title
-      if (messages.length <= 2) {
-        fetchChats();
-      }
-    } catch (error) {
-      setMessages((prev) => [...prev, { role: 'bot', content: 'An error occurred while consulting the ancient texts: ' + error.message }]);
+      setMessages((prev) => [...prev, botMsg]);
+      loadBackendChats();
+    } catch {
+      // Do NOT invent backend citations or verification verdicts when backend is unreachable
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: `offline_${Date.now()}`,
+          role: 'bot',
+          isDemo: true,
+          demoLabel: 'DEMO OFFLINE NOTICE — Backend Not Running',
+          content:
+            'The FastAPI backend (/api/chat) is currently offline or unreachable. Showing frontend preview mode — start the backend server on port 8005 for live RAG responses.',
+          timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        }
+      ]);
     } finally {
       setIsLoading(false);
     }
   };
 
-  let bgImage = '/bg.jpg';
-  if (currentView === 'CHAT') {
-    if (currentTextType === 'RAMAYANA') bgImage = '/1.jpg';
-    else if (currentTextType === 'MAHABHARATA') bgImage = '/2.jpg';
-    else if (currentTextType === 'GITA') bgImage = '/3.jpg';
-  }
+  const handleBookmarkItem = (item) => {
+    setSavedItems((prev) => {
+      const exists = prev.some((x) => x.id === item.id);
+      if (exists) {
+        return prev.filter((x) => x.id !== item.id);
+      }
+      return [item, ...prev];
+    });
+  };
+
+  const handleToggleMessageBookmark = (msg) => {
+    const item = {
+      id: msg.id,
+      type: msg.structured?.citation ? 'verse' : 'answer',
+      isDemo: Boolean(msg.isDemo),
+      demoLabel: msg.isDemo ? 'Sample Bookmark' : null,
+      reference: msg.structured?.citation?.reference || `Dharmadeva (${currentTextType})`,
+      sanskrit: msg.structured?.citation?.sanskrit || '',
+      translation: msg.structured?.summary || msg.content,
+      savedAt: 'Just now'
+    };
+    const alreadySaved = savedItems.some((x) => x.id === msg.id);
+    handleBookmarkItem(item);
+    showToast(alreadySaved ? 'Removed from Saved' : 'Saved to Bookmarks');
+  };
+
+  const savedIds = new Set(savedItems.map((x) => x.id));
+
+  const navigateTo = (screenId) => {
+    if (screenId === 'knowledge') {
+      setKnowledgeSection('hub');
+    }
+    setActiveScreen(screenId);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   return (
-    <div className="app-container">
-      <div className={`history-sidebar ${isSidebarOpen ? 'open' : ''}`}>
-        <div className="sidebar-header">
-          <h2>Chat History</h2>
-          <button className="close-btn" onClick={() => setIsSidebarOpen(false)}>
-            <X size={24} />
-          </button>
-        </div>
-        <div className="sidebar-content">
-          <button className="new-chat-btn" onClick={() => handleTextClick('GITA')}>
-            + New Gita Chat
-          </button>
-          <button className="new-chat-btn" onClick={() => handleTextClick('RAMAYANA')} style={{marginTop: '10px'}}>
-            + New Ramayana Chat
-          </button>
-          <button className="new-chat-btn" onClick={() => handleTextClick('MAHABHARATA')} style={{marginTop: '10px'}}>
-            + New Mahabharata Chat
-          </button>
-          <div className="history-list" style={{marginTop: '20px'}}>
-            {chatHistory.map((chat) => (
-              <div 
-                key={chat.id} 
-                className={`history-item ${chat.id === currentChatId ? 'active' : ''}`}
-                onClick={() => handleLoadChat(chat.id)}
-              >
-                <div style={{minWidth: '20px'}}><MessageSquare size={16} /></div>
-                <div className="history-title">[{chat.text_type === 'RAMAYANA' ? 'Ramayana' : chat.text_type === 'MAHABHARATA' ? 'Mahabharata' : 'Gita'}] {chat.title || 'New Chat'}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-      {isSidebarOpen && <div className="sidebar-overlay" onClick={() => setIsSidebarOpen(false)}></div>}
+    <main className="dd-shell">
+      {activeScreen !== 'chat' && (
+        <TopBar
+          onProfileClick={() => {
+            setActiveScreen('chat');
+            showToast('Use ••• in Chat to switch sessions');
+          }}
+          onNotificationsClick={() => showToast('Today’s Wisdom: Bhagavad Gita 2.50')}
+        />
+      )}
 
-      <div 
-        className={`content-wrapper ${currentView !== 'LANDING' ? 'centered-layout' : ''}`}
-        style={{ backgroundImage: `url(${bgImage})` }}
-      >
-        <div className="overlay"></div>
+      {activeScreen === 'home' && (
+        <HomeScreen
+          onOpenChat={() => navigateTo('chat')}
+          onOpenKnowledge={(sec = 'hub') => {
+            setKnowledgeSection(sec);
+            setActiveScreen('knowledge');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+          onSelectTopic={(topic) => {
+            setActiveScreen('chat');
+            handleSendMessage(topic.sampleQuestion);
+          }}
+          onBookmarkItem={handleBookmarkItem}
+          onShowToast={showToast}
+        />
+      )}
 
-        <header>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-            <button className="menu-btn" onClick={() => setIsSidebarOpen(true)}>
-              <Menu size={24} color="#e2e8f0" />
-            </button>
-            <h1 onClick={() => setCurrentView('LANDING')}>Dharmadesham</h1>
-          </div>
-        </header>
+      {activeScreen === 'chat' && (
+        <ChatScreen
+          messages={messages}
+          isLoading={isLoading}
+          currentTextType={currentTextType}
+          currentChatId={currentChatId}
+          chatHistory={chatHistory}
+          savedIds={savedIds}
+          onSelectTextType={(type) => {
+            setCurrentTextType(type);
+            showToast(`Scripture context set to ${type}`);
+          }}
+          onSendMessage={handleSendMessage}
+          onSelectChat={handleSelectChat}
+          onStartNewChat={handleStartNewChat}
+          onLoadDemoThread={() => {
+            setCurrentChatId(null);
+            setMessages(DEMO_CHAT_MESSAGES);
+            showToast('Loaded UI Reference Demo Thread (Gita 2.48)');
+          }}
+          onToggleBookmark={handleToggleMessageBookmark}
+          onBack={() => navigateTo('home')}
+          onShowToast={showToast}
+        />
+      )}
 
-        {/* Cinematic Cosmic Glowing Atmosphere */}
-        {currentView === 'LANDING' && (
-          <>
-            <div className="cosmic-glow cyan-aura"></div>
-            <div className="cosmic-glow blue-aura"></div>
-            <div className="cosmic-glow gold-bloom"></div>
-            <div className="particle p1"></div>
-            <div className="particle p2"></div>
-            <div className="particle p3"></div>
-            <div className="particle p4"></div>
-            <div className="particle p5"></div>
-            <div className="particle p6"></div>
-          </>
-        )}
-        {currentView === 'LANDING' && (
-          <>
-            <div className="hero">
-              <h2>Ancient Wisdom, Modern Quest</h2>
-              <div className="diamond-separator">
-                <span className="line"></span>
-                <span className="diamond">♦</span>
-                <span className="diamond small">♦</span>
-                <span className="diamond">♦</span>
-                <span className="line"></span>
-              </div>
-              <p>Explore the vast repository of Vedic texts.<br />Select a category to begin your journey.</p>
-            </div>
-            
-            <div className="category-grid">
-              {categories.map((cat) => (
-                <div
-                  key={cat.id}
-                  className={`category-card ${cat.disabled ? 'disabled' : ''}`}
-                  onClick={() => handleCategoryClick(cat)}
-                >
-                  <div className="card-icon">
-                    {renderCategoryIcon(cat.id)}
-                  </div>
-                  <h3>{cat.name}</h3>
-                </div>
-              ))}
-            </div>
+      {activeScreen === 'knowledge' && (
+        <KnowledgeScreen
+          key={knowledgeSection}
+          initialSection={knowledgeSection}
+          onOpenVerify={() => navigateTo('verify')}
+          onStartScriptureChat={(scriptureId) => {
+            handleStartNewChat(scriptureId);
+          }}
+          onBookmarkItem={handleBookmarkItem}
+          onShowToast={showToast}
+        />
+      )}
 
-            <div className="lotus-separator">
-              <span className="line"></span>
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" strokeWidth="1.5">
-                <path d="M12 17c-2-2-4-2.5-5-1s-1.5 3.5 1.5 4.5M12 17c2-2 4-2.5 5-1s1.5 3.5-1.5 4.5M12 6c-1.5 3-3 6-3 8.5s1.5 3.5 3 4.5c1.5-1 3-2 3-4.5S13.5 9 12 6Z" fill="#fbbf24" fillOpacity="0.2" />
-              </svg>
-              <span className="line"></span>
-            </div>
-          </>
-        )}
+      {activeScreen === 'verify' && (
+        <VerifyScreen
+          onBack={() => navigateTo('knowledge')}
+          onBookmarkItem={handleBookmarkItem}
+          onShowToast={showToast}
+        />
+      )}
 
-        {currentView === 'SUBMENU' && (
-          <div className="submenu-container">
-            <div className="category-grid">
-              <div className="category-card" onClick={() => handleTextClick('GITA')}>
-                <div className="card-icon">
-                  {renderCategoryIcon('bhagavadpadas')}
-                </div>
-                <div>
-                  <h3>Bhagavad Gita</h3>
-                  <p className="card-subtitle">The Song of God</p>
-                </div>
-              </div>
-              <div className="category-card" onClick={() => handleTextClick('RAMAYANA')}>
-                <div className="card-icon">
-                  {renderCategoryIcon('smritis')}
-                </div>
-                <div>
-                  <h3>Ramayana</h3>
-                  <p className="card-subtitle">The Epic of Rama</p>
-                </div>
-              </div>
-              <div className="category-card" onClick={() => handleTextClick('MAHABHARATA')}>
-                <div className="card-icon">
-                  {renderCategoryIcon('puranas')}
-                </div>
-                <div>
-                  <h3>Mahabharata</h3>
-                  <p className="card-subtitle">The Great Battle of Dharma</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
+      {activeScreen === 'saved' && (
+        <SavedScreen
+          savedItems={savedItems}
+          onRemoveSaved={(id) => {
+            setSavedItems((prev) => prev.filter((x) => x.id !== id));
+            showToast('Removed item from Saved');
+          }}
+        />
+      )}
 
-        {currentView === 'CHAT' && (
-          <div className="chat-container">
-            <div className="chat-header">
-              <button className="back-btn" onClick={() => setCurrentView('SUBMENU')}>
-                <ChevronLeft size={20} />
-                <span>Back to Smritis</span>
-              </button>
-              <h2>{currentTextType === 'RAMAYANA' ? 'Ramayana' : currentTextType === 'MAHABHARATA' ? 'Mahabharata' : 'Bhagavad Gita'}</h2>
-              <div style={{ width: 40 }}></div> {/* Spacer */}
-            </div>
-
-            <div className="chat-messages">
-              {messages.map((msg, index) => (
-                <div key={index} className={`message ${msg.role}`}>
-                  <div className="message-bubble">
-                    <div className="bot-response">{msg.content}</div>
-                  </div>
-                </div>
-              ))}
-              {isLoading && (
-                <div className="message bot">
-                  <div className="message-bubble" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                    <Loader2 size={18} className="animate-spin" />
-                    <span>Consulting the texts...</span>
-                  </div>
-                </div>
-              )}
-              <div ref={messagesEndRef} />
-            </div>
-
-            <form className="chat-input" onSubmit={handleSendMessage}>
-              <div className="input-wrapper">
-                <input
-                  type="text"
-                  placeholder="Ask a question..."
-                  value={inputValue}
-                  onChange={(e) => setInputValue(e.target.value)}
-                  disabled={isLoading}
-                />
-                <button type="submit" className="send-btn" disabled={!inputValue.trim() || isLoading}>
-                  <Send size={20} />
-                </button>
-              </div>
-            </form>
-          </div>
-        )}
-      </div>
-    </div>
+      <BottomNav activeScreen={activeScreen} onNavigate={navigateTo} />
+      <Toast message={toastMsg} />
+    </main>
   );
 }
 

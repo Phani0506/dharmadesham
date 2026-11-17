@@ -55,9 +55,9 @@ You need two terminal windows to run both the backend API and the frontend UI.
 ```bash
 cd backend
 .\venv\Scripts\activate
-uvicorn main:app --host 0.0.0.0 --reload
+uvicorn main:app --host 0.0.0.0 --port 8005 --reload
 ```
-*The API will run at `http://localhost:8000` (and `0.0.0.0:8000` for your local network).*
+*The API will run at `http://localhost:8005` (and `0.0.0.0:8005` for your local network).*
 
 ### Terminal 2: Start the Frontend (React/Vite)
 ```bash

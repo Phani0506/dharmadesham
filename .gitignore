@@ -16,7 +16,17 @@ ramayana_meta.pkl
 mahabharata.index
 mahabharata_meta.pkl
 chats.db
+scriptures.db
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+backend/indexes/
+backend/logs/
 
 # IDEs
 .vscode/
 .idea/
+
+# Backups
+_archive_backup/
