@@ -164,3 +164,68 @@ This log tracks sequential execution, exact commands, outputs, verification test
 | **Test 9** | `test_test9_citation_validation_no_fallback` | `rag_service.py` | **PASSED** | Invalid/fabricated verse ID from LLM results in `primary_citation = None`; zero fallback to `candidates[0]`. |
 | **Test 10** | `test_test10_scripture_scope_and_legacy_chat_history` | `main.py`, `database.py` | **PASSED** | Strict scripture scoping verified; legacy chat records with NULL `metadata_json` load without error. |
 | **Test 11** | `test_backup_wal_safety_and_reference_scan` | `_archive_backup/` | **PASSED** | WAL-safe SQLite backup verified (`PRAGMA integrity_check == ok`); orphan reference scan verified complete. |
+
+---
+
+## Phase 1.5 — Stabilization Summary
+
+**Execution Date:** 2026-11-26  
+**Status:** `COMPLETE`
+
+### A. Fixes Implemented
+1. **Frontend/Backend Field Alignment (`frontend/src/services/api.js`, `frontend/src/components/chat/StructuredBotMessage.jsx`, `frontend/src/components/chat/VerseContextModal.jsx`):**
+   - Centralized normalization in `adaptBackendMessage()` to map backend `key_learnings` → `applicationSteps` (*"How to apply this today:"*), `primary_citation.source_reference` → `citation.reference`, and `evidence_status` / `status` → `groundingStatus`.
+   - Unwrapped persisted `metadata` objects from `GET /api/chats/{chat_id}` so reloaded Phase 1 chats retain citations, practical guidance, and grounding badges while legacy messages (`metadata: null`) continue rendering cleanly.
+   - Mapped `all_citations` (excluding primary) into `relatedVerses` and added status-specific badge styling (`Supported`, `Limited Evidence`, `Insufficient Evidence`).
+2. **Multi-Turn `chat_id` Persistence (`frontend/src/App.jsx`, `frontend/src/services/api.js`):**
+   - Preserved `chat_id` returned by `POST /api/chat` in `adaptBackendMessage()` (`chatId`) and immediately synced `currentChatId` + `currentChatIdRef` in `App.jsx` so Turn 2 follow-ups reuse the exact same conversation ID instead of creating duplicate empty chats.
+   - Reset `currentChatId` when switching active scripture (`GITA` / `RAMAYANA` / `MAHABHARATA`) to prevent cross-scripture history mixing.
+3. **FTS5 BM25 Query Formulation (`backend/retriever.py`):**
+   - Preserved baseline benchmark at `backend/eval/benchmark_report_phase1_baseline.json`.
+   - Diagnosed root cause of 5.56% sparse Recall@5: `retrieve_sparse()` joined all raw tokens (including English stopwords and punctuation) with `AND`, causing 34/36 queries to return zero results.
+   - Implemented `build_fts5_query()` with English stopword & scripture-boilerplate filtering, possessive/punctuation normalization, safe FTS5 quoting/escaping, exact dotted citation reference preservation (`2.47`, `6.10`), quoted phrase extraction, Devanagari/IAST preservation, and explicit `OR`-based BM25 ranking (`ORDER BY score ASC`) under strict `v.scripture = ?` scoping.
+4. **Primary Citation Relevance Validation & CWD-Independent `.env` Loading (`backend/rag_service.py`):**
+   - Added `primary_verse_id` to `GeminiGroundedOutput` and implemented `validate_and_select_citations()` with deterministic relevance scoring (`_score_citation_relevance`) against query + central claim + explicit answer citations, strict candidate-subset & canonical DB scripture-scope checks, and a minimum relevance gate (`primary_citation = None` if ungrounded).
+   - Removed the offline `candidates[0]` citation fallback when Gemini is unavailable (`primary_citation = None`, `status = "limited_evidence"`).
+   - Tightened `has_strong_sparse` in Evidence Gate (`fts_rank <= 3 and fts_bm25 < -5.0`) and made `.env` loading CWD-independent (`load_dotenv(BACKEND_DIR / ".env")`).
+
+### B. Retrieval Benchmark (Before vs. After — Preserved 36-Query `eval_benchmark.json`)
+
+#### Overall (All 36 Queries)
+| Method | Hit@1 (Before → After) | Recall@5 (Before → After) | Recall@10 (Before → After) | MRR (Before → After) |
+|---|---:|---:|---:|---:|
+| **Sparse BM25** | 5.56% → **44.44%** | 5.56% → **52.78%** | 5.56% → **52.78%** | 0.0556 → **0.4745** |
+| **Dense Only** | 27.78% → 27.78% | 38.89% → 38.89% | 38.89% → 38.89% | 0.3181 → 0.3181 |
+| **Hybrid RRF ($k=60$)** | 30.56% → **38.89%** | 41.67% → **47.22%** | 41.67% → **55.56%** | 0.3458 → **0.4361** |
+
+#### Calibration Split (18 Queries) vs. Held-Out Eval Split (18 Queries)
+| Method & Split | Hit@1 (Before → After) | Recall@5 (Before → After) | Recall@10 (Before → After) | MRR (Before → After) |
+|---|---:|---:|---:|---:|
+| Sparse BM25 — **Calibration** | 5.56% → **50.00%** | 5.56% → **61.11%** | 5.56% → **61.11%** | 0.0556 → **0.5417** |
+| Sparse BM25 — **Held-Out Eval** | 5.56% → **38.89%** | 5.56% → **44.44%** | 5.56% → **44.44%** | 0.0556 → **0.4074** |
+| Dense Only — **Calibration** | 22.22% → 22.22% | 38.89% → 38.89% | 38.89% → 38.89% | 0.2917 → 0.2917 |
+| Dense Only — **Held-Out Eval** | 33.33% → 33.33% | 38.89% → 38.89% | 38.89% → 38.89% | 0.3444 → 0.3444 |
+| Hybrid RRF — **Calibration** | 27.78% → **38.89%** | 44.44% → **50.00%** | 44.44% → **61.11%** | 0.3472 → **0.4477** |
+| Hybrid RRF — **Held-Out Eval** | 33.33% → **38.89%** | 38.89% → **44.44%** | 38.89% → **50.00%** | 0.3444 → **0.4246** |
+
+### C. Test Results
+- **Existing Phase 1 Acceptance Tests:** 11 / 11 PASSED
+- **New Phase 1.5 Regression Tests (`tests/test_phase15_stabilization.py`):** 5 / 5 PASSED
+- **Total Backend Tests Executed:** **16 / 16 PASSED** (`pytest backend/tests/ -v`)
+- **Frontend Lint (`npm run lint`):** PASSED (0 errors, 0 warnings)
+- **Frontend Production Build (`npm run build`):** PASSED (`vite build` succeeded in 2.79s)
+- **Live Integration Tests:** Verified all 10 scenarios (new Gita chat, multi-turn `"Explain that further."` with same `chat_id`, Ramayana-scoped `supported`, Mahabharata-scoped `MBH_01_056_033`, out-of-scope abstention, greeting bypass, legacy chat history, persisted structured history, primary/secondary citations, and grounding badge/key learnings via real FastAPI + Gemini + `adaptBackendMessage()`).
+
+### D. Remaining Limitations
+- Visual Chrome DevTools browser rendering could not be automated in this session because Chrome remote debugging is not enabled on the host; frontend adapter normalization, ESLint, and Vite production build were verified directly instead.
+- Bhagavad Gita remains `word_gloss_only` (`limited_evidence`) and Mahabharata remains predominantly `sanskrit_only` (73,728 of 73,821) pending Phase 2 verified prose translations.
+- Shukla Yajur Veda remains intentionally blocked pending verified provenance.
+
+### E. Final Status
+`COMPLETE`
+
+### F. Final API Scripture Scope Safeguard (Pre-Phase 2)
+- **Backend Validation (`backend/database.py`, `backend/main.py`):** Added `database.get_chat(chat_id)` and enforced conversation-level scripture scope validation in `POST /api/chat`. Sending a mismatched `text_type` to an existing `chat_id` now returns **HTTP 409 Conflict** before any write, preserving chat history and original `text_type` untouched. Fresh conversations (`chat_id=None`) continue creating chats for any supported scripture.
+- **Frontend Graceful Error Handling (`frontend/src/services/api.js`, `frontend/src/App.jsx`):** Parsed backend `detail` and HTTP `status` on non-OK responses so HTTP `409` / `400` errors display a clear toast and roll back the optimistic user bubble instead of showing an offline notice.
+- **Regression Tests Added (`backend/tests/test_phase15_stabilization.py`):** 4 new tests covering same-scope acceptance, Gita→Ramayana rejection (409), Ramayana→Mahabharata rejection (409), history & scope immutability, and fresh conversation creation for all 3 scriptures.
+- **Total Backend Tests:** **20 / 20 PASSED** (`pytest backend/tests/ -v`). Frontend `npm run lint` (0 errors) and `npm run build` passed.

@@ -65,6 +65,15 @@ def get_chats():
     conn.close()
     return [dict(row) for row in rows]
 
+def get_chat(chat_id: str):
+    conn = get_connection()
+    conn.row_factory = sqlite3.Row
+    c = conn.cursor()
+    c.execute("SELECT id, title, text_type, created_at, updated_at FROM chats WHERE id = ?", (chat_id,))
+    row = c.fetchone()
+    conn.close()
+    return dict(row) if row else None
+
 def get_messages(chat_id: str):
     conn = get_connection()
     conn.row_factory = sqlite3.Row

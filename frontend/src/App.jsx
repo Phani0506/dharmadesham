@@ -26,7 +26,13 @@ function App() {
   const [isLoading, setIsLoading] = useState(false);
   const [chatHistory, setChatHistory] = useState([]);
   const [currentChatId, setCurrentChatId] = useState(null);
+  const currentChatIdRef = useRef(null);
   const [currentTextType, setCurrentTextType] = useState('GITA');
+
+  const updateCurrentChatId = (id) => {
+    currentChatIdRef.current = id;
+    setCurrentChatId(id);
+  };
   const [savedItems, setSavedItems] = useState(() => {
     try {
       const raw = localStorage.getItem('dd_saved_items');
@@ -75,7 +81,7 @@ function App() {
       if (chatInfo?.text_type) {
         setCurrentTextType(chatInfo.text_type);
       }
-      setCurrentChatId(chatId);
+      updateCurrentChatId(chatId);
       setMessages(historyMsgs);
       setActiveScreen('chat');
     } catch {
@@ -87,7 +93,7 @@ function App() {
     setCurrentTextType(textType);
     try {
       const data = await createChatSession(textType);
-      setCurrentChatId(data.chat_id);
+      updateCurrentChatId(data.chat_id);
       const greeting =
         textType === 'RAMAYANA'
           ? 'Welcome, seeker. I am an oracle of the Ramayana. How may its boundless wisdom guide you today?'
@@ -107,7 +113,7 @@ function App() {
       loadBackendChats();
     } catch {
       // Graceful fallback if FastAPI backend is not running
-      setCurrentChatId(null);
+      updateCurrentChatId(null);
       setMessages(DEMO_CHAT_MESSAGES);
       setActiveScreen('chat');
       showToast(`Switched context to ${textType} (Demo Preview Mode)`);
@@ -115,6 +121,7 @@ function App() {
   };
 
   const handleSendMessage = async (query) => {
+    const activeChatId = currentChatIdRef.current;
     const userMsg = {
       id: `user_${Date.now()}`,
       role: 'user',
@@ -127,25 +134,35 @@ function App() {
     try {
       const botMsg = await sendChatQuery({
         query,
-        chatId: currentChatId,
+        chatId: activeChatId,
         textType: currentTextType
       });
+      // Persist backend-assigned chat_id immediately for subsequent multi-turn messages
+      if (botMsg?.chatId && botMsg.chatId !== currentChatIdRef.current) {
+        updateCurrentChatId(botMsg.chatId);
+      }
       setMessages((prev) => [...prev, botMsg]);
       loadBackendChats();
-    } catch {
-      // Do NOT invent backend citations or verification verdicts when backend is unreachable
-      setMessages((prev) => [
-        ...prev,
-        {
-          id: `offline_${Date.now()}`,
-          role: 'bot',
-          isDemo: true,
-          demoLabel: 'DEMO OFFLINE NOTICE — Backend Not Running',
-          content:
-            'The FastAPI backend (/api/chat) is currently offline or unreachable. Showing frontend preview mode — start the backend server on port 8005 for live RAG responses.',
-          timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-        }
-      ]);
+    } catch (err) {
+      if (err?.status === 409 || err?.status === 400) {
+        // Gracefully handle API scope conflict or validation error without faking offline status
+        setMessages((prev) => prev.filter((m) => m.id !== userMsg.id));
+        showToast(err.detail || 'Scripture scope mismatch — please start a new conversation.');
+      } else {
+        // Do NOT invent backend citations or verification verdicts when backend is unreachable
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: `offline_${Date.now()}`,
+            role: 'bot',
+            isDemo: true,
+            demoLabel: 'DEMO OFFLINE NOTICE — Backend Not Running',
+            content:
+              'The FastAPI backend (/api/chat) is currently offline or unreachable. Showing frontend preview mode — start the backend server on port 8005 for live RAG responses.',
+            timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+          }
+        ]);
+      }
     } finally {
       setIsLoading(false);
     }
@@ -225,14 +242,17 @@ function App() {
           chatHistory={chatHistory}
           savedIds={savedIds}
           onSelectTextType={(type) => {
-            setCurrentTextType(type);
-            showToast(`Scripture context set to ${type}`);
+            if (type !== currentTextType) {
+              setCurrentTextType(type);
+              updateCurrentChatId(null);
+              showToast(`Scripture context set to ${type} (new session)`);
+            }
           }}
           onSendMessage={handleSendMessage}
           onSelectChat={handleSelectChat}
           onStartNewChat={handleStartNewChat}
           onLoadDemoThread={() => {
-            setCurrentChatId(null);
+            updateCurrentChatId(null);
             setMessages(DEMO_CHAT_MESSAGES);
             showToast('Loaded UI Reference Demo Thread (Gita 2.48)');
           }}

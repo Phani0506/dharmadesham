@@ -5,6 +5,7 @@ via Reciprocal Rank Fusion (RRF, k=60) with strict scripture scoping.
 """
 
 import os
+import re
 import sqlite3
 import numpy as np
 import faiss
@@ -18,6 +19,30 @@ from corpus_schema import DEFAULT_DB_PATH, to_ascii_iast, normalize_devanagari
 BACKEND_DIR = Path(__file__).resolve().parent
 INDEXES_DIR = BACKEND_DIR / "indexes"
 INDEXES_DIR.mkdir(exist_ok=True)
+
+ENGLISH_STOPWORDS = frozenset({
+    "a", "an", "the", "and", "or", "but", "if", "in", "on", "at", "to", "for",
+    "of", "with", "by", "from", "as", "is", "are", "was", "were", "be", "been",
+    "being", "have", "has", "had", "do", "does", "did", "will", "would", "could",
+    "should", "may", "might", "can", "what", "which", "who", "whom", "whose",
+    "when", "where", "why", "how", "this", "that", "these", "those", "it", "its",
+    "he", "she", "they", "them", "their", "his", "her", "him", "one", "all",
+    "any", "some", "no", "not", "only", "very", "just", "about", "into", "through",
+    "during", "before", "after", "above", "below", "between", "out", "off", "over",
+    "under", "again", "further", "then", "once", "here", "there", "up", "down",
+    "more", "most", "other", "such", "than", "too", "so", "say", "says", "said",
+    "tell", "explain", "describe", "mean", "means", "context", "upon", "unto",
+    "yet", "also", "like", "give", "gives", "given", "make", "makes", "made",
+    "without", "within", "towards", "toward", "against", "among", "around",
+    "whether", "while", "because", "although", "though", "since", "until",
+    # Scripture-scoping boilerplate (already enforced via WHERE v.scripture = ?)
+    "bhagavad", "gita", "ramayana", "mahabharata", "shloka", "verse", "verses",
+    "chapter", "sarga", "kanda", "book", "parva", "scripture", "scriptures",
+})
+
+CITATION_REF_RE = re.compile(r"\b\d{1,2}\.\d{1,3}(?:\.\d{1,3})?\b")
+QUOTED_PHRASE_RE = re.compile(r'"([^"]+)"')
+TOKEN_SPLIT_RE = re.compile(r"[^\w\u0900-\u097FāīūṛṝḷḹēōṃḥñṅṇṭḍśṣĀĪŪṚṜḶḸĒŌṂḤÑṄṆṬḌŚṢ\.]+")
 
 class RetrievedCandidate(BaseModel):
     id: str
@@ -121,37 +146,103 @@ class HybridRetriever:
         else:
             self.build_dense_index(scripture)
 
+    @staticmethod
+    def _escape_fts_term(term: str) -> str:
+        """Safely quote and escape a term for FTS5 MATCH syntax."""
+        safe = term.replace('"', '""').strip()
+        return f'"{safe}"' if safe else ""
+
+    def build_fts5_query(self, query: str) -> str:
+        """
+        Builds a safe, robust, OR-based FTS5 MATCH expression:
+        - Preserves exact quoted phrases and dotted verse citations (e.g. 2.47, 6.10).
+        - Strips English stopwords and punctuation while preserving Devanagari & IAST tokens.
+        - Expands each meaningful token with its normalized Devanagari and ASCII-folded IAST forms.
+        - Deduplicates terms and combines with explicit OR so BM25 ranks by term overlap.
+        - Returns empty string if no searchable terms remain.
+        """
+        if not query or not query.strip():
+            return ""
+
+        clauses: list[str] = []
+        seen_terms: set[str] = set()
+
+        # 1. Extract explicit quoted phrases first
+        for phrase in QUOTED_PHRASE_RE.findall(query):
+            cleaned_phrase = " ".join(phrase.strip().split())
+            if cleaned_phrase and cleaned_phrase.lower() not in seen_terms:
+                seen_terms.add(cleaned_phrase.lower())
+                escaped = self._escape_fts_term(cleaned_phrase)
+                if escaped:
+                    clauses.append(escaped)
+
+        # 2. Extract exact citation references (e.g. 2.47, 6.10, 1.1.1)
+        for ref in CITATION_REF_RE.findall(query):
+            if ref not in seen_terms:
+                seen_terms.add(ref)
+                escaped = self._escape_fts_term(ref)
+                if escaped:
+                    clauses.append(escaped)
+
+        # 3. Extract meaningful word tokens (strip possessives like Arjuna's -> Arjuna)
+        stripped = re.sub(r"['’]s\b", "", query)
+        raw_tokens = TOKEN_SPLIT_RE.split(stripped)
+
+        for raw in raw_tokens:
+            tok = raw.strip("._-")
+            if not tok:
+                continue
+
+            # Skip pure citations already added above
+            if CITATION_REF_RE.fullmatch(tok):
+                continue
+
+            has_devanagari = any("\u0900" <= ch <= "\u097F" for ch in tok)
+            has_iast = any(ch in "āīūṛṝḷḹēōṃḥñṅṇṭḍśṣ" for ch in tok.lower())
+
+            # Filter English stopwords only for plain ASCII tokens
+            if not has_devanagari and not has_iast:
+                low = tok.lower()
+                if low in ENGLISH_STOPWORDS or len(low) <= 1:
+                    continue
+
+            variants: list[str] = []
+            for cand in (tok, to_ascii_iast(tok), normalize_devanagari(tok)):
+                c = cand.strip("._-")
+                if not c:
+                    continue
+                key = c.lower()
+                if key not in seen_terms:
+                    seen_terms.add(key)
+                    escaped = self._escape_fts_term(c)
+                    if escaped:
+                        variants.append(escaped)
+
+            if variants:
+                clauses.extend(variants)
+
+        if not clauses:
+            return ""
+
+        return " OR ".join(clauses)
+
     def retrieve_sparse(self, query: str, scripture: str, top_k: int = 50) -> list[tuple[str, float, int]]:
         """
         Executes sparse FTS5 query with weighted BM25 ranking.
+        SQLite FTS5 bm25() returns more negative numbers for better matches,
+        so ORDER BY score ASC places the highest-relevance match at rank 1.
         Returns list of (verse_id, bm25_score, rank).
         """
+        fts_match_expr = self.build_fts5_query(query)
+        if not fts_match_expr:
+            return []
+
         conn = sqlite3.connect(self.db_path)
         c = conn.cursor()
-        
-        # Clean query of special FTS syntax chars except quotes
-        clean_q = query.replace('(', ' ').replace(')', ' ').replace(':', ' ').replace('^', ' ').replace('*', ' ')
-        tokens = [t.strip() for t in clean_q.split() if t.strip()]
-        if not tokens:
-            conn.close()
-            return []
-            
-        # Build query searching both verbatim tokens and ascii-folded tokens
-        expanded_clauses = []
-        for t in tokens:
-            ascii_t = to_ascii_iast(t)
-            dev_t = normalize_devanagari(t)
-            clause_parts = [f'"{t}"']
-            if ascii_t and ascii_t != t:
-                clause_parts.append(f'"{ascii_t}"')
-            if dev_t and dev_t != t:
-                clause_parts.append(f'"{dev_t}"')
-            expanded_clauses.append(" OR ".join(clause_parts))
-            
-        fts_match_expr = " AND ".join(f"({c})" for c in expanded_clauses)
-        
-        # Weighted BM25 across columns
-        # (id:0, scripture:0, source_reference:2.5, sanskrit:2.5, sanskrit_norm:2.0, transliteration:2.0, transliteration_ascii:1.8, word_meaning:1.5, translation:2.0)
+
+        # Weighted BM25 across columns:
+        # (id:0, scripture:0, source_reference:2.5, sanskrit:2.5, sanskrit_norm:2.0,
+        #  transliteration:2.0, transliteration_ascii:1.8, word_meaning:1.5, translation:2.0)
         try:
             sql = """
                 SELECT v.id, bm25(verses_fts, 0.0, 0.0, 2.5, 2.5, 2.0, 2.0, 1.8, 1.5, 2.0) as score
@@ -163,17 +254,8 @@ class HybridRetriever:
             """
             rows = c.execute(sql, (fts_match_expr, scripture, top_k)).fetchall()
         except sqlite3.OperationalError:
-            # Fallback to simple phrase match
-            sql = """
-                SELECT v.id, bm25(verses_fts) as score
-                FROM verses_fts
-                JOIN verses v ON verses_fts.rowid = v.rowid
-                WHERE verses_fts MATCH ? AND v.scripture = ?
-                ORDER BY score ASC
-                LIMIT ?
-            """
-            rows = c.execute(sql, (f'"{query}"', scripture, top_k)).fetchall()
-            
+            rows = []
+
         conn.close()
         return [(r[0], float(r[1]), idx + 1) for idx, r in enumerate(rows)]
 

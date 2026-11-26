@@ -16,45 +16,99 @@ const CHATS_URL = '/api/chats';
 const CHAT_QUERY_URL = '/api/chat';
 
 /**
+ * Normalize a single citation object from either backend Phase-1 schema
+ * (`source_reference`) or frontend/legacy schema (`reference`).
+ */
+function normalizeCitation(rawCitation, fallbackFullContext = '', relatedVerses = []) {
+  if (!rawCitation) return null;
+  return {
+    id: rawCitation.id || null,
+    scripture: rawCitation.scripture || null,
+    sanskrit: rawCitation.sanskrit || '',
+    transliteration: rawCitation.transliteration || '',
+    reference: rawCitation.source_reference || rawCitation.reference || '',
+    translation: rawCitation.translation || '',
+    sourceStatus: rawCitation.source_status || null,
+    translationStatus: rawCitation.translation_status || null,
+    dataStatus: rawCitation.data_status || null,
+    fullContext: rawCitation.full_context || rawCitation.commentary || fallbackFullContext || '',
+    relatedVerses
+  };
+}
+
+/**
  * Normalizes a backend chat message or response into the frontend display model
  * without fabricating any citation validity or grounding status.
+ * Supports:
+ * - Direct POST /api/chat Phase-1 responses (top-level fields)
+ * - Persisted GET /api/chats/{chat_id} Phase-1 messages (nested `metadata`)
+ * - Legacy GET /api/chats/{chat_id} messages (`metadata === null`)
  */
 export function adaptBackendMessage(rawMsg, index = 0) {
   if (!rawMsg) return null;
 
+  // Unwrap persisted Phase-1 metadata if present (GET /api/chats/{chat_id})
+  const meta = rawMsg.metadata && typeof rawMsg.metadata === 'object' ? rawMsg.metadata : null;
+  const payload = meta ? { ...meta, ...rawMsg } : rawMsg;
+
+  const groundingStatus =
+    payload.evidence_status ||
+    payload.grounding_status ||
+    payload.groundingStatus ||
+    payload.status ||
+    null;
+
+  const practicalSteps = Array.isArray(payload.key_learnings)
+    ? payload.key_learnings
+    : Array.isArray(payload.practical_steps)
+    ? payload.practical_steps
+    : [];
+
+  const primaryRaw = payload.primary_citation || null;
+  const allCitationsRaw = Array.isArray(payload.all_citations) ? payload.all_citations : [];
+  const relatedRaw = Array.isArray(payload.related_verses)
+    ? payload.related_verses
+    : allCitationsRaw.filter((c) => c && (!primaryRaw || c.id !== primaryRaw.id));
+
+  const normalizedRelated = relatedRaw
+    .map((rel) => normalizeCitation(rel))
+    .filter(Boolean);
+
+  const normalizedPrimary = normalizeCitation(
+    primaryRaw,
+    payload.evidence_synthesis || '',
+    normalizedRelated
+  );
+
   const base = {
     id: rawMsg.id || `msg_${index}_${Date.now()}`,
+    chatId: rawMsg.chat_id || null,
     role: rawMsg.role || 'bot',
     content: rawMsg.content || rawMsg.answer || '',
     timestamp:
       rawMsg.timestamp ||
+      rawMsg.created_at ||
       new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
     isDemo: Boolean(rawMsg.isDemo),
     demoLabel: rawMsg.demoLabel || null,
     // Only present if backend explicitly returned Phase-1 structured fields:
-    groundingStatus: rawMsg.grounding_status || rawMsg.groundingStatus || null,
+    groundingStatus,
     structured: rawMsg.structured || null
   };
 
-  // If the backend returned a Phase-1 structured payload at top-level, map it cleanly
-  // without inventing any unprovided fields.
-  if (!base.structured && (rawMsg.primary_citation || rawMsg.practical_steps || rawMsg.answer_summary)) {
+  // If the backend returned a Phase-1 structured payload (directly or via metadata),
+  // map it cleanly without inventing any unprovided fields.
+  if (
+    !base.structured &&
+    (normalizedPrimary || practicalSteps.length > 0 || payload.answer_summary)
+  ) {
     base.structured = {
-      summary: rawMsg.answer_summary || base.content,
-      citation: rawMsg.primary_citation
-        ? {
-            sanskrit: rawMsg.primary_citation.sanskrit || '',
-            reference: rawMsg.primary_citation.reference || '',
-            translation: rawMsg.primary_citation.translation || '',
-            fullContext: rawMsg.primary_citation.full_context || '',
-            relatedVerses: Array.isArray(rawMsg.related_verses) ? rawMsg.related_verses : []
-          }
-        : null,
-      applicationTitle:
-        Array.isArray(rawMsg.practical_steps) && rawMsg.practical_steps.length > 0
-          ? 'How to apply this today:'
-          : null,
-      applicationSteps: Array.isArray(rawMsg.practical_steps) ? rawMsg.practical_steps : []
+      summary: payload.answer_summary || base.content,
+      citation: normalizedPrimary,
+      allCitations: allCitationsRaw.map((c) => normalizeCitation(c)).filter(Boolean),
+      evidenceSynthesis: payload.evidence_synthesis || null,
+      applicationTitle: practicalSteps.length > 0 ? 'How to apply this today:' : null,
+      applicationSteps: practicalSteps
     };
   }
 
@@ -115,7 +169,17 @@ export async function sendChatQuery({ query, chatId = null, textType = 'GITA' })
     })
   });
   if (!res.ok) {
-    throw new Error(`Failed to fetch response from backend (${res.status})`);
+    let detail = null;
+    try {
+      const errBody = await res.json();
+      detail = errBody?.detail || null;
+    } catch {
+      // Non-JSON error body
+    }
+    const err = new Error(detail || `Failed to fetch response from backend (${res.status})`);
+    err.status = res.status;
+    err.detail = detail;
+    throw err;
   }
   const data = await res.json();
   return adaptBackendMessage({

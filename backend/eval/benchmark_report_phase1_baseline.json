@@ -1,0 +1,1875 @@
+{
+  "overall_comparison": {
+    "sparse_bm25": {
+      "hit_at_1": 0.0556,
+      "recall_at_5": 0.0556,
+      "recall_at_10": 0.0556,
+      "mrr": 0.0556
+    },
+    "dense_cosine": {
+      "hit_at_1": 0.2778,
+      "recall_at_5": 0.3889,
+      "recall_at_10": 0.3889,
+      "mrr": 0.3181
+    },
+    "hybrid_rrf": {
+      "hit_at_1": 0.3056,
+      "recall_at_5": 0.4167,
+      "recall_at_10": 0.4167,
+      "mrr": 0.3458
+    }
+  },
+  "category_breakdown": {
+    "sparse_bm25": {
+      "english_conceptual": {
+        "hit_at_1": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "count": 12
+      },
+      "sanskrit_iast_keyword": {
+        "hit_at_1": 0.1667,
+        "recall_at_5": 0.1667,
+        "recall_at_10": 0.1667,
+        "mrr": 0.1667,
+        "count": 12
+      },
+      "narrative_lookup": {
+        "hit_at_1": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "count": 12
+      }
+    },
+    "dense_cosine": {
+      "english_conceptual": {
+        "hit_at_1": 0.3333,
+        "recall_at_5": 0.5,
+        "recall_at_10": 0.5,
+        "mrr": 0.4167,
+        "count": 12
+      },
+      "sanskrit_iast_keyword": {
+        "hit_at_1": 0.25,
+        "recall_at_5": 0.4167,
+        "recall_at_10": 0.4167,
+        "mrr": 0.2875,
+        "count": 12
+      },
+      "narrative_lookup": {
+        "hit_at_1": 0.25,
+        "recall_at_5": 0.25,
+        "recall_at_10": 0.25,
+        "mrr": 0.25,
+        "count": 12
+      }
+    },
+    "hybrid_rrf": {
+      "english_conceptual": {
+        "hit_at_1": 0.3333,
+        "recall_at_5": 0.5,
+        "recall_at_10": 0.5,
+        "mrr": 0.4167,
+        "count": 12
+      },
+      "sanskrit_iast_keyword": {
+        "hit_at_1": 0.3333,
+        "recall_at_5": 0.5,
+        "recall_at_10": 0.5,
+        "mrr": 0.3708,
+        "count": 12
+      },
+      "narrative_lookup": {
+        "hit_at_1": 0.25,
+        "recall_at_5": 0.25,
+        "recall_at_10": 0.25,
+        "mrr": 0.25,
+        "count": 12
+      }
+    }
+  },
+  "split_breakdown": {
+    "sparse_bm25": {
+      "calibration": {
+        "hit_at_1": 0.0556,
+        "recall_at_5": 0.0556,
+        "recall_at_10": 0.0556,
+        "mrr": 0.0556,
+        "num_queries": 18,
+        "per_query": [
+          {
+            "query_id": "q_01",
+            "category": "english_conceptual",
+            "split": "calibration",
+            "target_scripture": "GITA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [],
+            "top_score": 0.0
+          },
+          {
+            "query_id": "q_02",
+            "category": "english_conceptual",
+            "split": "calibration",
+            "target_scripture": "GITA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [],
+            "top_score": 0.0
+          },
+          {
+            "query_id": "q_05",
+            "category": "english_conceptual",
+            "split": "calibration",
+            "target_scripture": "RAMAYANA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [],
+            "top_score": 0.0
+          },
+          {
+            "query_id": "q_06",
+            "category": "english_conceptual",
+            "split": "calibration",
+            "target_scripture": "RAMAYANA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [],
+            "top_score": 0.0
+          },
+          {
+            "query_id": "q_09",
+            "category": "english_conceptual",
+            "split": "calibration",
+            "target_scripture": "MAHABHARATA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [],
+            "top_score": 0.0
+          },
+          {
+            "query_id": "q_10",
+            "category": "english_conceptual",
+            "split": "calibration",
+            "target_scripture": "MAHABHARATA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [],
+            "top_score": 0.0
+          },
+          {
+            "query_id": "q_13",
+            "category": "sanskrit_iast_keyword",
+            "split": "calibration",
+            "target_scripture": "GITA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [],
+            "top_score": 0.0
+          },
+          {
+            "query_id": "q_14",
+            "category": "sanskrit_iast_keyword",
+            "split": "calibration",
+            "target_scripture": "GITA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [],
+            "top_score": 0.0
+          },
+          {
+            "query_id": "q_17",
+            "category": "sanskrit_iast_keyword",
+            "split": "calibration",
+            "target_scripture": "RAMAYANA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [],
+            "top_score": 0.0
+          },
+          {
+            "query_id": "q_18",
+            "category": "sanskrit_iast_keyword",
+            "split": "calibration",
+            "target_scripture": "RAMAYANA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [],
+            "top_score": 0.0
+          },
+          {
+            "query_id": "q_21",
+            "category": "sanskrit_iast_keyword",
+            "split": "calibration",
+            "target_scripture": "MAHABHARATA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [],
+            "top_score": 0.0
+          },
+          {
+            "query_id": "q_22",
+            "category": "sanskrit_iast_keyword",
+            "split": "calibration",
+            "target_scripture": "MAHABHARATA",
+            "found_rank": 1,
+            "reciprocal_rank": 1.0,
+            "hit_at_1": 1,
+            "hit_at_5": 1,
+            "hit_at_10": 1,
+            "retrieved_top3": [
+              "MBH_01_056_033",
+              "MBH_18_005_038"
+            ],
+            "top_score": -54.9326
+          },
+          {
+            "query_id": "q_25",
+            "category": "narrative_lookup",
+            "split": "calibration",
+            "target_scripture": "GITA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [],
+            "top_score": 0.0
+          },
+          {
+            "query_id": "q_26",
+            "category": "narrative_lookup",
+            "split": "calibration",
+            "target_scripture": "GITA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [],
+            "top_score": 0.0
+          },
+          {
+            "query_id": "q_29",
+            "category": "narrative_lookup",
+            "split": "calibration",
+            "target_scripture": "RAMAYANA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [],
+            "top_score": 0.0
+          },
+          {
+            "query_id": "q_30",
+            "category": "narrative_lookup",
+            "split": "calibration",
+            "target_scripture": "RAMAYANA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [],
+            "top_score": 0.0
+          },
+          {
+            "query_id": "q_33",
+            "category": "narrative_lookup",
+            "split": "calibration",
+            "target_scripture": "MAHABHARATA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [],
+            "top_score": 0.0
+          },
+          {
+            "query_id": "q_34",
+            "category": "narrative_lookup",
+            "split": "calibration",
+            "target_scripture": "MAHABHARATA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [],
+            "top_score": 0.0
+          }
+        ]
+      },
+      "eval": {
+        "hit_at_1": 0.0556,
+        "recall_at_5": 0.0556,
+        "recall_at_10": 0.0556,
+        "mrr": 0.0556,
+        "num_queries": 18,
+        "per_query": [
+          {
+            "query_id": "q_03",
+            "category": "english_conceptual",
+            "split": "eval",
+            "target_scripture": "GITA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [],
+            "top_score": 0.0
+          },
+          {
+            "query_id": "q_04",
+            "category": "english_conceptual",
+            "split": "eval",
+            "target_scripture": "GITA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [],
+            "top_score": 0.0
+          },
+          {
+            "query_id": "q_07",
+            "category": "english_conceptual",
+            "split": "eval",
+            "target_scripture": "RAMAYANA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [],
+            "top_score": 0.0
+          },
+          {
+            "query_id": "q_08",
+            "category": "english_conceptual",
+            "split": "eval",
+            "target_scripture": "RAMAYANA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [],
+            "top_score": 0.0
+          },
+          {
+            "query_id": "q_11",
+            "category": "english_conceptual",
+            "split": "eval",
+            "target_scripture": "MAHABHARATA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [],
+            "top_score": 0.0
+          },
+          {
+            "query_id": "q_12",
+            "category": "english_conceptual",
+            "split": "eval",
+            "target_scripture": "MAHABHARATA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [],
+            "top_score": 0.0
+          },
+          {
+            "query_id": "q_15",
+            "category": "sanskrit_iast_keyword",
+            "split": "eval",
+            "target_scripture": "GITA",
+            "found_rank": 1,
+            "reciprocal_rank": 1.0,
+            "hit_at_1": 1,
+            "hit_at_5": 1,
+            "hit_at_10": 1,
+            "retrieved_top3": [
+              "GITA_04_007"
+            ],
+            "top_score": -56.4179
+          },
+          {
+            "query_id": "q_16",
+            "category": "sanskrit_iast_keyword",
+            "split": "eval",
+            "target_scripture": "GITA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [],
+            "top_score": 0.0
+          },
+          {
+            "query_id": "q_19",
+            "category": "sanskrit_iast_keyword",
+            "split": "eval",
+            "target_scripture": "RAMAYANA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [],
+            "top_score": 0.0
+          },
+          {
+            "query_id": "q_20",
+            "category": "sanskrit_iast_keyword",
+            "split": "eval",
+            "target_scripture": "RAMAYANA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [],
+            "top_score": 0.0
+          },
+          {
+            "query_id": "q_23",
+            "category": "sanskrit_iast_keyword",
+            "split": "eval",
+            "target_scripture": "MAHABHARATA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [],
+            "top_score": 0.0
+          },
+          {
+            "query_id": "q_24",
+            "category": "sanskrit_iast_keyword",
+            "split": "eval",
+            "target_scripture": "MAHABHARATA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [],
+            "top_score": 0.0
+          },
+          {
+            "query_id": "q_27",
+            "category": "narrative_lookup",
+            "split": "eval",
+            "target_scripture": "GITA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [],
+            "top_score": 0.0
+          },
+          {
+            "query_id": "q_28",
+            "category": "narrative_lookup",
+            "split": "eval",
+            "target_scripture": "GITA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [],
+            "top_score": 0.0
+          },
+          {
+            "query_id": "q_31",
+            "category": "narrative_lookup",
+            "split": "eval",
+            "target_scripture": "RAMAYANA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [],
+            "top_score": 0.0
+          },
+          {
+            "query_id": "q_32",
+            "category": "narrative_lookup",
+            "split": "eval",
+            "target_scripture": "RAMAYANA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [],
+            "top_score": 0.0
+          },
+          {
+            "query_id": "q_35",
+            "category": "narrative_lookup",
+            "split": "eval",
+            "target_scripture": "MAHABHARATA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [],
+            "top_score": 0.0
+          },
+          {
+            "query_id": "q_36",
+            "category": "narrative_lookup",
+            "split": "eval",
+            "target_scripture": "MAHABHARATA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [],
+            "top_score": 0.0
+          }
+        ]
+      }
+    },
+    "dense_cosine": {
+      "calibration": {
+        "hit_at_1": 0.2222,
+        "recall_at_5": 0.3889,
+        "recall_at_10": 0.3889,
+        "mrr": 0.2917,
+        "num_queries": 18,
+        "per_query": [
+          {
+            "query_id": "q_01",
+            "category": "english_conceptual",
+            "split": "calibration",
+            "target_scripture": "GITA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [
+              "GITA_06_010",
+              "GITA_06_023",
+              "GITA_06_012"
+            ],
+            "top_score": 0.2844
+          },
+          {
+            "query_id": "q_02",
+            "category": "english_conceptual",
+            "split": "calibration",
+            "target_scripture": "GITA",
+            "found_rank": 1,
+            "reciprocal_rank": 1.0,
+            "hit_at_1": 1,
+            "hit_at_5": 1,
+            "hit_at_10": 1,
+            "retrieved_top3": [
+              "GITA_02_047",
+              "GITA_18_047",
+              "GITA_18_009"
+            ],
+            "top_score": 0.4201
+          },
+          {
+            "query_id": "q_05",
+            "category": "english_conceptual",
+            "split": "calibration",
+            "target_scripture": "RAMAYANA",
+            "found_rank": 2,
+            "reciprocal_rank": 0.5,
+            "hit_at_1": 0,
+            "hit_at_5": 1,
+            "hit_at_10": 1,
+            "retrieved_top3": [
+              "RAM_02_108_001",
+              "RAM_03_037_013",
+              "RAM_06_131_105"
+            ],
+            "top_score": 0.668
+          },
+          {
+            "query_id": "q_06",
+            "category": "english_conceptual",
+            "split": "calibration",
+            "target_scripture": "RAMAYANA",
+            "found_rank": 2,
+            "reciprocal_rank": 0.5,
+            "hit_at_1": 0,
+            "hit_at_5": 1,
+            "hit_at_10": 1,
+            "retrieved_top3": [
+              "RAM_02_117_020",
+              "RAM_02_109_010",
+              "RAM_02_075_062"
+            ],
+            "top_score": 0.5168
+          },
+          {
+            "query_id": "q_09",
+            "category": "english_conceptual",
+            "split": "calibration",
+            "target_scripture": "MAHABHARATA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [
+              "MBH_12_268_007",
+              "MBH_08_066_043",
+              "MBH_12_105_050"
+            ],
+            "top_score": 0.5154
+          },
+          {
+            "query_id": "q_10",
+            "category": "english_conceptual",
+            "split": "calibration",
+            "target_scripture": "MAHABHARATA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [
+              "MBH_12_105_050",
+              "MBH_12_268_007",
+              "MBH_08_066_043"
+            ],
+            "top_score": 0.4999
+          },
+          {
+            "query_id": "q_13",
+            "category": "sanskrit_iast_keyword",
+            "split": "calibration",
+            "target_scripture": "GITA",
+            "found_rank": 1,
+            "reciprocal_rank": 1.0,
+            "hit_at_1": 1,
+            "hit_at_5": 1,
+            "hit_at_10": 1,
+            "retrieved_top3": [
+              "GITA_02_047",
+              "GITA_12_011",
+              "GITA_02_049"
+            ],
+            "top_score": 0.5621
+          },
+          {
+            "query_id": "q_14",
+            "category": "sanskrit_iast_keyword",
+            "split": "calibration",
+            "target_scripture": "GITA",
+            "found_rank": 4,
+            "reciprocal_rank": 0.25,
+            "hit_at_1": 0,
+            "hit_at_5": 1,
+            "hit_at_10": 1,
+            "retrieved_top3": [
+              "GITA_02_050",
+              "GITA_02_049",
+              "GITA_06_012"
+            ],
+            "top_score": 0.6408
+          },
+          {
+            "query_id": "q_17",
+            "category": "sanskrit_iast_keyword",
+            "split": "calibration",
+            "target_scripture": "RAMAYANA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [
+              "RAM_07_084_011",
+              "RAM_07_086_018",
+              "RAM_07_003_014"
+            ],
+            "top_score": 0.5654
+          },
+          {
+            "query_id": "q_18",
+            "category": "sanskrit_iast_keyword",
+            "split": "calibration",
+            "target_scripture": "RAMAYANA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [
+              "RAM_07_108_009",
+              "RAM_07_021_010",
+              "RAM_07_080_009"
+            ],
+            "top_score": 0.6146
+          },
+          {
+            "query_id": "q_21",
+            "category": "sanskrit_iast_keyword",
+            "split": "calibration",
+            "target_scripture": "MAHABHARATA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [
+              "MBH_12_059_094",
+              "MBH_14_092_006",
+              "MBH_03_007_016"
+            ],
+            "top_score": 0.6072
+          },
+          {
+            "query_id": "q_22",
+            "category": "sanskrit_iast_keyword",
+            "split": "calibration",
+            "target_scripture": "MAHABHARATA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [
+              "MBH_13_080_028",
+              "MBH_08_004_077",
+              "MBH_18_003_006"
+            ],
+            "top_score": 0.4992
+          },
+          {
+            "query_id": "q_25",
+            "category": "narrative_lookup",
+            "split": "calibration",
+            "target_scripture": "GITA",
+            "found_rank": 1,
+            "reciprocal_rank": 1.0,
+            "hit_at_1": 1,
+            "hit_at_5": 1,
+            "hit_at_10": 1,
+            "retrieved_top3": [
+              "GITA_01_001",
+              "GITA_01_002",
+              "GITA_01_047"
+            ],
+            "top_score": 0.5823
+          },
+          {
+            "query_id": "q_26",
+            "category": "narrative_lookup",
+            "split": "calibration",
+            "target_scripture": "GITA",
+            "found_rank": 1,
+            "reciprocal_rank": 1.0,
+            "hit_at_1": 1,
+            "hit_at_5": 1,
+            "hit_at_10": 1,
+            "retrieved_top3": [
+              "GITA_01_047",
+              "GITA_11_050",
+              "GITA_11_054"
+            ],
+            "top_score": 0.5818
+          },
+          {
+            "query_id": "q_29",
+            "category": "narrative_lookup",
+            "split": "calibration",
+            "target_scripture": "RAMAYANA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [
+              "RAM_06_126_047",
+              "RAM_06_126_048",
+              "RAM_03_007_017"
+            ],
+            "top_score": 0.6772
+          },
+          {
+            "query_id": "q_30",
+            "category": "narrative_lookup",
+            "split": "calibration",
+            "target_scripture": "RAMAYANA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [
+              "RAM_01_002_010",
+              "RAM_01_002_029",
+              "RAM_03_014_035"
+            ],
+            "top_score": 0.5251
+          },
+          {
+            "query_id": "q_33",
+            "category": "narrative_lookup",
+            "split": "calibration",
+            "target_scripture": "MAHABHARATA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [
+              "MBH_12_049_068",
+              "MBH_12_029_068",
+              "MBH_07_146_045"
+            ],
+            "top_score": 0.5483
+          },
+          {
+            "query_id": "q_34",
+            "category": "narrative_lookup",
+            "split": "calibration",
+            "target_scripture": "MAHABHARATA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [
+              "MBH_01_123_069",
+              "MBH_05_166_007",
+              "MBH_07_031_046"
+            ],
+            "top_score": 0.5144
+          }
+        ]
+      },
+      "eval": {
+        "hit_at_1": 0.3333,
+        "recall_at_5": 0.3889,
+        "recall_at_10": 0.3889,
+        "mrr": 0.3444,
+        "num_queries": 18,
+        "per_query": [
+          {
+            "query_id": "q_03",
+            "category": "english_conceptual",
+            "split": "eval",
+            "target_scripture": "GITA",
+            "found_rank": 1,
+            "reciprocal_rank": 1.0,
+            "hit_at_1": 1,
+            "hit_at_5": 1,
+            "hit_at_10": 1,
+            "retrieved_top3": [
+              "GITA_02_055",
+              "GITA_03_029",
+              "GITA_18_010"
+            ],
+            "top_score": 0.5574
+          },
+          {
+            "query_id": "q_04",
+            "category": "english_conceptual",
+            "split": "eval",
+            "target_scripture": "GITA",
+            "found_rank": 1,
+            "reciprocal_rank": 1.0,
+            "hit_at_1": 1,
+            "hit_at_5": 1,
+            "hit_at_10": 1,
+            "retrieved_top3": [
+              "GITA_18_066",
+              "GITA_02_072",
+              "GITA_18_032"
+            ],
+            "top_score": 0.4959
+          },
+          {
+            "query_id": "q_07",
+            "category": "english_conceptual",
+            "split": "eval",
+            "target_scripture": "RAMAYANA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [
+              "RAM_05_037_012",
+              "RAM_04_003_035",
+              "RAM_01_001_005"
+            ],
+            "top_score": 0.4905
+          },
+          {
+            "query_id": "q_08",
+            "category": "english_conceptual",
+            "split": "eval",
+            "target_scripture": "RAMAYANA",
+            "found_rank": 1,
+            "reciprocal_rank": 1.0,
+            "hit_at_1": 1,
+            "hit_at_5": 1,
+            "hit_at_10": 1,
+            "retrieved_top3": [
+              "RAM_03_001_001",
+              "RAM_03_042_011",
+              "RAM_04_041_014"
+            ],
+            "top_score": 0.5888
+          },
+          {
+            "query_id": "q_11",
+            "category": "english_conceptual",
+            "split": "eval",
+            "target_scripture": "MAHABHARATA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [
+              "MBH_09_012_039",
+              "MBH_09_053_034",
+              "MBH_06_061_045"
+            ],
+            "top_score": 0.5239
+          },
+          {
+            "query_id": "q_12",
+            "category": "english_conceptual",
+            "split": "eval",
+            "target_scripture": "MAHABHARATA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [
+              "MBH_03_278_025",
+              "MBH_12_049_068",
+              "MBH_12_029_068"
+            ],
+            "top_score": 0.5253
+          },
+          {
+            "query_id": "q_15",
+            "category": "sanskrit_iast_keyword",
+            "split": "eval",
+            "target_scripture": "GITA",
+            "found_rank": 1,
+            "reciprocal_rank": 1.0,
+            "hit_at_1": 1,
+            "hit_at_5": 1,
+            "hit_at_10": 1,
+            "retrieved_top3": [
+              "GITA_04_007",
+              "GITA_14_009",
+              "GITA_17_003"
+            ],
+            "top_score": 0.6919
+          },
+          {
+            "query_id": "q_16",
+            "category": "sanskrit_iast_keyword",
+            "split": "eval",
+            "target_scripture": "GITA",
+            "found_rank": 1,
+            "reciprocal_rank": 1.0,
+            "hit_at_1": 1,
+            "hit_at_5": 1,
+            "hit_at_10": 1,
+            "retrieved_top3": [
+              "GITA_18_066",
+              "GITA_14_016",
+              "GITA_12_011"
+            ],
+            "top_score": 0.6247
+          },
+          {
+            "query_id": "q_19",
+            "category": "sanskrit_iast_keyword",
+            "split": "eval",
+            "target_scripture": "RAMAYANA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [
+              "RAM_07_032_038",
+              "RAM_07_053_024",
+              "RAM_07_026_045"
+            ],
+            "top_score": 0.5286
+          },
+          {
+            "query_id": "q_20",
+            "category": "sanskrit_iast_keyword",
+            "split": "eval",
+            "target_scripture": "RAMAYANA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [
+              "RAM_07_035_036",
+              "RAM_07_084_010",
+              "RAM_07_086_018"
+            ],
+            "top_score": 0.4857
+          },
+          {
+            "query_id": "q_23",
+            "category": "sanskrit_iast_keyword",
+            "split": "eval",
+            "target_scripture": "MAHABHARATA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [
+              "MBH_14_093_006",
+              "MBH_14_093_004",
+              "MBH_06_108_005"
+            ],
+            "top_score": 0.5775
+          },
+          {
+            "query_id": "q_24",
+            "category": "sanskrit_iast_keyword",
+            "split": "eval",
+            "target_scripture": "MAHABHARATA",
+            "found_rank": 5,
+            "reciprocal_rank": 0.2,
+            "hit_at_1": 0,
+            "hit_at_5": 1,
+            "hit_at_10": 1,
+            "retrieved_top3": [
+              "MBH_07_064_019",
+              "MBH_07_083_032",
+              "MBH_07_149_024"
+            ],
+            "top_score": 0.5415
+          },
+          {
+            "query_id": "q_27",
+            "category": "narrative_lookup",
+            "split": "eval",
+            "target_scripture": "GITA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [
+              "GITA_11_003",
+              "GITA_09_015",
+              "GITA_01_028"
+            ],
+            "top_score": 0.4945
+          },
+          {
+            "query_id": "q_28",
+            "category": "narrative_lookup",
+            "split": "eval",
+            "target_scripture": "GITA",
+            "found_rank": 1,
+            "reciprocal_rank": 1.0,
+            "hit_at_1": 1,
+            "hit_at_5": 1,
+            "hit_at_10": 1,
+            "retrieved_top3": [
+              "GITA_11_013",
+              "GITA_01_028",
+              "GITA_08_014"
+            ],
+            "top_score": 0.5565
+          },
+          {
+            "query_id": "q_31",
+            "category": "narrative_lookup",
+            "split": "eval",
+            "target_scripture": "RAMAYANA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [
+              "RAM_05_001_153",
+              "RAM_02_072_042",
+              "RAM_03_012_016"
+            ],
+            "top_score": 0.6348
+          },
+          {
+            "query_id": "q_32",
+            "category": "narrative_lookup",
+            "split": "eval",
+            "target_scripture": "RAMAYANA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [
+              "RAM_05_034_010",
+              "RAM_05_002_028",
+              "RAM_06_065_001"
+            ],
+            "top_score": 0.6154
+          },
+          {
+            "query_id": "q_35",
+            "category": "narrative_lookup",
+            "split": "eval",
+            "target_scripture": "MAHABHARATA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [
+              "MBH_12_234_005",
+              "MBH_12_232_001",
+              "MBH_14_036_011"
+            ],
+            "top_score": 0.6313
+          },
+          {
+            "query_id": "q_36",
+            "category": "narrative_lookup",
+            "split": "eval",
+            "target_scripture": "MAHABHARATA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [
+              "MBH_13_057_016",
+              "MBH_12_105_050",
+              "MBH_12_234_005"
+            ],
+            "top_score": 0.5567
+          }
+        ]
+      }
+    },
+    "hybrid_rrf": {
+      "calibration": {
+        "hit_at_1": 0.2778,
+        "recall_at_5": 0.4444,
+        "recall_at_10": 0.4444,
+        "mrr": 0.3472,
+        "num_queries": 18,
+        "per_query": [
+          {
+            "query_id": "q_01",
+            "category": "english_conceptual",
+            "split": "calibration",
+            "target_scripture": "GITA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [
+              "GITA_06_010",
+              "GITA_06_023",
+              "GITA_06_012"
+            ],
+            "top_score": 0.0164
+          },
+          {
+            "query_id": "q_02",
+            "category": "english_conceptual",
+            "split": "calibration",
+            "target_scripture": "GITA",
+            "found_rank": 1,
+            "reciprocal_rank": 1.0,
+            "hit_at_1": 1,
+            "hit_at_5": 1,
+            "hit_at_10": 1,
+            "retrieved_top3": [
+              "GITA_02_047",
+              "GITA_18_047",
+              "GITA_18_009"
+            ],
+            "top_score": 0.0164
+          },
+          {
+            "query_id": "q_05",
+            "category": "english_conceptual",
+            "split": "calibration",
+            "target_scripture": "RAMAYANA",
+            "found_rank": 2,
+            "reciprocal_rank": 0.5,
+            "hit_at_1": 0,
+            "hit_at_5": 1,
+            "hit_at_10": 1,
+            "retrieved_top3": [
+              "RAM_02_108_001",
+              "RAM_03_037_013",
+              "RAM_06_131_105"
+            ],
+            "top_score": 0.0164
+          },
+          {
+            "query_id": "q_06",
+            "category": "english_conceptual",
+            "split": "calibration",
+            "target_scripture": "RAMAYANA",
+            "found_rank": 2,
+            "reciprocal_rank": 0.5,
+            "hit_at_1": 0,
+            "hit_at_5": 1,
+            "hit_at_10": 1,
+            "retrieved_top3": [
+              "RAM_02_117_020",
+              "RAM_02_109_010",
+              "RAM_02_075_062"
+            ],
+            "top_score": 0.0164
+          },
+          {
+            "query_id": "q_09",
+            "category": "english_conceptual",
+            "split": "calibration",
+            "target_scripture": "MAHABHARATA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [
+              "MBH_12_268_007",
+              "MBH_08_066_043",
+              "MBH_12_105_050"
+            ],
+            "top_score": 0.0164
+          },
+          {
+            "query_id": "q_10",
+            "category": "english_conceptual",
+            "split": "calibration",
+            "target_scripture": "MAHABHARATA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [
+              "MBH_12_105_050",
+              "MBH_12_268_007",
+              "MBH_08_066_043"
+            ],
+            "top_score": 0.0164
+          },
+          {
+            "query_id": "q_13",
+            "category": "sanskrit_iast_keyword",
+            "split": "calibration",
+            "target_scripture": "GITA",
+            "found_rank": 1,
+            "reciprocal_rank": 1.0,
+            "hit_at_1": 1,
+            "hit_at_5": 1,
+            "hit_at_10": 1,
+            "retrieved_top3": [
+              "GITA_02_047",
+              "GITA_12_011",
+              "GITA_02_049"
+            ],
+            "top_score": 0.0164
+          },
+          {
+            "query_id": "q_14",
+            "category": "sanskrit_iast_keyword",
+            "split": "calibration",
+            "target_scripture": "GITA",
+            "found_rank": 4,
+            "reciprocal_rank": 0.25,
+            "hit_at_1": 0,
+            "hit_at_5": 1,
+            "hit_at_10": 1,
+            "retrieved_top3": [
+              "GITA_02_050",
+              "GITA_02_049",
+              "GITA_06_012"
+            ],
+            "top_score": 0.0164
+          },
+          {
+            "query_id": "q_17",
+            "category": "sanskrit_iast_keyword",
+            "split": "calibration",
+            "target_scripture": "RAMAYANA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [
+              "RAM_07_084_011",
+              "RAM_07_086_018",
+              "RAM_07_003_014"
+            ],
+            "top_score": 0.0164
+          },
+          {
+            "query_id": "q_18",
+            "category": "sanskrit_iast_keyword",
+            "split": "calibration",
+            "target_scripture": "RAMAYANA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [
+              "RAM_07_108_009",
+              "RAM_07_021_010",
+              "RAM_07_080_009"
+            ],
+            "top_score": 0.0164
+          },
+          {
+            "query_id": "q_21",
+            "category": "sanskrit_iast_keyword",
+            "split": "calibration",
+            "target_scripture": "MAHABHARATA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [
+              "MBH_12_059_094",
+              "MBH_14_092_006",
+              "MBH_03_007_016"
+            ],
+            "top_score": 0.0164
+          },
+          {
+            "query_id": "q_22",
+            "category": "sanskrit_iast_keyword",
+            "split": "calibration",
+            "target_scripture": "MAHABHARATA",
+            "found_rank": 1,
+            "reciprocal_rank": 1.0,
+            "hit_at_1": 1,
+            "hit_at_5": 1,
+            "hit_at_10": 1,
+            "retrieved_top3": [
+              "MBH_01_056_033",
+              "MBH_13_080_028",
+              "MBH_08_004_077"
+            ],
+            "top_score": 0.0164
+          },
+          {
+            "query_id": "q_25",
+            "category": "narrative_lookup",
+            "split": "calibration",
+            "target_scripture": "GITA",
+            "found_rank": 1,
+            "reciprocal_rank": 1.0,
+            "hit_at_1": 1,
+            "hit_at_5": 1,
+            "hit_at_10": 1,
+            "retrieved_top3": [
+              "GITA_01_001",
+              "GITA_01_002",
+              "GITA_01_047"
+            ],
+            "top_score": 0.0164
+          },
+          {
+            "query_id": "q_26",
+            "category": "narrative_lookup",
+            "split": "calibration",
+            "target_scripture": "GITA",
+            "found_rank": 1,
+            "reciprocal_rank": 1.0,
+            "hit_at_1": 1,
+            "hit_at_5": 1,
+            "hit_at_10": 1,
+            "retrieved_top3": [
+              "GITA_01_047",
+              "GITA_11_050",
+              "GITA_11_054"
+            ],
+            "top_score": 0.0164
+          },
+          {
+            "query_id": "q_29",
+            "category": "narrative_lookup",
+            "split": "calibration",
+            "target_scripture": "RAMAYANA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [
+              "RAM_06_126_047",
+              "RAM_06_126_048",
+              "RAM_03_007_017"
+            ],
+            "top_score": 0.0164
+          },
+          {
+            "query_id": "q_30",
+            "category": "narrative_lookup",
+            "split": "calibration",
+            "target_scripture": "RAMAYANA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [
+              "RAM_01_002_010",
+              "RAM_01_002_029",
+              "RAM_03_014_035"
+            ],
+            "top_score": 0.0164
+          },
+          {
+            "query_id": "q_33",
+            "category": "narrative_lookup",
+            "split": "calibration",
+            "target_scripture": "MAHABHARATA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [
+              "MBH_12_049_068",
+              "MBH_12_029_068",
+              "MBH_07_146_045"
+            ],
+            "top_score": 0.0164
+          },
+          {
+            "query_id": "q_34",
+            "category": "narrative_lookup",
+            "split": "calibration",
+            "target_scripture": "MAHABHARATA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [
+              "MBH_01_123_069",
+              "MBH_05_166_007",
+              "MBH_07_031_046"
+            ],
+            "top_score": 0.0164
+          }
+        ]
+      },
+      "eval": {
+        "hit_at_1": 0.3333,
+        "recall_at_5": 0.3889,
+        "recall_at_10": 0.3889,
+        "mrr": 0.3444,
+        "num_queries": 18,
+        "per_query": [
+          {
+            "query_id": "q_03",
+            "category": "english_conceptual",
+            "split": "eval",
+            "target_scripture": "GITA",
+            "found_rank": 1,
+            "reciprocal_rank": 1.0,
+            "hit_at_1": 1,
+            "hit_at_5": 1,
+            "hit_at_10": 1,
+            "retrieved_top3": [
+              "GITA_02_055",
+              "GITA_03_029",
+              "GITA_18_010"
+            ],
+            "top_score": 0.0164
+          },
+          {
+            "query_id": "q_04",
+            "category": "english_conceptual",
+            "split": "eval",
+            "target_scripture": "GITA",
+            "found_rank": 1,
+            "reciprocal_rank": 1.0,
+            "hit_at_1": 1,
+            "hit_at_5": 1,
+            "hit_at_10": 1,
+            "retrieved_top3": [
+              "GITA_18_066",
+              "GITA_02_072",
+              "GITA_18_032"
+            ],
+            "top_score": 0.0164
+          },
+          {
+            "query_id": "q_07",
+            "category": "english_conceptual",
+            "split": "eval",
+            "target_scripture": "RAMAYANA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [
+              "RAM_05_037_012",
+              "RAM_04_003_035",
+              "RAM_01_001_005"
+            ],
+            "top_score": 0.0164
+          },
+          {
+            "query_id": "q_08",
+            "category": "english_conceptual",
+            "split": "eval",
+            "target_scripture": "RAMAYANA",
+            "found_rank": 1,
+            "reciprocal_rank": 1.0,
+            "hit_at_1": 1,
+            "hit_at_5": 1,
+            "hit_at_10": 1,
+            "retrieved_top3": [
+              "RAM_03_001_001",
+              "RAM_03_042_011",
+              "RAM_04_041_014"
+            ],
+            "top_score": 0.0164
+          },
+          {
+            "query_id": "q_11",
+            "category": "english_conceptual",
+            "split": "eval",
+            "target_scripture": "MAHABHARATA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [
+              "MBH_09_012_039",
+              "MBH_09_053_034",
+              "MBH_06_061_045"
+            ],
+            "top_score": 0.0164
+          },
+          {
+            "query_id": "q_12",
+            "category": "english_conceptual",
+            "split": "eval",
+            "target_scripture": "MAHABHARATA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [
+              "MBH_03_278_025",
+              "MBH_12_049_068",
+              "MBH_12_029_068"
+            ],
+            "top_score": 0.0164
+          },
+          {
+            "query_id": "q_15",
+            "category": "sanskrit_iast_keyword",
+            "split": "eval",
+            "target_scripture": "GITA",
+            "found_rank": 1,
+            "reciprocal_rank": 1.0,
+            "hit_at_1": 1,
+            "hit_at_5": 1,
+            "hit_at_10": 1,
+            "retrieved_top3": [
+              "GITA_04_007",
+              "GITA_14_009",
+              "GITA_17_003"
+            ],
+            "top_score": 0.0328
+          },
+          {
+            "query_id": "q_16",
+            "category": "sanskrit_iast_keyword",
+            "split": "eval",
+            "target_scripture": "GITA",
+            "found_rank": 1,
+            "reciprocal_rank": 1.0,
+            "hit_at_1": 1,
+            "hit_at_5": 1,
+            "hit_at_10": 1,
+            "retrieved_top3": [
+              "GITA_18_066",
+              "GITA_14_016",
+              "GITA_12_011"
+            ],
+            "top_score": 0.0164
+          },
+          {
+            "query_id": "q_19",
+            "category": "sanskrit_iast_keyword",
+            "split": "eval",
+            "target_scripture": "RAMAYANA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [
+              "RAM_07_032_038",
+              "RAM_07_053_024",
+              "RAM_07_026_045"
+            ],
+            "top_score": 0.0164
+          },
+          {
+            "query_id": "q_20",
+            "category": "sanskrit_iast_keyword",
+            "split": "eval",
+            "target_scripture": "RAMAYANA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [
+              "RAM_07_035_036",
+              "RAM_07_084_010",
+              "RAM_07_086_018"
+            ],
+            "top_score": 0.0164
+          },
+          {
+            "query_id": "q_23",
+            "category": "sanskrit_iast_keyword",
+            "split": "eval",
+            "target_scripture": "MAHABHARATA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [
+              "MBH_14_093_006",
+              "MBH_14_093_004",
+              "MBH_06_108_005"
+            ],
+            "top_score": 0.0164
+          },
+          {
+            "query_id": "q_24",
+            "category": "sanskrit_iast_keyword",
+            "split": "eval",
+            "target_scripture": "MAHABHARATA",
+            "found_rank": 5,
+            "reciprocal_rank": 0.2,
+            "hit_at_1": 0,
+            "hit_at_5": 1,
+            "hit_at_10": 1,
+            "retrieved_top3": [
+              "MBH_07_064_019",
+              "MBH_07_083_032",
+              "MBH_07_149_024"
+            ],
+            "top_score": 0.0164
+          },
+          {
+            "query_id": "q_27",
+            "category": "narrative_lookup",
+            "split": "eval",
+            "target_scripture": "GITA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [
+              "GITA_11_003",
+              "GITA_09_015",
+              "GITA_01_028"
+            ],
+            "top_score": 0.0164
+          },
+          {
+            "query_id": "q_28",
+            "category": "narrative_lookup",
+            "split": "eval",
+            "target_scripture": "GITA",
+            "found_rank": 1,
+            "reciprocal_rank": 1.0,
+            "hit_at_1": 1,
+            "hit_at_5": 1,
+            "hit_at_10": 1,
+            "retrieved_top3": [
+              "GITA_11_013",
+              "GITA_01_028",
+              "GITA_08_014"
+            ],
+            "top_score": 0.0164
+          },
+          {
+            "query_id": "q_31",
+            "category": "narrative_lookup",
+            "split": "eval",
+            "target_scripture": "RAMAYANA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [
+              "RAM_05_001_153",
+              "RAM_02_072_042",
+              "RAM_03_012_016"
+            ],
+            "top_score": 0.0164
+          },
+          {
+            "query_id": "q_32",
+            "category": "narrative_lookup",
+            "split": "eval",
+            "target_scripture": "RAMAYANA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [
+              "RAM_05_034_010",
+              "RAM_05_002_028",
+              "RAM_06_065_001"
+            ],
+            "top_score": 0.0164
+          },
+          {
+            "query_id": "q_35",
+            "category": "narrative_lookup",
+            "split": "eval",
+            "target_scripture": "MAHABHARATA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [
+              "MBH_12_234_005",
+              "MBH_12_232_001",
+              "MBH_14_036_011"
+            ],
+            "top_score": 0.0164
+          },
+          {
+            "query_id": "q_36",
+            "category": "narrative_lookup",
+            "split": "eval",
+            "target_scripture": "MAHABHARATA",
+            "found_rank": null,
+            "reciprocal_rank": 0.0,
+            "hit_at_1": 0,
+            "hit_at_5": 0,
+            "hit_at_10": 0,
+            "retrieved_top3": [
+              "MBH_13_057_016",
+              "MBH_12_105_050",
+              "MBH_12_234_005"
+            ],
+            "top_score": 0.0164
+          }
+        ]
+      }
+    }
+  },
+  "calibrated_thresholds": {
+    "english_conceptual": {
+      "dense_t_high": 0.432,
+      "dense_t_low": 0.294,
+      "rrf_t_high": 0.015,
+      "rrf_t_low": 0.0105,
+      "samples_calibrated": 3
+    },
+    "sanskrit_iast_keyword": {
+      "dense_t_high": 0.478,
+      "dense_t_low": 0.25,
+      "rrf_t_high": 0.015,
+      "rrf_t_low": 0.0102,
+      "samples_calibrated": 3
+    },
+    "narrative_lookup": {
+      "dense_t_high": 0.495,
+      "dense_t_low": 0.407,
+      "rrf_t_high": 0.015,
+      "rrf_t_low": 0.0107,
+      "samples_calibrated": 2
+    }
+  }
+}

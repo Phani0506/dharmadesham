@@ -2,6 +2,21 @@ import React from 'react';
 import { BookOpen, CheckSquare, Bookmark } from 'lucide-react';
 import { LotusEmblem } from '../common/Icons';
 
+const GROUNDING_BADGE_STYLES = {
+  supported: {
+    label: 'Supported',
+    style: { background: '#dcfce7', color: '#166534', borderColor: '#86efac' }
+  },
+  limited_evidence: {
+    label: 'Limited Evidence',
+    style: { background: '#fef3c7', color: '#92400e', borderColor: '#fcd34d' }
+  },
+  insufficient_evidence: {
+    label: 'Insufficient Evidence',
+    style: { background: '#fee2e2', color: '#991b1b', borderColor: '#fca5a5' }
+  }
+};
+
 export default function StructuredBotMessage({
   message,
   isSaved,
@@ -9,6 +24,12 @@ export default function StructuredBotMessage({
   onToggleBookmark
 }) {
   const { structured, content, isDemo, demoLabel, groundingStatus } = message;
+  const badgeConfig = groundingStatus
+    ? GROUNDING_BADGE_STYLES[groundingStatus] || {
+        label: groundingStatus,
+        style: { background: '#f3f4f6', color: '#374151', borderColor: '#d1d5db' }
+      }
+    : null;
 
   return (
     <div className="dd-msg-bot">
@@ -18,18 +39,19 @@ export default function StructuredBotMessage({
 
       <div className="dd-bot-body">
         {/* Explicit Demo / Grounding Badge — Never fabricates backend validation */}
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: isDemo || groundingStatus ? 6 : 0 }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: isDemo || badgeConfig ? 6 : 0 }}>
           {isDemo && (
             <span className="dd-demo-badge">
               {demoLabel || 'DEMO SAMPLE'}
             </span>
           )}
-          {!isDemo && groundingStatus && (
+          {!isDemo && badgeConfig && (
             <span
               className="dd-demo-badge"
-              style={{ background: '#dcfce7', color: '#166534', borderColor: '#86efac' }}
+              data-grounding-status={groundingStatus}
+              style={badgeConfig.style}
             >
-              Backend Grounding: {groundingStatus}
+              Grounding: {badgeConfig.label}
             </span>
           )}
         </div>

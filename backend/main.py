@@ -70,10 +70,25 @@ async def get_chat_history_endpoint(chat_id: str):
 async def chat_endpoint(request: ChatRequest):
     if not request.query.strip():
         raise HTTPException(status_code=400, detail="Query cannot be empty.")
-        
+
+    incoming_scope = (request.text_type or "GITA").strip().upper()
     chat_id = request.chat_id
-    if not chat_id:
-        chat_id = database.create_chat("New Chat", request.text_type)
+
+    if chat_id:
+        existing_chat = database.get_chat(chat_id)
+        if existing_chat is not None:
+            stored_scope = (existing_chat.get("text_type") or "GITA").strip().upper()
+            if stored_scope != incoming_scope:
+                raise HTTPException(
+                    status_code=409,
+                    detail=(
+                        f"Scripture scope mismatch: conversation '{chat_id}' is scoped to "
+                        f"{stored_scope} and cannot accept {incoming_scope} messages. "
+                        f"Please start a new {incoming_scope} conversation."
+                    )
+                )
+    else:
+        chat_id = database.create_chat("New Chat", incoming_scope)
         
     # Get previous chat history for multi-turn context
     chat_history = database.get_messages(chat_id)
@@ -87,7 +102,7 @@ async def chat_endpoint(request: ChatRequest):
         response: GroundedChatResponse = rag_service.answer_query(
             query=request.query,
             chat_id=chat_id,
-            text_type=request.text_type,
+            text_type=incoming_scope,
             chat_history=chat_history
         )
         

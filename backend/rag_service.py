@@ -24,13 +24,13 @@ from pydantic import BaseModel, Field
 from dotenv import load_dotenv
 from google import genai
 
-from retriever import HybridRetriever, RetrievedCandidate
-from corpus_schema import DEFAULT_DB_PATH
-
-load_dotenv()
-API_KEY = os.getenv("GEMINI_API_KEY")
+from retriever import HybridRetriever, RetrievedCandidate, ENGLISH_STOPWORDS, TOKEN_SPLIT_RE
+from corpus_schema import DEFAULT_DB_PATH, to_ascii_iast
 
 BACKEND_DIR = Path(__file__).resolve().parent
+load_dotenv(BACKEND_DIR / ".env")
+load_dotenv()
+API_KEY = os.getenv("GEMINI_API_KEY")
 
 # --- Pydantic Data Contracts ---
 
@@ -69,6 +69,10 @@ class GroundedChatResponse(BaseModel):
 
 class GeminiGroundedOutput(BaseModel):
     answer: str = Field(description="Comprehensive and faithful answer derived strictly from provided scriptural evidence.")
+    primary_verse_id: Optional[str] = Field(
+        default=None,
+        description="The single exact Verse ID from the candidate list that most directly supports the central claim of the answer. Leave null if no single verse directly answers the central claim."
+    )
     selected_verse_ids: List[str] = Field(description="Exact IDs of candidate verses directly supporting the answer. Must be a subset of provided candidates.")
     key_learnings: List[str] = Field(description="2 to 4 concise, actionable takeaways or bullet points.")
     evidence_synthesis: str = Field(description="1-2 sentences summarizing how the scriptural evidence supports the conclusion.")
@@ -175,6 +179,158 @@ class RagService:
         clean_prev = re.sub(r"[^\w\s]", "", last_user_query).strip()
         
         return f"{query} (context: {clean_prev})"
+
+    @staticmethod
+    def _extract_content_tokens(text: str) -> set[str]:
+        if not text:
+            return set()
+        tokens = set()
+        for raw in TOKEN_SPLIT_RE.split(text):
+            tok = raw.strip("._-").lower()
+            if not tok or len(tok) <= 2:
+                continue
+            if tok in ENGLISH_STOPWORDS:
+                continue
+            tokens.add(tok)
+            folded = to_ascii_iast(tok).strip("._-").lower()
+            if folded and len(folded) > 2:
+                tokens.add(folded)
+        return tokens
+
+    def _score_citation_relevance(
+        self,
+        citation: CitationCard,
+        candidate: RetrievedCandidate,
+        query: str,
+        answer_text: str,
+        is_explicit_primary: bool
+    ) -> float:
+        """
+        Deterministic relevance scorer for selecting the best primary citation
+        strictly from the validated, DB-hydrated subset.
+        Never falls back to unvalidated candidates or dense-rank-only heuristics.
+        """
+        cit_blob = " ".join([
+            citation.source_reference or "",
+            citation.sanskrit or "",
+            citation.transliteration or "",
+            citation.translation or "",
+        ])
+        cit_tokens = self._extract_content_tokens(cit_blob)
+        query_tokens = self._extract_content_tokens(query)
+        # Central claim is typically stated in the opening paragraph of the answer
+        first_para = answer_text.split("\n\n")[0] if answer_text else ""
+        claim_tokens = self._extract_content_tokens(first_para) or self._extract_content_tokens(answer_text)
+
+        query_overlap = (len(query_tokens & cit_tokens) / len(query_tokens)) if query_tokens else 0.0
+        claim_overlap = (len(claim_tokens & cit_tokens) / len(claim_tokens)) if claim_tokens else 0.0
+
+        # Check explicit verse ID or verse number mention in the answer text
+        ans_lower = (answer_text or "").lower()
+        first_para_lower = first_para.lower()
+        short_num_match = re.search(r"(\d+\.\d+(?:\.\d+)?)$", citation.source_reference or "")
+        short_num = short_num_match.group(1) if short_num_match else ""
+
+        mentioned_in_first_para = (
+            citation.id.lower() in first_para_lower
+            or (short_num and short_num in first_para_lower)
+        )
+        mentioned_anywhere = (
+            mentioned_in_first_para
+            or citation.id.lower() in ans_lower
+            or (short_num and short_num in ans_lower)
+        )
+
+        # Minimum relevance gate: must have either lexical overlap with query/claim,
+        # explicit mention in the answer, or explicit primary designation with semantic support.
+        has_grounding_link = (
+            query_overlap > 0.0
+            or claim_overlap >= 0.08
+            or mentioned_anywhere
+            or (is_explicit_primary and candidate.dense_cosine >= 0.25)
+        )
+        if not has_grounding_link:
+            return 0.0
+
+        score = 0.0
+        score += 0.35 * query_overlap
+        score += 0.30 * claim_overlap
+        if mentioned_in_first_para:
+            score += 0.25
+        elif mentioned_anywhere:
+            score += 0.12
+        if is_explicit_primary:
+            score += 0.20
+        # Small tie-breaker from hybrid retrieval signal (never overrides relevance)
+        score += 0.10 * min(max(candidate.dense_cosine, 0.0), 1.0)
+        return round(score, 4)
+
+    def validate_and_select_citations(
+        self,
+        selected_verse_ids: list[str],
+        primary_verse_id: Optional[str],
+        candidates: list[RetrievedCandidate],
+        expected_scripture: str,
+        query: str,
+        answer_text: str
+    ) -> tuple[Optional[CitationCard], list[CitationCard]]:
+        """
+        Enforces strict citation correctness:
+        1. Belongs to the retrieved candidate subset AND matches active scripture scope.
+        2. Exists in canonical scriptures.db (verified via hydration).
+        3. Selects primary_citation using explicit relevance scoring against query + central claim.
+        4. Never falls back to candidates[0]; returns (None, []) if no valid relevant citation exists.
+        """
+        cand_map = {
+            c.id: c
+            for c in candidates
+            if c.scripture == expected_scripture
+        }
+
+        ordered_valid_ids: list[str] = []
+        seen: set[str] = set()
+        for vid in (selected_verse_ids or []):
+            if vid in cand_map and vid not in seen:
+                seen.add(vid)
+                ordered_valid_ids.append(vid)
+
+        if primary_verse_id and primary_verse_id in cand_map and primary_verse_id not in seen:
+            seen.add(primary_verse_id)
+            ordered_valid_ids.insert(0, primary_verse_id)
+
+        if not ordered_valid_ids:
+            return None, []
+
+        hydrated = self.hydrate_citations(ordered_valid_ids)
+        # Re-verify scripture scope directly against canonical DB rows
+        scoped_hydrated = [c for c in hydrated if c.scripture == expected_scripture]
+        if not scoped_hydrated:
+            return None, []
+
+        scored: list[tuple[float, CitationCard]] = []
+        for cit in scoped_hydrated:
+            cand = cand_map[cit.id]
+            rel_score = self._score_citation_relevance(
+                citation=cit,
+                candidate=cand,
+                query=query,
+                answer_text=answer_text,
+                is_explicit_primary=(primary_verse_id == cit.id)
+            )
+            scored.append((rel_score, cit))
+
+        # Sort by relevance score descending while keeping only citations with > 0 relevance
+        scored.sort(key=lambda pair: pair[0], reverse=True)
+        best_score, best_citation = scored[0]
+
+        if best_score <= 0.0:
+            # Cannot establish a sufficiently relevant primary citation
+            return None, []
+
+        ordered_citations = [best_citation] + [
+            cit for _, cit in scored[1:]
+        ]
+        return best_citation, ordered_citations
 
     def hydrate_citations(self, verse_ids: list[str]) -> list[CitationCard]:
         if not verse_ids:
@@ -294,7 +450,7 @@ class RagService:
             top_c = candidates[0]
             has_good_dense = top_c.dense_cosine >= dense_t_low
             has_dual_match = (top_c.fts_rank <= 50 and top_c.dense_rank <= 50)
-            has_strong_sparse = (top_c.fts_rank <= 3)
+            has_strong_sparse = (top_c.fts_rank <= 3 and top_c.fts_bm25 < -5.0)
             if (has_good_dense and top_c.dense_cosine >= 0.25) or (has_dual_match and top_c.dense_cosine >= 0.20) or has_strong_sparse:
                 is_sufficient = True
 
@@ -338,8 +494,9 @@ class RagService:
             "CRITICAL INSTRUCTIONS:\n"
             "1. Base your answer strictly on the provided scriptural candidate verses. Do NOT fabricate, invent, or hallucinate citations.\n"
             "2. In selected_verse_ids, include ONLY the exact Verse IDs from the provided candidate list that directly support your explanation.\n"
-            "3. If the translation is marked word_gloss_only or sanskrit_only, explain the verses carefully while acknowledging that a verified continuous prose translation is pending.\n"
-            "4. Provide 2-4 actionable key learnings for modern life."
+            "3. Set primary_verse_id to the SINGLE exact Verse ID from selected_verse_ids that most directly answers the user's central question.\n"
+            "4. If the translation is marked word_gloss_only or sanskrit_only, explain the verses carefully while acknowledging that a verified continuous prose translation is pending.\n"
+            "5. Provide 2-4 actionable key learnings for modern life."
         )
         
         user_prompt = (
@@ -355,42 +512,32 @@ class RagService:
         all_citations = []
         final_status = qualifying_status
         
-        if gemini_output and gemini_output.selected_verse_ids:
-            # Validate selected_verse_ids is a subset of cand_ids
-            valid_ids = [vid for vid in gemini_output.selected_verse_ids if vid in cand_ids]
-            
-            # CRITICAL CORRECTION: If empty or invalid, DO NOT pick candidates[0]!
-            if valid_ids:
-                all_citations = self.hydrate_citations(valid_ids)
-                if all_citations:
-                    primary_citation = all_citations[0]
-            else:
-                # Invalid citations returned by LLM -> degrade to limited_evidence, primary_citation = None
-                final_status = "limited_evidence"
-                primary_citation = None
-                all_citations = []
-        else:
-            # Gemini returned no citations or call failed
-            if qualifying_status == "supported":
-                final_status = "limited_evidence"
-            primary_citation = None
-            all_citations = []
-            
         if gemini_output:
             answer_text = gemini_output.answer
             key_learnings = gemini_output.key_learnings
             evidence_synthesis = gemini_output.evidence_synthesis
-        else:
-            # Fallback if Gemini unavailable / offline
-            answer_text = (
-                f"Regarding your inquiry from the {text_type.title()}, the primary relevant teaching is found in "
-                f"{top_c.source_reference}. {top_c.translation or top_c.word_meaning}"
+            primary_citation, all_citations = self.validate_and_select_citations(
+                selected_verse_ids=gemini_output.selected_verse_ids,
+                primary_verse_id=gemini_output.primary_verse_id,
+                candidates=candidates,
+                expected_scripture=text_type,
+                query=expanded_query,
+                answer_text=answer_text
             )
-            key_learnings = ["Reflect upon this scripture with contemplative attention."]
-            evidence_synthesis = f"Relevant passage identified at {top_c.source_reference}."
-            if top_c.id in cand_ids:
-                all_citations = self.hydrate_citations([top_c.id])
-                primary_citation = all_citations[0] if all_citations else None
+            if primary_citation is None:
+                # No valid relevant primary citation -> degrade to limited_evidence (NO fallback to candidates[0])
+                final_status = "limited_evidence"
+        else:
+            # Controlled fallback if Gemini is unavailable / offline (NO automatic candidates[0] citation)
+            final_status = "limited_evidence"
+            answer_text = (
+                f"I retrieved candidate passages from the {text_type.title()}, but the synthesis service is currently unavailable. "
+                f"Please try again shortly for a grounded explanation."
+            )
+            key_learnings = []
+            evidence_synthesis = "Synthesis service unavailable; no verified primary citation assigned."
+            primary_citation = None
+            all_citations = []
 
         return GroundedChatResponse(
             answer=answer_text,

@@ -37,13 +37,19 @@ export default function VerseContextModal({ modalData, onClose }) {
           </div>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-            {(citation.relatedVerses || []).map((rel, idx) => (
-              <div key={idx} className="dd-verse-box" style={{ margin: 0 }}>
-                <span className="dd-verse-ref">{rel.reference}</span>
-                {rel.sanskrit && <div className="dd-verse-sanskrit">{rel.sanskrit}</div>}
-                <div className="dd-verse-translation">{rel.translation || rel.summary}</div>
-              </div>
-            ))}
+            {Array.isArray(citation.relatedVerses) && citation.relatedVerses.length > 0 ? (
+              citation.relatedVerses.map((rel, idx) => (
+                <div key={rel.id || idx} className="dd-verse-box" style={{ margin: 0 }}>
+                  <span className="dd-verse-ref">{rel.reference}</span>
+                  {rel.sanskrit && <div className="dd-verse-sanskrit">{rel.sanskrit}</div>}
+                  <div className="dd-verse-translation">{rel.translation || rel.summary}</div>
+                </div>
+              ))
+            ) : (
+              <p style={{ fontSize: 12.5, color: '#6b4c35', margin: '4px 0' }}>
+                No additional secondary verses were cited for this response.
+              </p>
+            )}
           </div>
         )}
       </div>

@@ -1,10 +1,10 @@
 {
   "overall_comparison": {
     "sparse_bm25": {
-      "hit_at_1": 0.0556,
-      "recall_at_5": 0.0556,
-      "recall_at_10": 0.0556,
-      "mrr": 0.0556
+      "hit_at_1": 0.4444,
+      "recall_at_5": 0.5278,
+      "recall_at_10": 0.5278,
+      "mrr": 0.4745
     },
     "dense_cosine": {
       "hit_at_1": 0.2778,
@@ -13,33 +13,33 @@
       "mrr": 0.3181
     },
     "hybrid_rrf": {
-      "hit_at_1": 0.3056,
-      "recall_at_5": 0.4167,
-      "recall_at_10": 0.4167,
-      "mrr": 0.3458
+      "hit_at_1": 0.3889,
+      "recall_at_5": 0.4722,
+      "recall_at_10": 0.5556,
+      "mrr": 0.4361
     }
   },
   "category_breakdown": {
     "sparse_bm25": {
       "english_conceptual": {
-        "hit_at_1": 0.0,
-        "recall_at_5": 0.0,
-        "recall_at_10": 0.0,
-        "mrr": 0.0,
+        "hit_at_1": 0.5,
+        "recall_at_5": 0.5833,
+        "recall_at_10": 0.5833,
+        "mrr": 0.5417,
         "count": 12
       },
       "sanskrit_iast_keyword": {
-        "hit_at_1": 0.1667,
-        "recall_at_5": 0.1667,
-        "recall_at_10": 0.1667,
-        "mrr": 0.1667,
+        "hit_at_1": 0.6667,
+        "recall_at_5": 0.6667,
+        "recall_at_10": 0.6667,
+        "mrr": 0.6667,
         "count": 12
       },
       "narrative_lookup": {
-        "hit_at_1": 0.0,
-        "recall_at_5": 0.0,
-        "recall_at_10": 0.0,
-        "mrr": 0.0,
+        "hit_at_1": 0.1667,
+        "recall_at_5": 0.3333,
+        "recall_at_10": 0.3333,
+        "mrr": 0.2153,
         "count": 12
       }
     },
@@ -68,24 +68,24 @@
     },
     "hybrid_rrf": {
       "english_conceptual": {
-        "hit_at_1": 0.3333,
+        "hit_at_1": 0.5,
         "recall_at_5": 0.5,
-        "recall_at_10": 0.5,
-        "mrr": 0.4167,
+        "recall_at_10": 0.5833,
+        "mrr": 0.5083,
         "count": 12
       },
       "sanskrit_iast_keyword": {
-        "hit_at_1": 0.3333,
-        "recall_at_5": 0.5,
-        "recall_at_10": 0.5,
-        "mrr": 0.3708,
+        "hit_at_1": 0.5,
+        "recall_at_5": 0.6667,
+        "recall_at_10": 0.6667,
+        "mrr": 0.5694,
         "count": 12
       },
       "narrative_lookup": {
-        "hit_at_1": 0.25,
+        "hit_at_1": 0.1667,
         "recall_at_5": 0.25,
-        "recall_at_10": 0.25,
-        "mrr": 0.25,
+        "recall_at_10": 0.4167,
+        "mrr": 0.2307,
         "count": 12
       }
     }
@@ -93,10 +93,10 @@
   "split_breakdown": {
     "sparse_bm25": {
       "calibration": {
-        "hit_at_1": 0.0556,
-        "recall_at_5": 0.0556,
-        "recall_at_10": 0.0556,
-        "mrr": 0.0556,
+        "hit_at_1": 0.5,
+        "recall_at_5": 0.6111,
+        "recall_at_10": 0.6111,
+        "mrr": 0.5417,
         "num_queries": 18,
         "per_query": [
           {
@@ -104,52 +104,68 @@
             "category": "english_conceptual",
             "split": "calibration",
             "target_scripture": "GITA",
-            "found_rank": null,
-            "reciprocal_rank": 0.0,
+            "found_rank": 2,
+            "reciprocal_rank": 0.5,
             "hit_at_1": 0,
-            "hit_at_5": 0,
-            "hit_at_10": 0,
-            "retrieved_top3": [],
-            "top_score": 0.0
+            "hit_at_5": 1,
+            "hit_at_10": 1,
+            "retrieved_top3": [
+              "GITA_06_026",
+              "GITA_06_035",
+              "GITA_06_034"
+            ],
+            "top_score": -33.2372
           },
           {
             "query_id": "q_02",
             "category": "english_conceptual",
             "split": "calibration",
             "target_scripture": "GITA",
-            "found_rank": null,
-            "reciprocal_rank": 0.0,
-            "hit_at_1": 0,
-            "hit_at_5": 0,
-            "hit_at_10": 0,
-            "retrieved_top3": [],
-            "top_score": 0.0
+            "found_rank": 1,
+            "reciprocal_rank": 1.0,
+            "hit_at_1": 1,
+            "hit_at_5": 1,
+            "hit_at_10": 1,
+            "retrieved_top3": [
+              "GITA_02_047",
+              "GITA_03_019",
+              "GITA_03_035"
+            ],
+            "top_score": -38.9137
           },
           {
             "query_id": "q_05",
             "category": "english_conceptual",
             "split": "calibration",
             "target_scripture": "RAMAYANA",
-            "found_rank": null,
-            "reciprocal_rank": 0.0,
-            "hit_at_1": 0,
-            "hit_at_5": 0,
-            "hit_at_10": 0,
-            "retrieved_top3": [],
-            "top_score": 0.0
+            "found_rank": 1,
+            "reciprocal_rank": 1.0,
+            "hit_at_1": 1,
+            "hit_at_5": 1,
+            "hit_at_10": 1,
+            "retrieved_top3": [
+              "RAM_03_037_013",
+              "RAM_02_082_006",
+              "RAM_02_018_024"
+            ],
+            "top_score": -35.5504
           },
           {
             "query_id": "q_06",
             "category": "english_conceptual",
             "split": "calibration",
             "target_scripture": "RAMAYANA",
-            "found_rank": null,
-            "reciprocal_rank": 0.0,
-            "hit_at_1": 0,
-            "hit_at_5": 0,
-            "hit_at_10": 0,
-            "retrieved_top3": [],
-            "top_score": 0.0
+            "found_rank": 1,
+            "reciprocal_rank": 1.0,
+            "hit_at_1": 1,
+            "hit_at_5": 1,
+            "hit_at_10": 1,
+            "retrieved_top3": [
+              "RAM_02_109_010",
+              "RAM_02_019_026",
+              "RAM_02_109_014"
+            ],
+            "top_score": -36.7107
           },
           {
             "query_id": "q_09",
@@ -161,8 +177,12 @@
             "hit_at_1": 0,
             "hit_at_5": 0,
             "hit_at_10": 0,
-            "retrieved_top3": [],
-            "top_score": 0.0
+            "retrieved_top3": [
+              "MBH_12_110_011",
+              "MBH_12_110_023",
+              "MBH_03_086_001"
+            ],
+            "top_score": -10.8038
           },
           {
             "query_id": "q_10",
@@ -174,47 +194,63 @@
             "hit_at_1": 0,
             "hit_at_5": 0,
             "hit_at_10": 0,
-            "retrieved_top3": [],
-            "top_score": 0.0
+            "retrieved_top3": [
+              "MBH_12_110_011",
+              "MBH_12_110_023",
+              "MBH_03_086_001"
+            ],
+            "top_score": -10.8038
           },
           {
             "query_id": "q_13",
             "category": "sanskrit_iast_keyword",
             "split": "calibration",
             "target_scripture": "GITA",
-            "found_rank": null,
-            "reciprocal_rank": 0.0,
-            "hit_at_1": 0,
-            "hit_at_5": 0,
-            "hit_at_10": 0,
-            "retrieved_top3": [],
-            "top_score": 0.0
+            "found_rank": 1,
+            "reciprocal_rank": 1.0,
+            "hit_at_1": 1,
+            "hit_at_5": 1,
+            "hit_at_10": 1,
+            "retrieved_top3": [
+              "GITA_02_047",
+              "GITA_18_056",
+              "GITA_18_045"
+            ],
+            "top_score": -36.9435
           },
           {
             "query_id": "q_14",
             "category": "sanskrit_iast_keyword",
             "split": "calibration",
             "target_scripture": "GITA",
-            "found_rank": null,
-            "reciprocal_rank": 0.0,
-            "hit_at_1": 0,
-            "hit_at_5": 0,
-            "hit_at_10": 0,
-            "retrieved_top3": [],
-            "top_score": 0.0
+            "found_rank": 1,
+            "reciprocal_rank": 1.0,
+            "hit_at_1": 1,
+            "hit_at_5": 1,
+            "hit_at_10": 1,
+            "retrieved_top3": [
+              "GITA_02_048",
+              "GITA_05_010",
+              "GITA_18_006"
+            ],
+            "top_score": -45.7906
           },
           {
             "query_id": "q_17",
             "category": "sanskrit_iast_keyword",
             "split": "calibration",
             "target_scripture": "RAMAYANA",
-            "found_rank": null,
-            "reciprocal_rank": 0.0,
-            "hit_at_1": 0,
-            "hit_at_5": 0,
-            "hit_at_10": 0,
-            "retrieved_top3": [],
-            "top_score": 0.0
+            "found_rank": 1,
+            "reciprocal_rank": 1.0,
+            "hit_at_1": 1,
+            "hit_at_5": 1,
+            "hit_at_10": 1,
+            "retrieved_top3": [
+              "RAM_01_001_001",
+              "RAM_07_005_014",
+              "RAM_07_076_047"
+            ],
+            "top_score": -32.9589
           },
           {
             "query_id": "q_18",
@@ -226,8 +262,12 @@
             "hit_at_1": 0,
             "hit_at_5": 0,
             "hit_at_10": 0,
-            "retrieved_top3": [],
-            "top_score": 0.0
+            "retrieved_top3": [
+              "RAM_07_083_016",
+              "RAM_07_057_003",
+              "RAM_07_098_002"
+            ],
+            "top_score": -10.9492
           },
           {
             "query_id": "q_21",
@@ -239,8 +279,12 @@
             "hit_at_1": 0,
             "hit_at_5": 0,
             "hit_at_10": 0,
-            "retrieved_top3": [],
-            "top_score": 0.0
+            "retrieved_top3": [
+              "MBH_01_001_000",
+              "MBH_05_109_017",
+              "MBH_07_166_002"
+            ],
+            "top_score": -38.8138
           },
           {
             "query_id": "q_22",
@@ -254,35 +298,44 @@
             "hit_at_10": 1,
             "retrieved_top3": [
               "MBH_01_056_033",
-              "MBH_18_005_038"
+              "MBH_18_005_038",
+              "MBH_12_057_013"
             ],
-            "top_score": -54.9326
+            "top_score": -50.3694
           },
           {
             "query_id": "q_25",
             "category": "narrative_lookup",
             "split": "calibration",
             "target_scripture": "GITA",
-            "found_rank": null,
-            "reciprocal_rank": 0.0,
-            "hit_at_1": 0,
-            "hit_at_5": 0,
-            "hit_at_10": 0,
-            "retrieved_top3": [],
-            "top_score": 0.0
+            "found_rank": 1,
+            "reciprocal_rank": 1.0,
+            "hit_at_1": 1,
+            "hit_at_5": 1,
+            "hit_at_10": 1,
+            "retrieved_top3": [
+              "GITA_01_001",
+              "GITA_01_047",
+              "GITA_01_046"
+            ],
+            "top_score": -35.0168
           },
           {
             "query_id": "q_26",
             "category": "narrative_lookup",
             "split": "calibration",
             "target_scripture": "GITA",
-            "found_rank": null,
-            "reciprocal_rank": 0.0,
-            "hit_at_1": 0,
-            "hit_at_5": 0,
-            "hit_at_10": 0,
-            "retrieved_top3": [],
-            "top_score": 0.0
+            "found_rank": 1,
+            "reciprocal_rank": 1.0,
+            "hit_at_1": 1,
+            "hit_at_5": 1,
+            "hit_at_10": 1,
+            "retrieved_top3": [
+              "GITA_01_047",
+              "GITA_02_002",
+              "GITA_01_021"
+            ],
+            "top_score": -29.4918
           },
           {
             "query_id": "q_29",
@@ -294,21 +347,29 @@
             "hit_at_1": 0,
             "hit_at_5": 0,
             "hit_at_10": 0,
-            "retrieved_top3": [],
-            "top_score": 0.0
+            "retrieved_top3": [
+              "RAM_01_004_001",
+              "RAM_02_056_016",
+              "RAM_01_002_003"
+            ],
+            "top_score": -32.45
           },
           {
             "query_id": "q_30",
             "category": "narrative_lookup",
             "split": "calibration",
             "target_scripture": "RAMAYANA",
-            "found_rank": null,
-            "reciprocal_rank": 0.0,
+            "found_rank": 4,
+            "reciprocal_rank": 0.25,
             "hit_at_1": 0,
-            "hit_at_5": 0,
-            "hit_at_10": 0,
-            "retrieved_top3": [],
-            "top_score": 0.0
+            "hit_at_5": 1,
+            "hit_at_10": 1,
+            "retrieved_top3": [
+              "RAM_01_002_009",
+              "RAM_01_002_015",
+              "RAM_01_002_010"
+            ],
+            "top_score": -28.7501
           },
           {
             "query_id": "q_33",
@@ -320,8 +381,12 @@
             "hit_at_1": 0,
             "hit_at_5": 0,
             "hit_at_10": 0,
-            "retrieved_top3": [],
-            "top_score": 0.0
+            "retrieved_top3": [
+              "MBH_13_010_015",
+              "MBH_08_060_006",
+              "MBH_12_105_050"
+            ],
+            "top_score": -18.1698
           },
           {
             "query_id": "q_34",
@@ -333,16 +398,20 @@
             "hit_at_1": 0,
             "hit_at_5": 0,
             "hit_at_10": 0,
-            "retrieved_top3": [],
-            "top_score": 0.0
+            "retrieved_top3": [
+              "MBH_08_060_006",
+              "MBH_10_008_016",
+              "MBH_13_135_013"
+            ],
+            "top_score": -17.9151
           }
         ]
       },
       "eval": {
-        "hit_at_1": 0.0556,
-        "recall_at_5": 0.0556,
-        "recall_at_10": 0.0556,
-        "mrr": 0.0556,
+        "hit_at_1": 0.3889,
+        "recall_at_5": 0.4444,
+        "recall_at_10": 0.4444,
+        "mrr": 0.4074,
         "num_queries": 18,
         "per_query": [
           {
@@ -350,26 +419,34 @@
             "category": "english_conceptual",
             "split": "eval",
             "target_scripture": "GITA",
-            "found_rank": null,
-            "reciprocal_rank": 0.0,
-            "hit_at_1": 0,
-            "hit_at_5": 0,
-            "hit_at_10": 0,
-            "retrieved_top3": [],
-            "top_score": 0.0
+            "found_rank": 1,
+            "reciprocal_rank": 1.0,
+            "hit_at_1": 1,
+            "hit_at_5": 1,
+            "hit_at_10": 1,
+            "retrieved_top3": [
+              "GITA_02_055",
+              "GITA_06_006",
+              "GITA_02_071"
+            ],
+            "top_score": -22.1208
           },
           {
             "query_id": "q_04",
             "category": "english_conceptual",
             "split": "eval",
             "target_scripture": "GITA",
-            "found_rank": null,
-            "reciprocal_rank": 0.0,
-            "hit_at_1": 0,
-            "hit_at_5": 0,
-            "hit_at_10": 0,
-            "retrieved_top3": [],
-            "top_score": 0.0
+            "found_rank": 1,
+            "reciprocal_rank": 1.0,
+            "hit_at_1": 1,
+            "hit_at_5": 1,
+            "hit_at_10": 1,
+            "retrieved_top3": [
+              "GITA_18_066",
+              "GITA_11_018",
+              "GITA_16_011"
+            ],
+            "top_score": -23.7354
           },
           {
             "query_id": "q_07",
@@ -381,21 +458,29 @@
             "hit_at_1": 0,
             "hit_at_5": 0,
             "hit_at_10": 0,
-            "retrieved_top3": [],
-            "top_score": 0.0
+            "retrieved_top3": [
+              "RAM_02_002_048",
+              "RAM_02_109_013",
+              "RAM_06_085_016"
+            ],
+            "top_score": -31.8038
           },
           {
             "query_id": "q_08",
             "category": "english_conceptual",
             "split": "eval",
             "target_scripture": "RAMAYANA",
-            "found_rank": null,
-            "reciprocal_rank": 0.0,
-            "hit_at_1": 0,
-            "hit_at_5": 0,
-            "hit_at_10": 0,
-            "retrieved_top3": [],
-            "top_score": 0.0
+            "found_rank": 1,
+            "reciprocal_rank": 1.0,
+            "hit_at_1": 1,
+            "hit_at_5": 1,
+            "hit_at_10": 1,
+            "retrieved_top3": [
+              "RAM_03_001_001",
+              "RAM_03_042_011",
+              "RAM_01_001_043"
+            ],
+            "top_score": -31.4613
           },
           {
             "query_id": "q_11",
@@ -407,8 +492,12 @@
             "hit_at_1": 0,
             "hit_at_5": 0,
             "hit_at_10": 0,
-            "retrieved_top3": [],
-            "top_score": 0.0
+            "retrieved_top3": [
+              "MBH_06_061_045",
+              "MBH_06_061_043",
+              "MBH_13_004_002"
+            ],
+            "top_score": -24.5677
           },
           {
             "query_id": "q_12",
@@ -420,8 +509,12 @@
             "hit_at_1": 0,
             "hit_at_5": 0,
             "hit_at_10": 0,
-            "retrieved_top3": [],
-            "top_score": 0.0
+            "retrieved_top3": [
+              "MBH_08_060_006",
+              "MBH_06_031_003",
+              "MBH_09_053_010"
+            ],
+            "top_score": -17.9151
           },
           {
             "query_id": "q_15",
@@ -434,22 +527,28 @@
             "hit_at_5": 1,
             "hit_at_10": 1,
             "retrieved_top3": [
-              "GITA_04_007"
+              "GITA_04_007",
+              "GITA_14_027",
+              "GITA_04_012"
             ],
-            "top_score": -56.4179
+            "top_score": -50.1881
           },
           {
             "query_id": "q_16",
             "category": "sanskrit_iast_keyword",
             "split": "eval",
             "target_scripture": "GITA",
-            "found_rank": null,
-            "reciprocal_rank": 0.0,
-            "hit_at_1": 0,
-            "hit_at_5": 0,
-            "hit_at_10": 0,
-            "retrieved_top3": [],
-            "top_score": 0.0
+            "found_rank": 1,
+            "reciprocal_rank": 1.0,
+            "hit_at_1": 1,
+            "hit_at_5": 1,
+            "hit_at_10": 1,
+            "retrieved_top3": [
+              "GITA_18_066",
+              "GITA_15_019",
+              "GITA_18_020"
+            ],
+            "top_score": -64.3217
           },
           {
             "query_id": "q_19",
@@ -461,8 +560,12 @@
             "hit_at_1": 0,
             "hit_at_5": 0,
             "hit_at_10": 0,
-            "retrieved_top3": [],
-            "top_score": 0.0
+            "retrieved_top3": [
+              "RAM_07_079_011",
+              "RAM_07_110_009",
+              "RAM_07_022_046"
+            ],
+            "top_score": -11.2605
           },
           {
             "query_id": "q_20",
@@ -474,34 +577,46 @@
             "hit_at_1": 0,
             "hit_at_5": 0,
             "hit_at_10": 0,
-            "retrieved_top3": [],
-            "top_score": 0.0
+            "retrieved_top3": [
+              "RAM_07_039_016",
+              "RAM_07_030_005",
+              "RAM_07_025_051"
+            ],
+            "top_score": -12.6812
           },
           {
             "query_id": "q_23",
             "category": "sanskrit_iast_keyword",
             "split": "eval",
             "target_scripture": "MAHABHARATA",
-            "found_rank": null,
-            "reciprocal_rank": 0.0,
-            "hit_at_1": 0,
-            "hit_at_5": 0,
-            "hit_at_10": 0,
-            "retrieved_top3": [],
-            "top_score": 0.0
+            "found_rank": 1,
+            "reciprocal_rank": 1.0,
+            "hit_at_1": 1,
+            "hit_at_5": 1,
+            "hit_at_10": 1,
+            "retrieved_top3": [
+              "MBH_18_005_049",
+              "MBH_13_017_045",
+              "MBH_12_263_008"
+            ],
+            "top_score": -29.7492
           },
           {
             "query_id": "q_24",
             "category": "sanskrit_iast_keyword",
             "split": "eval",
             "target_scripture": "MAHABHARATA",
-            "found_rank": null,
-            "reciprocal_rank": 0.0,
-            "hit_at_1": 0,
-            "hit_at_5": 0,
-            "hit_at_10": 0,
-            "retrieved_top3": [],
-            "top_score": 0.0
+            "found_rank": 1,
+            "reciprocal_rank": 1.0,
+            "hit_at_1": 1,
+            "hit_at_5": 1,
+            "hit_at_10": 1,
+            "retrieved_top3": [
+              "MBH_01_001_001",
+              "MBH_01_004_001",
+              "MBH_01_051_006"
+            ],
+            "top_score": -14.7295
           },
           {
             "query_id": "q_27",
@@ -513,21 +628,29 @@
             "hit_at_1": 0,
             "hit_at_5": 0,
             "hit_at_10": 0,
-            "retrieved_top3": [],
-            "top_score": 0.0
+            "retrieved_top3": [
+              "GITA_11_003",
+              "GITA_18_077",
+              "GITA_09_015"
+            ],
+            "top_score": -22.5905
           },
           {
             "query_id": "q_28",
             "category": "narrative_lookup",
             "split": "eval",
             "target_scripture": "GITA",
-            "found_rank": null,
-            "reciprocal_rank": 0.0,
+            "found_rank": 3,
+            "reciprocal_rank": 0.3333,
             "hit_at_1": 0,
-            "hit_at_5": 0,
-            "hit_at_10": 0,
-            "retrieved_top3": [],
-            "top_score": 0.0
+            "hit_at_5": 1,
+            "hit_at_10": 1,
+            "retrieved_top3": [
+              "GITA_01_028",
+              "GITA_11_036",
+              "GITA_11_013"
+            ],
+            "top_score": -22.5275
           },
           {
             "query_id": "q_31",
@@ -539,8 +662,12 @@
             "hit_at_1": 0,
             "hit_at_5": 0,
             "hit_at_10": 0,
-            "retrieved_top3": [],
-            "top_score": 0.0
+            "retrieved_top3": [
+              "RAM_05_058_024",
+              "RAM_05_001_153",
+              "RAM_03_020_007"
+            ],
+            "top_score": -40.5884
           },
           {
             "query_id": "q_32",
@@ -552,8 +679,12 @@
             "hit_at_1": 0,
             "hit_at_5": 0,
             "hit_at_10": 0,
-            "retrieved_top3": [],
-            "top_score": 0.0
+            "retrieved_top3": [
+              "RAM_04_058_015",
+              "RAM_04_058_016",
+              "RAM_03_042_011"
+            ],
+            "top_score": -22.3919
           },
           {
             "query_id": "q_35",
@@ -565,8 +696,10 @@
             "hit_at_1": 0,
             "hit_at_5": 0,
             "hit_at_10": 0,
-            "retrieved_top3": [],
-            "top_score": 0.0
+            "retrieved_top3": [
+              "MBH_07_028_031"
+            ],
+            "top_score": -9.6112
           },
           {
             "query_id": "q_36",
@@ -578,8 +711,12 @@
             "hit_at_1": 0,
             "hit_at_5": 0,
             "hit_at_10": 0,
-            "retrieved_top3": [],
-            "top_score": 0.0
+            "retrieved_top3": [
+              "MBH_12_110_011",
+              "MBH_12_110_023",
+              "MBH_03_086_001"
+            ],
+            "top_score": -10.8038
           }
         ]
       }
@@ -1218,10 +1355,10 @@
     },
     "hybrid_rrf": {
       "calibration": {
-        "hit_at_1": 0.2778,
-        "recall_at_5": 0.4444,
-        "recall_at_10": 0.4444,
-        "mrr": 0.3472,
+        "hit_at_1": 0.3889,
+        "recall_at_5": 0.5,
+        "recall_at_10": 0.6111,
+        "mrr": 0.4477,
         "num_queries": 18,
         "per_query": [
           {
@@ -1229,17 +1366,17 @@
             "category": "english_conceptual",
             "split": "calibration",
             "target_scripture": "GITA",
-            "found_rank": null,
-            "reciprocal_rank": 0.0,
+            "found_rank": 10,
+            "reciprocal_rank": 0.1,
             "hit_at_1": 0,
             "hit_at_5": 0,
-            "hit_at_10": 0,
+            "hit_at_10": 1,
             "retrieved_top3": [
-              "GITA_06_010",
-              "GITA_06_023",
-              "GITA_06_012"
+              "GITA_06_012",
+              "GITA_06_020",
+              "GITA_06_034"
             ],
-            "top_score": 0.0164
+            "top_score": 0.0315
           },
           {
             "query_id": "q_02",
@@ -1253,44 +1390,44 @@
             "hit_at_10": 1,
             "retrieved_top3": [
               "GITA_02_047",
-              "GITA_18_047",
-              "GITA_18_009"
+              "GITA_03_019",
+              "GITA_03_035"
             ],
-            "top_score": 0.0164
+            "top_score": 0.0328
           },
           {
             "query_id": "q_05",
             "category": "english_conceptual",
             "split": "calibration",
             "target_scripture": "RAMAYANA",
-            "found_rank": 2,
-            "reciprocal_rank": 0.5,
-            "hit_at_1": 0,
+            "found_rank": 1,
+            "reciprocal_rank": 1.0,
+            "hit_at_1": 1,
             "hit_at_5": 1,
             "hit_at_10": 1,
             "retrieved_top3": [
-              "RAM_02_108_001",
               "RAM_03_037_013",
-              "RAM_06_131_105"
+              "RAM_02_109_019",
+              "RAM_02_108_001"
             ],
-            "top_score": 0.0164
+            "top_score": 0.0325
           },
           {
             "query_id": "q_06",
             "category": "english_conceptual",
             "split": "calibration",
             "target_scripture": "RAMAYANA",
-            "found_rank": 2,
-            "reciprocal_rank": 0.5,
-            "hit_at_1": 0,
+            "found_rank": 1,
+            "reciprocal_rank": 1.0,
+            "hit_at_1": 1,
             "hit_at_5": 1,
             "hit_at_10": 1,
             "retrieved_top3": [
-              "RAM_02_117_020",
               "RAM_02_109_010",
-              "RAM_02_075_062"
+              "RAM_01_012_007",
+              "RAM_02_019_026"
             ],
-            "top_score": 0.0164
+            "top_score": 0.0325
           },
           {
             "query_id": "q_09",
@@ -1303,11 +1440,11 @@
             "hit_at_5": 0,
             "hit_at_10": 0,
             "retrieved_top3": [
-              "MBH_12_268_007",
-              "MBH_08_066_043",
-              "MBH_12_105_050"
+              "MBH_12_110_023",
+              "MBH_05_034_051",
+              "MBH_14_094_014"
             ],
-            "top_score": 0.0164
+            "top_score": 0.0263
           },
           {
             "query_id": "q_10",
@@ -1320,11 +1457,11 @@
             "hit_at_5": 0,
             "hit_at_10": 0,
             "retrieved_top3": [
-              "MBH_12_105_050",
-              "MBH_12_268_007",
-              "MBH_08_066_043"
+              "MBH_05_034_051",
+              "MBH_01_101_024",
+              "MBH_12_110_011"
             ],
-            "top_score": 0.0164
+            "top_score": 0.0218
           },
           {
             "query_id": "q_13",
@@ -1338,44 +1475,44 @@
             "hit_at_10": 1,
             "retrieved_top3": [
               "GITA_02_047",
-              "GITA_12_011",
-              "GITA_02_049"
+              "GITA_16_024",
+              "GITA_10_010"
             ],
-            "top_score": 0.0164
+            "top_score": 0.0328
           },
           {
             "query_id": "q_14",
             "category": "sanskrit_iast_keyword",
             "split": "calibration",
             "target_scripture": "GITA",
-            "found_rank": 4,
-            "reciprocal_rank": 0.25,
-            "hit_at_1": 0,
+            "found_rank": 1,
+            "reciprocal_rank": 1.0,
+            "hit_at_1": 1,
             "hit_at_5": 1,
             "hit_at_10": 1,
             "retrieved_top3": [
-              "GITA_02_050",
+              "GITA_02_048",
               "GITA_02_049",
-              "GITA_06_012"
+              "GITA_04_041"
             ],
-            "top_score": 0.0164
+            "top_score": 0.032
           },
           {
             "query_id": "q_17",
             "category": "sanskrit_iast_keyword",
             "split": "calibration",
             "target_scripture": "RAMAYANA",
-            "found_rank": null,
-            "reciprocal_rank": 0.0,
+            "found_rank": 3,
+            "reciprocal_rank": 0.3333,
             "hit_at_1": 0,
-            "hit_at_5": 0,
-            "hit_at_10": 0,
+            "hit_at_5": 1,
+            "hit_at_10": 1,
             "retrieved_top3": [
-              "RAM_07_084_011",
-              "RAM_07_086_018",
-              "RAM_07_003_014"
+              "RAM_07_003_014",
+              "RAM_07_061_020",
+              "RAM_01_001_001"
             ],
-            "top_score": 0.0164
+            "top_score": 0.0272
           },
           {
             "query_id": "q_18",
@@ -1388,11 +1525,11 @@
             "hit_at_5": 0,
             "hit_at_10": 0,
             "retrieved_top3": [
-              "RAM_07_108_009",
-              "RAM_07_021_010",
-              "RAM_07_080_009"
+              "RAM_07_095_001",
+              "RAM_07_091_009",
+              "RAM_07_083_016"
             ],
-            "top_score": 0.0164
+            "top_score": 0.0232
           },
           {
             "query_id": "q_21",
@@ -1405,26 +1542,26 @@
             "hit_at_5": 0,
             "hit_at_10": 0,
             "retrieved_top3": [
+              "MBH_01_001_000",
               "MBH_12_059_094",
-              "MBH_14_092_006",
-              "MBH_03_007_016"
+              "MBH_05_109_017"
             ],
-            "top_score": 0.0164
+            "top_score": 0.0315
           },
           {
             "query_id": "q_22",
             "category": "sanskrit_iast_keyword",
             "split": "calibration",
             "target_scripture": "MAHABHARATA",
-            "found_rank": 1,
-            "reciprocal_rank": 1.0,
-            "hit_at_1": 1,
+            "found_rank": 2,
+            "reciprocal_rank": 0.5,
+            "hit_at_1": 0,
             "hit_at_5": 1,
             "hit_at_10": 1,
             "retrieved_top3": [
-              "MBH_01_056_033",
               "MBH_13_080_028",
-              "MBH_08_004_077"
+              "MBH_01_056_033",
+              "MBH_18_005_038"
             ],
             "top_score": 0.0164
           },
@@ -1440,10 +1577,10 @@
             "hit_at_10": 1,
             "retrieved_top3": [
               "GITA_01_001",
-              "GITA_01_002",
-              "GITA_01_047"
+              "GITA_01_047",
+              "GITA_01_002"
             ],
-            "top_score": 0.0164
+            "top_score": 0.0328
           },
           {
             "query_id": "q_26",
@@ -1457,10 +1594,10 @@
             "hit_at_10": 1,
             "retrieved_top3": [
               "GITA_01_047",
-              "GITA_11_050",
-              "GITA_11_054"
+              "GITA_01_021",
+              "GITA_02_004"
             ],
-            "top_score": 0.0164
+            "top_score": 0.0328
           },
           {
             "query_id": "q_29",
@@ -1473,28 +1610,28 @@
             "hit_at_5": 0,
             "hit_at_10": 0,
             "retrieved_top3": [
+              "RAM_03_011_030",
               "RAM_06_126_047",
-              "RAM_06_126_048",
-              "RAM_03_007_017"
+              "RAM_06_126_048"
             ],
-            "top_score": 0.0164
+            "top_score": 0.029
           },
           {
             "query_id": "q_30",
             "category": "narrative_lookup",
             "split": "calibration",
             "target_scripture": "RAMAYANA",
-            "found_rank": null,
-            "reciprocal_rank": 0.0,
+            "found_rank": 8,
+            "reciprocal_rank": 0.125,
             "hit_at_1": 0,
             "hit_at_5": 0,
-            "hit_at_10": 0,
+            "hit_at_10": 1,
             "retrieved_top3": [
               "RAM_01_002_010",
-              "RAM_01_002_029",
-              "RAM_03_014_035"
+              "RAM_01_002_015",
+              "RAM_04_030_053"
             ],
-            "top_score": 0.0164
+            "top_score": 0.0323
           },
           {
             "query_id": "q_33",
@@ -1508,8 +1645,8 @@
             "hit_at_10": 0,
             "retrieved_top3": [
               "MBH_12_049_068",
-              "MBH_12_029_068",
-              "MBH_07_146_045"
+              "MBH_13_010_015",
+              "MBH_12_029_068"
             ],
             "top_score": 0.0164
           },
@@ -1525,18 +1662,18 @@
             "hit_at_10": 0,
             "retrieved_top3": [
               "MBH_01_123_069",
-              "MBH_05_166_007",
-              "MBH_07_031_046"
+              "MBH_08_060_006",
+              "MBH_05_166_007"
             ],
             "top_score": 0.0164
           }
         ]
       },
       "eval": {
-        "hit_at_1": 0.3333,
-        "recall_at_5": 0.3889,
-        "recall_at_10": 0.3889,
-        "mrr": 0.3444,
+        "hit_at_1": 0.3889,
+        "recall_at_5": 0.4444,
+        "recall_at_10": 0.5,
+        "mrr": 0.4246,
         "num_queries": 18,
         "per_query": [
           {
@@ -1551,10 +1688,10 @@
             "hit_at_10": 1,
             "retrieved_top3": [
               "GITA_02_055",
-              "GITA_03_029",
-              "GITA_18_010"
+              "GITA_06_010",
+              "GITA_02_071"
             ],
-            "top_score": 0.0164
+            "top_score": 0.0328
           },
           {
             "query_id": "q_04",
@@ -1568,10 +1705,10 @@
             "hit_at_10": 1,
             "retrieved_top3": [
               "GITA_18_066",
-              "GITA_02_072",
-              "GITA_18_032"
+              "GITA_05_017",
+              "GITA_18_057"
             ],
-            "top_score": 0.0164
+            "top_score": 0.0328
           },
           {
             "query_id": "q_07",
@@ -1584,11 +1721,11 @@
             "hit_at_5": 0,
             "hit_at_10": 0,
             "retrieved_top3": [
-              "RAM_05_037_012",
-              "RAM_04_003_035",
-              "RAM_01_001_005"
+              "RAM_02_117_027",
+              "RAM_01_021_010",
+              "RAM_02_001_041"
             ],
-            "top_score": 0.0164
+            "top_score": 0.0301
           },
           {
             "query_id": "q_08",
@@ -1603,9 +1740,9 @@
             "retrieved_top3": [
               "RAM_03_001_001",
               "RAM_03_042_011",
-              "RAM_04_041_014"
+              "RAM_01_048_011"
             ],
-            "top_score": 0.0164
+            "top_score": 0.0328
           },
           {
             "query_id": "q_11",
@@ -1618,11 +1755,11 @@
             "hit_at_5": 0,
             "hit_at_10": 0,
             "retrieved_top3": [
-              "MBH_09_012_039",
-              "MBH_09_053_034",
-              "MBH_06_061_045"
+              "MBH_06_061_045",
+              "MBH_07_064_040",
+              "MBH_09_012_039"
             ],
-            "top_score": 0.0164
+            "top_score": 0.0323
           },
           {
             "query_id": "q_12",
@@ -1636,8 +1773,8 @@
             "hit_at_10": 0,
             "retrieved_top3": [
               "MBH_03_278_025",
-              "MBH_12_049_068",
-              "MBH_12_029_068"
+              "MBH_08_060_006",
+              "MBH_12_049_068"
             ],
             "top_score": 0.0164
           },
@@ -1653,8 +1790,8 @@
             "hit_at_10": 1,
             "retrieved_top3": [
               "GITA_04_007",
-              "GITA_14_009",
-              "GITA_17_003"
+              "GITA_17_003",
+              "GITA_06_002"
             ],
             "top_score": 0.0328
           },
@@ -1670,10 +1807,10 @@
             "hit_at_10": 1,
             "retrieved_top3": [
               "GITA_18_066",
-              "GITA_14_016",
-              "GITA_12_011"
+              "GITA_02_065",
+              "GITA_12_004"
             ],
-            "top_score": 0.0164
+            "top_score": 0.0328
           },
           {
             "query_id": "q_19",
@@ -1687,8 +1824,8 @@
             "hit_at_10": 0,
             "retrieved_top3": [
               "RAM_07_032_038",
-              "RAM_07_053_024",
-              "RAM_07_026_045"
+              "RAM_07_079_011",
+              "RAM_07_053_024"
             ],
             "top_score": 0.0164
           },
@@ -1704,8 +1841,8 @@
             "hit_at_10": 0,
             "retrieved_top3": [
               "RAM_07_035_036",
-              "RAM_07_084_010",
-              "RAM_07_086_018"
+              "RAM_07_039_016",
+              "RAM_07_030_005"
             ],
             "top_score": 0.0164
           },
@@ -1714,15 +1851,15 @@
             "category": "sanskrit_iast_keyword",
             "split": "eval",
             "target_scripture": "MAHABHARATA",
-            "found_rank": null,
-            "reciprocal_rank": 0.0,
-            "hit_at_1": 0,
-            "hit_at_5": 0,
-            "hit_at_10": 0,
+            "found_rank": 1,
+            "reciprocal_rank": 1.0,
+            "hit_at_1": 1,
+            "hit_at_5": 1,
+            "hit_at_10": 1,
             "retrieved_top3": [
+              "MBH_18_005_049",
               "MBH_14_093_006",
-              "MBH_14_093_004",
-              "MBH_06_108_005"
+              "MBH_14_093_004"
             ],
             "top_score": 0.0164
           },
@@ -1731,17 +1868,17 @@
             "category": "sanskrit_iast_keyword",
             "split": "eval",
             "target_scripture": "MAHABHARATA",
-            "found_rank": 5,
-            "reciprocal_rank": 0.2,
-            "hit_at_1": 0,
+            "found_rank": 1,
+            "reciprocal_rank": 1.0,
+            "hit_at_1": 1,
             "hit_at_5": 1,
             "hit_at_10": 1,
             "retrieved_top3": [
+              "MBH_01_001_001",
               "MBH_07_064_019",
-              "MBH_07_083_032",
-              "MBH_07_149_024"
+              "MBH_07_083_032"
             ],
-            "top_score": 0.0164
+            "top_score": 0.0318
           },
           {
             "query_id": "q_27",
@@ -1758,41 +1895,41 @@
               "GITA_09_015",
               "GITA_01_028"
             ],
-            "top_score": 0.0164
+            "top_score": 0.0328
           },
           {
             "query_id": "q_28",
             "category": "narrative_lookup",
             "split": "eval",
             "target_scripture": "GITA",
-            "found_rank": 1,
-            "reciprocal_rank": 1.0,
-            "hit_at_1": 1,
+            "found_rank": 2,
+            "reciprocal_rank": 0.5,
+            "hit_at_1": 0,
             "hit_at_5": 1,
             "hit_at_10": 1,
             "retrieved_top3": [
-              "GITA_11_013",
               "GITA_01_028",
-              "GITA_08_014"
+              "GITA_11_013",
+              "GITA_03_036"
             ],
-            "top_score": 0.0164
+            "top_score": 0.0325
           },
           {
             "query_id": "q_31",
             "category": "narrative_lookup",
             "split": "eval",
             "target_scripture": "RAMAYANA",
-            "found_rank": null,
-            "reciprocal_rank": 0.0,
+            "found_rank": 7,
+            "reciprocal_rank": 0.1429,
             "hit_at_1": 0,
             "hit_at_5": 0,
-            "hit_at_10": 0,
+            "hit_at_10": 1,
             "retrieved_top3": [
               "RAM_05_001_153",
-              "RAM_02_072_042",
-              "RAM_03_012_016"
+              "RAM_05_058_024",
+              "RAM_02_072_042"
             ],
-            "top_score": 0.0164
+            "top_score": 0.0325
           },
           {
             "query_id": "q_32",
@@ -1805,11 +1942,11 @@
             "hit_at_5": 0,
             "hit_at_10": 0,
             "retrieved_top3": [
-              "RAM_05_034_010",
-              "RAM_05_002_028",
-              "RAM_06_065_001"
+              "RAM_01_001_050",
+              "RAM_03_036_024",
+              "RAM_03_054_011"
             ],
-            "top_score": 0.0164
+            "top_score": 0.031
           },
           {
             "query_id": "q_35",
@@ -1822,9 +1959,9 @@
             "hit_at_5": 0,
             "hit_at_10": 0,
             "retrieved_top3": [
+              "MBH_07_028_031",
               "MBH_12_234_005",
-              "MBH_12_232_001",
-              "MBH_14_036_011"
+              "MBH_12_232_001"
             ],
             "top_score": 0.0164
           },
@@ -1839,11 +1976,11 @@
             "hit_at_5": 0,
             "hit_at_10": 0,
             "retrieved_top3": [
-              "MBH_13_057_016",
-              "MBH_12_105_050",
-              "MBH_12_234_005"
+              "MBH_05_034_051",
+              "MBH_13_129_046",
+              "MBH_12_110_011"
             ],
-            "top_score": 0.0164
+            "top_score": 0.0278
           }
         ]
       }
@@ -1853,22 +1990,22 @@
     "english_conceptual": {
       "dense_t_high": 0.432,
       "dense_t_low": 0.294,
-      "rrf_t_high": 0.015,
-      "rrf_t_low": 0.0105,
+      "rrf_t_high": 0.026,
+      "rrf_t_low": 0.0211,
       "samples_calibrated": 3
     },
     "sanskrit_iast_keyword": {
-      "dense_t_high": 0.478,
+      "dense_t_high": 0.4,
       "dense_t_low": 0.25,
-      "rrf_t_high": 0.015,
-      "rrf_t_low": 0.0102,
-      "samples_calibrated": 3
+      "rrf_t_high": 0.0194,
+      "rrf_t_low": 0.0107,
+      "samples_calibrated": 4
     },
     "narrative_lookup": {
       "dense_t_high": 0.495,
       "dense_t_low": 0.407,
-      "rrf_t_high": 0.015,
-      "rrf_t_low": 0.0107,
+      "rrf_t_high": 0.0262,
+      "rrf_t_low": 0.0213,
       "samples_calibrated": 2
     }
   }
