@@ -42,6 +42,8 @@ class CitationCard(BaseModel):
     transliteration: str = ""
     translation: str = ""
     commentary: Optional[str] = None
+    translator: str = ""
+    translation_manifest_id: Optional[str] = None
     source_status: str
     translation_status: str
     data_status: str
@@ -332,6 +334,26 @@ class RagService:
         ]
         return best_citation, ordered_citations
 
+    def _is_verified_cleared_manifest(self, manifest_id: Optional[str]) -> bool:
+        """
+        Verifies that the linked provenance manifest in corpus_provenance_manifests
+        is explicitly verified and redistribution-cleared.
+        """
+        if not manifest_id:
+            return False
+        conn = sqlite3.connect(self.db_path)
+        try:
+            row = conn.execute(
+                "SELECT verification_status, redistribution_cleared "
+                "FROM corpus_provenance_manifests WHERE manifest_id = ?",
+                (manifest_id,),
+            ).fetchone()
+            return bool(row and row[0] == "verified" and row[1] == 1)
+        except sqlite3.OperationalError:
+            return False
+        finally:
+            conn.close()
+
     def hydrate_citations(self, verse_ids: list[str]) -> list[CitationCard]:
         if not verse_ids:
             return []
@@ -349,6 +371,7 @@ class RagService:
         for vid in verse_ids:
             if vid in row_map:
                 r = row_map[vid]
+                r_keys = r.keys()
                 citations.append(CitationCard(
                     id=r["id"],
                     scripture=r["scripture"],
@@ -357,6 +380,8 @@ class RagService:
                     transliteration=r["transliteration"] or "",
                     translation=r["translation"] or r["word_meaning"] or "",
                     commentary=r["commentary"],
+                    translator=(r["translator"] or "") if "translator" in r_keys else "",
+                    translation_manifest_id=r["translation_manifest_id"] if "translation_manifest_id" in r_keys else None,
                     source_status=r["source_status"],
                     translation_status=r["translation_status"],
                     data_status=r["data_status"]
@@ -470,13 +495,12 @@ class RagService:
             
         top_c = candidates[0]
         
-        # Status qualification
-        # Critical rule: word_gloss_only never qualifies for 'supported'
-        if top_c.translation_status == "word_gloss_only":
-            qualifying_status = "limited_evidence"
-        elif top_c.translation_status in ("sanskrit_only", "missing"):
-            qualifying_status = "limited_evidence"
-        elif (top_c.dense_cosine >= dense_t_high or top_c.rrf_score >= rrf_t_high) and top_c.translation_status in ("local_prose_unverified", "verified_prose"):
+        # Pre-LLM Status Qualification (provisional; final status is strictly bounded by primary_citation below)
+        # Only verified_prose may qualify for 'supported'; local_prose_unverified, word_gloss_only,
+        # unverified_aligned, and missing/sanskrit_only remain strictly capped at 'limited_evidence'.
+        if top_c.translation_status == "verified_prose" and (
+            top_c.dense_cosine >= dense_t_high or top_c.rrf_score >= rrf_t_high
+        ):
             qualifying_status = "supported"
         else:
             qualifying_status = "limited_evidence"
@@ -510,7 +534,8 @@ class RagService:
         # 6. Citation Validation & Hydration
         primary_citation = None
         all_citations = []
-        final_status = qualifying_status
+        final_status = "limited_evidence"
+        cand_lookup = {c.id: c for c in candidates}
         
         if gemini_output:
             answer_text = gemini_output.answer
@@ -524,8 +549,19 @@ class RagService:
                 query=expanded_query,
                 answer_text=answer_text
             )
-            if primary_citation is None:
-                # No valid relevant primary citation -> degrade to limited_evidence (NO fallback to candidates[0])
+            # Final Evidence Gate Bounding: primary_citation cannot carry a stronger status than its own
+            # translation_status, provenance manifest, and score support.
+            if primary_citation is not None and primary_citation.translation_status == "verified_prose":
+                primary_cand = cand_lookup.get(primary_citation.id)
+                meets_high = bool(
+                    primary_cand
+                    and (primary_cand.dense_cosine >= dense_t_high or primary_cand.rrf_score >= rrf_t_high)
+                )
+                if meets_high and self._is_verified_cleared_manifest(primary_citation.translation_manifest_id):
+                    final_status = "supported"
+                else:
+                    final_status = "limited_evidence"
+            else:
                 final_status = "limited_evidence"
         else:
             # Controlled fallback if Gemini is unavailable / offline (NO automatic candidates[0] citation)

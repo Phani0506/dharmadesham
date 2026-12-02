@@ -10,6 +10,7 @@ Outputs:
 - Calibrated T_low and T_high thresholds per category.
 """
 
+import argparse
 import os
 import sys
 import json
@@ -156,6 +157,20 @@ def calibrate_thresholds(retriever: HybridRetriever, calibration_queries: list[d
     return calibrated
 
 def main():
+    parser = argparse.ArgumentParser(description="Dharmadesham Retrieval Benchmark & Calibration")
+    parser.add_argument(
+        "--output",
+        type=Path,
+        default=REPORT_PATH,
+        help="Path to write benchmark report JSON (defaults to benchmark_report.json)",
+    )
+    parser.add_argument(
+        "--no-recalibrate",
+        action="store_true",
+        help="Observation mode: skip threshold recalibration and preserve existing thresholds",
+    )
+    args = parser.parse_args()
+
     print("=" * 60)
     print("DHARMADESHAM RETRIEVAL BENCHMARK & CALIBRATION")
     print("=" * 60)
@@ -214,18 +229,25 @@ def main():
             "eval": evaluate_method(retriever, eval_queries, m, top_k=10)
         }
         
-    print("\n--- Calibrating Evidence Gate Thresholds ---")
-    calibrated = calibrate_thresholds(retriever, calibration_queries)
-    report["calibrated_thresholds"] = calibrated
-    for cat, thresh in calibrated.items():
-        print(f"  {cat}:")
-        print(f"    Dense Cosine: T_high={thresh['dense_t_high']}, T_low={thresh['dense_t_low']}")
-        print(f"    Hybrid RRF:   T_high={thresh['rrf_t_high']}, T_low={thresh['rrf_t_low']}")
-        
-    with open(REPORT_PATH, "w", encoding="utf-8") as f:
+    if args.no_recalibrate:
+        print("\n--- Observation Mode (--no-recalibrate): Preserving existing calibrated thresholds ---")
+        if REPORT_PATH.exists():
+            with open(REPORT_PATH, "r", encoding="utf-8") as f:
+                report["calibrated_thresholds"] = json.load(f).get("calibrated_thresholds", {})
+    else:
+        print("\n--- Calibrating Evidence Gate Thresholds ---")
+        calibrated = calibrate_thresholds(retriever, calibration_queries)
+        report["calibrated_thresholds"] = calibrated
+        for cat, thresh in calibrated.items():
+            print(f"  {cat}:")
+            print(f"    Dense Cosine: T_high={thresh['dense_t_high']}, T_low={thresh['dense_t_low']}")
+            print(f"    Hybrid RRF:   T_high={thresh['rrf_t_high']}, T_low={thresh['rrf_t_low']}")
+
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    with open(args.output, "w", encoding="utf-8") as f:
         json.dump(report, f, indent=2)
-        
-    print(f"\nBenchmark report successfully written to {REPORT_PATH}")
+
+    print(f"\nBenchmark report successfully written to {args.output}")
 
 if __name__ == "__main__":
     main()

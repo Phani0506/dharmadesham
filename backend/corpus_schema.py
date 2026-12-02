@@ -190,13 +190,214 @@ CREATE TRIGGER IF NOT EXISTS verses_au AFTER UPDATE ON verses BEGIN
         new.word_meaning, new.translation
     );
 END;
+
+CREATE TABLE IF NOT EXISTS corpus_provenance_manifests (
+    manifest_id TEXT PRIMARY KEY,
+    scripture TEXT NOT NULL,
+    scope_target TEXT NOT NULL
+        CHECK (scope_target IN ('sanskrit_source', 'english_translation', 'combined')),
+    verification_status TEXT NOT NULL
+        CHECK (verification_status IN ('audit_only', 'unverified', 'pending_review', 'verified', 'rejected')),
+    licensing_status TEXT NOT NULL
+        CHECK (licensing_status IN (
+            'unknown_unverified',
+            'pending_clearance',
+            'cleared_public_domain',
+            'cleared_permissive_license',
+            'restricted_blocked'
+        )),
+    redistribution_cleared INTEGER NOT NULL DEFAULT 0
+        CHECK (redistribution_cleared IN (0, 1)),
+    edition_title TEXT DEFAULT NULL,
+    translator_or_editor TEXT DEFAULT NULL,
+    publisher TEXT DEFAULT NULL,
+    publication_year INTEGER DEFAULT NULL,
+    source_url_or_scan TEXT DEFAULT NULL,
+    copyright_jurisdiction_notes TEXT NOT NULL DEFAULT '',
+    input_file_path TEXT DEFAULT NULL,
+    input_file_sha256 TEXT NOT NULL,
+    recorded_by TEXT NOT NULL,
+    recorded_at TEXT NOT NULL,
+    verified_by TEXT DEFAULT NULL,
+    verified_at TEXT DEFAULT NULL,
+    audit_notes TEXT DEFAULT '',
+    CHECK (
+        (redistribution_cleared = 1 AND licensing_status IN ('cleared_public_domain', 'cleared_permissive_license'))
+        OR (redistribution_cleared = 0 AND licensing_status NOT IN ('cleared_public_domain', 'cleared_permissive_license'))
+    ),
+    CHECK (
+        (verification_status = 'verified'
+            AND redistribution_cleared = 1
+            AND length(trim(coalesce(edition_title, ''))) > 0
+            AND length(trim(coalesce(translator_or_editor, ''))) > 0
+            AND length(trim(coalesce(source_url_or_scan, ''))) > 0
+            AND length(trim(coalesce(verified_by, ''))) > 0
+            AND length(trim(coalesce(verified_at, ''))) > 0)
+        OR (verification_status != 'verified'
+            AND verified_by IS NULL
+            AND verified_at IS NULL)
+    )
+);
+
+CREATE TABLE IF NOT EXISTS mbh_export_batches (
+    export_id TEXT PRIMARY KEY,
+    exported_at TEXT NOT NULL,
+    row_count INTEGER NOT NULL,
+    export_batch_sha256 TEXT NOT NULL,
+    manifest_json TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS alignment_reviews (
+    review_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    verse_id TEXT NOT NULL REFERENCES verses(id),
+    export_id TEXT NOT NULL REFERENCES mbh_export_batches(export_id),
+    candidate_checksum TEXT NOT NULL,
+    decision_fingerprint TEXT NOT NULL UNIQUE,
+    previous_translation_status TEXT NOT NULL,
+    review_status TEXT NOT NULL
+        CHECK (review_status IN ('unverified_aligned', 'approved', 'rejected')),
+    source_verified INTEGER NOT NULL DEFAULT 0
+        CHECK (source_verified IN (0, 1)),
+    translation_manifest_id TEXT DEFAULT NULL REFERENCES corpus_provenance_manifests(manifest_id),
+    promoted_to_verified_prose INTEGER NOT NULL DEFAULT 0
+        CHECK (promoted_to_verified_prose IN (0, 1)),
+    supersedes_review_id INTEGER DEFAULT NULL REFERENCES alignment_reviews(review_id),
+    reviewer TEXT NOT NULL,
+    reviewed_at TEXT NOT NULL,
+    source_evidence TEXT NOT NULL,
+    notes TEXT DEFAULT ''
+);
+
+CREATE INDEX IF NOT EXISTS idx_alignment_reviews_verse
+    ON alignment_reviews(verse_id, review_id DESC);
+
+CREATE TRIGGER IF NOT EXISTS alignment_reviews_no_update
+BEFORE UPDATE ON alignment_reviews
+BEGIN
+    SELECT RAISE(ABORT, 'alignment_reviews is append-only');
+END;
+
+CREATE TRIGGER IF NOT EXISTS alignment_reviews_no_delete
+BEFORE DELETE ON alignment_reviews
+BEGIN
+    SELECT RAISE(ABORT, 'alignment_reviews is append-only');
+END;
+
+CREATE TABLE IF NOT EXISTS commentaries (
+    id TEXT PRIMARY KEY,
+    scripture TEXT NOT NULL,
+    chapter_or_sarga INTEGER NOT NULL DEFAULT 0,
+    verse_id TEXT DEFAULT NULL REFERENCES verses(id),
+    covered_verse_ids TEXT DEFAULT '[]',
+    granularity TEXT NOT NULL
+        CHECK (granularity IN ('work_intro', 'discourse_intro', 'verse', 'verse_span', 'footnote')),
+    content_type TEXT NOT NULL
+        CHECK (content_type IN (
+            'bhashyam_translation',
+            'bhashyam_sanskrit',
+            'sub_commentary_translation',
+            'editorial_note',
+            'guru_teaching'
+        )),
+    tradition_or_school TEXT DEFAULT 'Advaita Vedanta',
+    original_author TEXT NOT NULL,
+    work_title TEXT NOT NULL,
+    translator TEXT DEFAULT '',
+    language TEXT NOT NULL DEFAULT 'en',
+    text TEXT NOT NULL,
+    text_norm TEXT NOT NULL DEFAULT '',
+    edition_reference TEXT NOT NULL,
+    page_start INTEGER DEFAULT NULL,
+    page_end INTEGER DEFAULT NULL,
+    sequence_order INTEGER NOT NULL,
+    manifest_id TEXT NOT NULL REFERENCES corpus_provenance_manifests(manifest_id),
+    source_status TEXT NOT NULL DEFAULT 'local_present_unverified'
+        CHECK (source_status IN ('edition_verified', 'local_present_unverified', 'unverified')),
+    translation_status TEXT NOT NULL DEFAULT 'unverified_aligned'
+        CHECK (translation_status IN ('verified_prose', 'local_prose_unverified', 'unverified_aligned', 'sanskrit_original')),
+    data_status TEXT NOT NULL DEFAULT 'unverified'
+        CHECK (data_status IN ('verified', 'unverified')),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_commentaries_verse
+    ON commentaries(verse_id, content_type, sequence_order);
+
+CREATE INDEX IF NOT EXISTS idx_commentaries_scope
+    ON commentaries(scripture, chapter_or_sarga, content_type);
+
+CREATE VIRTUAL TABLE IF NOT EXISTS commentaries_fts USING fts5(
+    id UNINDEXED,
+    scripture UNINDEXED,
+    verse_id UNINDEXED,
+    content_type UNINDEXED,
+    original_author,
+    work_title,
+    edition_reference,
+    text,
+    text_norm,
+    content='commentaries',
+    content_rowid='rowid',
+    tokenize="unicode61 remove_diacritics 0 categories 'L* N* M* Co'"
+);
+
+CREATE TRIGGER IF NOT EXISTS commentaries_ai AFTER INSERT ON commentaries BEGIN
+    INSERT INTO commentaries_fts(
+        rowid, id, scripture, verse_id, content_type,
+        original_author, work_title, edition_reference, text, text_norm
+    ) VALUES (
+        new.rowid, new.id, new.scripture, new.verse_id, new.content_type,
+        new.original_author, new.work_title, new.edition_reference, new.text, new.text_norm
+    );
+END;
+
+CREATE TRIGGER IF NOT EXISTS commentaries_ad AFTER DELETE ON commentaries BEGIN
+    INSERT INTO commentaries_fts(
+        commentaries_fts, rowid, id, scripture, verse_id, content_type,
+        original_author, work_title, edition_reference, text, text_norm
+    ) VALUES (
+        'delete', old.rowid, old.id, old.scripture, old.verse_id, old.content_type,
+        old.original_author, old.work_title, old.edition_reference, old.text, old.text_norm
+    );
+END;
+
+CREATE TRIGGER IF NOT EXISTS commentaries_au AFTER UPDATE ON commentaries BEGIN
+    INSERT INTO commentaries_fts(
+        commentaries_fts, rowid, id, scripture, verse_id, content_type,
+        original_author, work_title, edition_reference, text, text_norm
+    ) VALUES (
+        'delete', old.rowid, old.id, old.scripture, old.verse_id, old.content_type,
+        old.original_author, old.work_title, old.edition_reference, old.text, old.text_norm
+    );
+    INSERT INTO commentaries_fts(
+        rowid, id, scripture, verse_id, content_type,
+        original_author, work_title, edition_reference, text, text_norm
+    ) VALUES (
+        new.rowid, new.id, new.scripture, new.verse_id, new.content_type,
+        new.original_author, new.work_title, new.edition_reference, new.text, new.text_norm
+    );
+END;
 """
+
+def ensure_phase2a_schema(conn: sqlite3.Connection) -> None:
+    """
+    Idempotently applies Phase 2A additive provenance/review tables, triggers,
+    and nullable verses.translation_manifest_id column without touching existing rows.
+    """
+    conn.executescript(SCHEMA_SQL)
+    cols = {r[1] for r in conn.execute("PRAGMA table_info(verses)").fetchall()}
+    if "translation_manifest_id" not in cols:
+        conn.execute(
+            "ALTER TABLE verses ADD COLUMN translation_manifest_id TEXT DEFAULT NULL "
+            "REFERENCES corpus_provenance_manifests(manifest_id)"
+        )
+    conn.commit()
 
 def init_scriptures_db(db_path: Path = DEFAULT_DB_PATH) -> sqlite3.Connection:
     """Initializes scriptures.db with canonical verses table, FTS5 virtual table, and triggers."""
     conn = sqlite3.connect(db_path)
     conn.row_factory = sqlite3.Row
-    conn.executescript(SCHEMA_SQL)
+    ensure_phase2a_schema(conn)
     return conn
 
 class VerseRecord(BaseModel):
@@ -222,4 +423,78 @@ class VerseRecord(BaseModel):
     source_status: Literal["edition_verified", "local_present_unverified", "unverified"] = "local_present_unverified"
     translation_status: Literal["verified_prose", "local_prose_unverified", "word_gloss_only", "unverified_aligned", "missing"] = "missing"
     data_status: Literal["verified", "unverified", "sanskrit_only"] = "sanskrit_only"
+    translation_manifest_id: Optional[str] = None
+
+class ProvenanceManifest(BaseModel):
+    manifest_id: str
+    scripture: str
+    scope_target: Literal["sanskrit_source", "english_translation", "combined"]
+    verification_status: Literal["audit_only", "unverified", "pending_review", "verified", "rejected"]
+    licensing_status: Literal[
+        "unknown_unverified",
+        "pending_clearance",
+        "cleared_public_domain",
+        "cleared_permissive_license",
+        "restricted_blocked",
+    ]
+    redistribution_cleared: bool = False
+    edition_title: Optional[str] = None
+    translator_or_editor: Optional[str] = None
+    publisher: Optional[str] = None
+    publication_year: Optional[int] = None
+    source_url_or_scan: Optional[str] = None
+    copyright_jurisdiction_notes: str = ""
+    input_file_path: Optional[str] = None
+    input_file_sha256: str
+    recorded_by: str
+    recorded_at: str
+    verified_by: Optional[str] = None
+    verified_at: Optional[str] = None
+    audit_notes: str = ""
+
+class AlignmentReviewRecord(BaseModel):
+    verse_id: str
+    export_id: str
+    candidate_checksum: str
+    decision_fingerprint: str
+    previous_translation_status: str
+    review_status: Literal["unverified_aligned", "approved", "rejected"]
+    source_verified: bool = False
+    translation_manifest_id: Optional[str] = None
+    promoted_to_verified_prose: bool = False
+    supersedes_review_id: Optional[int] = None
+    reviewer: str
+    reviewed_at: str
+    source_evidence: str
+    notes: str = ""
+
+class CommentaryRecord(BaseModel):
+    id: str
+    scripture: str
+    chapter_or_sarga: int = 0
+    verse_id: Optional[str] = None
+    covered_verse_ids: str = "[]"
+    granularity: Literal["work_intro", "discourse_intro", "verse", "verse_span", "footnote"]
+    content_type: Literal[
+        "bhashyam_translation",
+        "bhashyam_sanskrit",
+        "sub_commentary_translation",
+        "editorial_note",
+        "guru_teaching",
+    ]
+    tradition_or_school: str = "Advaita Vedanta"
+    original_author: str
+    work_title: str
+    translator: str = ""
+    language: str = "en"
+    text: str
+    text_norm: str = ""
+    edition_reference: str
+    page_start: Optional[int] = None
+    page_end: Optional[int] = None
+    sequence_order: int
+    manifest_id: str
+    source_status: Literal["edition_verified", "local_present_unverified", "unverified"] = "local_present_unverified"
+    translation_status: Literal["verified_prose", "local_prose_unverified", "unverified_aligned", "sanskrit_original"] = "unverified_aligned"
+    data_status: Literal["verified", "unverified"] = "unverified"
 

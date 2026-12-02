@@ -229,3 +229,37 @@ This log tracks sequential execution, exact commands, outputs, verification test
 - **Frontend Graceful Error Handling (`frontend/src/services/api.js`, `frontend/src/App.jsx`):** Parsed backend `detail` and HTTP `status` on non-OK responses so HTTP `409` / `400` errors display a clear toast and roll back the optimistic user bubble instead of showing an offline notice.
 - **Regression Tests Added (`backend/tests/test_phase15_stabilization.py`):** 4 new tests covering same-scope acceptance, Gita→Ramayana rejection (409), Ramayana→Mahabharata rejection (409), history & scope immutability, and fresh conversation creation for all 3 scriptures.
 - **Total Backend Tests:** **20 / 20 PASSED** (`pytest backend/tests/ -v`). Frontend `npm run lint` (0 errors) and `npm run build` passed.
+
+---
+
+## Phase 2A — Corpus Enhancement Infrastructure (Batches 1–3, Pre-Batch 4 Hold)
+
+**Execution Date:** 2026-11-26  
+**Status:** `BATCHES 1-3 COMPLETE (HELD BEFORE BATCH 4 LIVE PROMOTION)`
+
+### 1. Backup & Additive Schema (Batch 1)
+- **WAL-Safe Backup:** `_archive_backup/pre_phase2a_20261126_080355/` (`scriptures.db` integrity `ok`, 97,924 verses, plus `backup_manifest.json` with SHA-256 digests of `scriptures.db`, `chats.db`, and `backend/indexes/*.index`).
+- **Additive Schema (`backend/corpus_schema.py`):** Added `corpus_provenance_manifests`, `mbh_export_batches`, append-only `alignment_reviews` (with `BEFORE UPDATE` / `BEFORE DELETE` abort triggers), and idempotent `ensure_phase2a_schema()` adding `verses.translation_manifest_id`.
+- **Ramayana Read-Only Audit (`backend/scripts/audit_ramayana_provenance.py`):** Recorded `ramayana_local_json_audit_v1` (`verification_status='audit_only'`, `licensing_status='unknown_unverified'`, `redistribution_cleared=0`). Zero `verses` rows modified (`23,402` intact).
+- **Shukla Yajur Veda Guard:** `BlockedCorpusError` verified intact (`0` rows).
+
+### 2. Gita Prose & Mahabharata Review Pipelines (Batch 2)
+- **Gita Dual-Gate Ingestion (`backend/scripts/ingest_gita_prose.py`):** Implemented Safeguard A (manifest, licensing, SHA-256 gate) and Safeguard B (701/701 structural + Chapter 13.1 offset + duplicate/length/anchor checks) with non-destructive `UPDATE` and independent translation vs. Sanskrit source provenance.
+- **Mahabharata Review Export (`backend/scripts/export_mbh_review.py`):** Exported all 93 `unverified_aligned` rows read-only to:
+  - `backend/data/reviews/mbh_review_93.csv`
+  - `backend/data/reviews/mbh_review_93.manifest.json` (`export_id=mbh_review_20261126T080608Z`)
+- **Mahabharata Review Importer (`backend/scripts/apply_mbh_review.py`):** Enforces per-row `candidate_checksum` + manifest validation, mandatory `reviewer`/`reviewed_at`/`source_evidence`, idempotency (`decision_fingerprint`), append-only history, and separation of alignment approval from licensing clearance.
+
+### 3. Evidence Gate, Provenance UI Labels & Benchmark CLI (Batch 3)
+- **Evidence Gate (`backend/rag_service.py`):** Capped `local_prose_unverified` at `limited_evidence`; bounded `supported` strictly by `primary_citation` (`verified_prose` + verified/cleared `translation_manifest_id` + score >= `T_high`); preserved calibrated `T_low`/`T_high` thresholds untouched; exposed `translator` and `translation_manifest_id` on `CitationCard`.
+- **Frontend Provenance Labels (`frontend/src/services/api.js`, `StructuredBotMessage.jsx`, `VerseContextModal.jsx`):** Added distinct `translationProvenanceLabel` and `sanskritProvenanceLabel` rendering on citation cards and full-context modal.
+- **Benchmark Observation Mode (`backend/eval/benchmark_retrieval.py`):** Added `--output` and `--no-recalibrate` CLI flags.
+
+### 4. Verification Results & Batch 4 Inputs Required
+- **Backend `pytest dharmadesham/backend/tests/ -v`:** **25 / 25 PASSED in 40.58s** (all 20 original Phase 1/1.5 tests untouched + 5 new Phase 2A tests on isolated SQLite copies).
+- **Frontend `npm run lint`:** PASSED (0 errors, 0 warnings).
+- **Frontend `npm run build`:** PASSED (`vite build` succeeded in 2.73s).
+- **Live `scriptures.db` State:** 100% unchanged (`GITA`: 701 `word_gloss_only`; `RAMAYANA`: 19,828 `local_prose_unverified` + 3,574 `missing`; `MAHABHARATA`: 93 `unverified_aligned` + 73,728 `missing`).
+- **Expected Batch 4 Inputs (Pending Human Supply/Review):**
+  - Mahabharata human-reviewed CSV & manifest: `backend/data/reviews/mbh_review_93.csv` + `backend/data/reviews/mbh_review_93.manifest.json`
+  - Bhagavad Gita verified prose & manifest: `backend/data/gita_prose_verified.json` + `backend/data/gita_prose_manifest.json`

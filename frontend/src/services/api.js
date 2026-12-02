@@ -15,12 +15,43 @@
 const CHATS_URL = '/api/chats';
 const CHAT_QUERY_URL = '/api/chat';
 
+function buildProvenanceLabels(rawCitation) {
+  const translator = (rawCitation.translator || '').trim();
+  const tStatus = rawCitation.translation_status || null;
+  const sStatus = rawCitation.source_status || null;
+
+  let translationProvenanceLabel = null;
+  if (tStatus === 'verified_prose') {
+    translationProvenanceLabel = translator
+      ? `Verified English translation — ${translator}`
+      : 'Verified English translation';
+  } else if (tStatus === 'local_prose_unverified') {
+    translationProvenanceLabel = 'Unverified local translation';
+  } else if (tStatus === 'word_gloss_only') {
+    translationProvenanceLabel = 'Word-by-word gloss only (prose unverified)';
+  } else if (tStatus === 'unverified_aligned') {
+    translationProvenanceLabel = 'Unreviewed candidate translation';
+  } else if (tStatus === 'missing') {
+    translationProvenanceLabel = 'Sanskrit text only (no English translation)';
+  }
+
+  let sanskritProvenanceLabel = null;
+  if (sStatus === 'edition_verified') {
+    sanskritProvenanceLabel = 'Sanskrit edition verified';
+  } else if (sStatus === 'local_present_unverified' || sStatus === 'unverified') {
+    sanskritProvenanceLabel = 'Sanskrit text: local corpus (edition unverified)';
+  }
+
+  return { translationProvenanceLabel, sanskritProvenanceLabel };
+}
+
 /**
  * Normalize a single citation object from either backend Phase-1 schema
  * (`source_reference`) or frontend/legacy schema (`reference`).
  */
 function normalizeCitation(rawCitation, fallbackFullContext = '', relatedVerses = []) {
   if (!rawCitation) return null;
+  const { translationProvenanceLabel, sanskritProvenanceLabel } = buildProvenanceLabels(rawCitation);
   return {
     id: rawCitation.id || null,
     scripture: rawCitation.scripture || null,
@@ -28,9 +59,13 @@ function normalizeCitation(rawCitation, fallbackFullContext = '', relatedVerses 
     transliteration: rawCitation.transliteration || '',
     reference: rawCitation.source_reference || rawCitation.reference || '',
     translation: rawCitation.translation || '',
+    translator: rawCitation.translator || '',
+    translationManifestId: rawCitation.translation_manifest_id || null,
     sourceStatus: rawCitation.source_status || null,
     translationStatus: rawCitation.translation_status || null,
     dataStatus: rawCitation.data_status || null,
+    translationProvenanceLabel,
+    sanskritProvenanceLabel,
     fullContext: rawCitation.full_context || rawCitation.commentary || fallbackFullContext || '',
     relatedVerses
   };

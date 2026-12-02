@@ -27,6 +27,13 @@ export default function VerseContextModal({ modalData, onClose }) {
               <div className="dd-verse-sanskrit">{citation.sanskrit}</div>
               <span className="dd-verse-ref">{citation.reference}</span>
               <div className="dd-verse-translation">{citation.translation}</div>
+              {(citation.translationProvenanceLabel || citation.sanskritProvenanceLabel) && (
+                <div style={{ marginTop: 8, paddingTop: 6, borderTop: '1px dashed #e6cdb2', fontSize: 10.5, color: '#7a5a43' }}>
+                  {[citation.translationProvenanceLabel, citation.sanskritProvenanceLabel]
+                    .filter(Boolean)
+                    .join(' · ')}
+                </div>
+              )}
             </div>
             <h4 style={{ fontFamily: 'var(--font-serif)', fontSize: 14.5, margin: '12px 0 5px' }}>
               Historical & Philosophical Context

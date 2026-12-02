@@ -1,0 +1,280 @@
+﻿export_id,verse_id,book_or_kanda,chapter_or_sarga,verse_num,source_reference,source_id,sanskrit,transliteration,candidate_translation,candidate_checksum,review_status,source_verified,translation_manifest_id,reviewer,reviewed_at,source_evidence,notes
+mbh_review_20261126T080608Z,MBH_01_001_149,1,1,149,"Mahabharata, Book 1 Chapter 1, Shloka 149",mbh_json+itihasa_train_full_16011,"यदाश्रौषं कलहद्यूतमूलं; मायाबलं सौबलं पाण्डवेन
+हतं संग्रामे सहदेवेन पापं; तदा नाशंसे विजयाय संजय","yadāśrauṣaṃ kalahadyūtamūlaṃ; māyābalaṃ saubalaṃ pāṇḍavena
+hataṃ saṃgrāme sahadevena pāpaṃ; tadā nāśaṃse vijayāya saṃjaya","I had no hope of success, O Sanjaya, when I heard that Saubala, the man of magic power and the root of the gaming and the feud, had been killed by Sahadeva.",b269824555a45adfbec05658beef5aa02e5123e8b1487cb496f99e607a99d0d5,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_01_013_038,1,13,38,"Mahabharata, Book 1 Chapter 13, Shloka 38",mbh_json+itihasa_train_full_16530,"तपस्वी च महात्मा च वेदवेदाङ्गपारगः
+समः सर्वस्य लॊकस्य पितृमातृभयापहः","tapasvī ca mahātmā ca vedavedāṅgapāragaḥ
+samaḥ sarvasya lòkasya pitṛmātṛbhayāpahaḥ","Who was a great ascetic, who was vastly learned in the Vedas and the Vedangas, who removed the fears of his parents and who saw everything with an equal eye.",8bed439af9b2819710f8f01031f549095304b2cf3b5c94c96702d7a404f3418d,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_01_076_009,1,76,9,"Mahabharata, Book 1 Chapter 76, Shloka 9",mbh_json+itihasa_train_full_18220,"इयं च मे सखी दासी यत्राहं तत्र गामिनी
+दुहिता दानवेन्द्रस्य शर्मिष्ठा वृषपर्वणः","iyaṃ ca me sakhī dāsī yatrāhaṃ tatra gāminī
+duhitā dānavendrasya śarmiṣṭhā vṛṣaparvaṇaḥ","This my companion is my maid, she will go wherever I shall go. She is Sharmishtha, the daughter of the Asura king, Vrishaparva.",e336edc862ef6e7404006df1b6b297104ffad7bea5411c85e6b7f1600d4e9c6d,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_01_136_016,1,136,16,"Mahabharata, Book 1 Chapter 136, Shloka 16",mbh_json+itihasa_train_full_19752,"तेन निद्रॊपरॊधेन साध्वसेन च पाण्डवाः
+न शेकुः सहसा गन्तुं सह मात्रा परंतपाः","tena nidròparòdhena sādhvasena ca pāṇḍavāḥ
+na śekuḥ sahasā gantuṃ saha mātrā paraṃtapāḥ","Those chastisers of foes, the Pandavas, on account of sleeplessness and fear, could not proceed with speed with their mother.",b2ff539e55d2cae91ed8b313da10bcd44673103868c3de4700c71c1d38eb4ba1,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_01_142_009,1,142,9,"Mahabharata, Book 1 Chapter 142, Shloka 9",mbh_json+itihasa_train_full_19853,"ततॊ वृतॊ मया भर्ता तव पुत्रॊ महाबलः
+अपनेतुं च यतितॊ न चैव शकितॊ मया","tatò vṛtò mayā bhartā tava putrò mahābalaḥ
+apanetuṃ ca yatitò na caiva śakitò mayā","I then chose your greatly powerful son as my husband. Through I tried to suppress this passion, I could not.",ad3faff9fec38e6979de5ee9e9429947001876e36bd0f5a564de8d63c4ad4429,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_01_168_020,1,168,20,"Mahabharata, Book 1 Chapter 168, Shloka 20",mbh_json+itihasa_train_full_20492,"तुष्टपुष्टजनाकीर्णा सा पुरी कुरुनन्दन
+अशॊभत तदा तेन शक्रेणेवामरावती","tuṣṭapuṣṭajanākīrṇā sā purī kurunandana
+aśòbhata tadā tena śakreṇevāmarāvatī","O descendant of Kuru, that city, full of well-fed and happy men, looked as gay as Amravati with the presence of Indra.",dfa97ec60b66585f686bf583eceab81339973f9df4ec726999bc4b608c5723ff,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_02_006_011,2,6,11,"Mahabharata, Book 2 Chapter 6, Shloka 11",mbh_json+itihasa_train_full_21825,"सभां तु पितृराजस्य वरुणस्य च धीमतः
+कथयिष्ये तथेन्द्रस्य कैलासनिलयस्य च","sabhāṃ tu pitṛrājasya varuṇasya ca dhīmataḥ
+kathayiṣye tathendrasya kailāsanilayasya ca","I shall desirable to you the assembly-hall of the regions of the king of the Pitris (Yama) of the intelligent Varuna, of Indra, and of the deity whose abode is on the Kailasa (Kubera).",a91fc7a92243f16563aa9c2d5e68ba4326472e503540dcbc42b145e2875048c6,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_02_006_016,2,6,16,"Mahabharata, Book 2 Chapter 6, Shloka 16",mbh_json+itihasa_train_full_21830,"वासवं देवराजं च यमं वैवस्वतं च के
+वरुणं च कुबेरं च सभायां पर्युपासते","vāsavaṃ devarājaṃ ca yamaṃ vaivasvataṃ ca ke
+varuṇaṃ ca kuberaṃ ca sabhāyāṃ paryupāsate","Who waits upon the king of the celestialss Vasava (Indra), upon the son of Vaivasvata Yama, upon Varuna, and upon Kubera in their assembly-halls?",7cf14a70e9c300ce4c6080adbc7c57e78f4006a11a3f810ebca233cfba9843d9,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_02_022_024,2,22,24,"Mahabharata, Book 2 Chapter 22, Shloka 24",mbh_json+itihasa_train_full_22280,"दुर्निरीक्ष्यॊ हि भूतानां तेजसाभ्यधिकं बभौ
+आदित्य इव मध्याह्ने सहस्रकिरणावृतः","durnirīkṣyò hi bhūtānāṃ tejasābhyadhikaṃ babhau
+āditya iva madhyāhne sahasrakiraṇāvṛtaḥ","Thereupon that best of cars be came more dazzling than before; and like the sun in midday, surrounded by thousand rays, it became incapable of being looked at by any living creature.",bde6b13681bb7993458f1e859b1adc70282307f9b25e3a1e4cd1b8b44a2a5bbb,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_02_068_013,2,68,13,"Mahabharata, Book 2 Chapter 68, Shloka 13",mbh_json+itihasa_train_full_23488,"यथाफलाः षण्ढतिला यथा चर्ममया मृगाः
+तथैव पाण्डवाः सर्वे यथा काकयवा अपि","yathāphalāḥ ṣaṇḍhatilā yathā carmamayā mṛgāḥ
+tathaiva pāṇḍavāḥ sarve yathā kākayavā api","All the Pandavas are now like grains of sesame that are without kernal or toy animals incased in skins, or the grains of paddy without kernal.",8a756aba98a6503a019a3aed549fc795e357ef5cd395721cd0469deafab996e0,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_03_013_053,3,13,53,"Mahabharata, Book 3 Chapter 13, Shloka 53",mbh_json+itihasa_test_9287,"कथं नु भार्या पार्थानां तव कृष्ण सखी विभॊ
+धृष्टद्युम्नस्य भगिनी सभां कृष्येत मादृशी","kathaṃ nu bhāryā pārthānāṃ tava kṛṣṇa sakhī vibhò
+dhṛṣṭadyumnasya bhaginī sabhāṃ kṛṣyeta mādṛśī","O Krishna, how could one like me, the wife of Pritha's sons (the Pandavas), the sister of Dhristadyumna and the friend of yours, be dragged to the assembly?",6a13df655b942c6505eceb15a21768ef16d564fc5124fa0ba784ffab316b856a,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_03_056_014,3,56,14,"Mahabharata, Book 3 Chapter 56, Shloka 14",mbh_json+itihasa_train_full_25086,"ततः सा बाष्पकलया वाचा दुःखेन कर्शिता
+उवाच नैषधं भैमी शॊकॊपहतचेतना","tataḥ sā bāṣpakalayā vācā duḥkhena karśitā
+uvāca naiṣadhaṃ bhaimī śòkòpahatacetanā","Thereupon the daughter of Bhima, overpowered by grief and deprived of scnses by distresses, said to the prince of the Nishadhas in terins chocked with tears-",197eb3545c721b824c11d73df50ba5884b8524e32e446c06cd661ee6721d25fd,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_03_058_023,3,58,23,"Mahabharata, Book 3 Chapter 58, Shloka 23",mbh_json+itihasa_dev_4251,"ततः सा बाष्पकलया वाचा दुःखेन कर्शिता
+उवाच दमयन्ती तं नैषधं करुणं वचः","tataḥ sā bāṣpakalayā vācā duḥkhena karśitā
+uvāca damayantī taṃ naiṣadhaṃ karuṇaṃ vacaḥ","Thereupon distressed with sorrow and in a voice choked with the vapour of grief, Damayanti spoke to Nala these piteous words.",89a014ca46b8b08fe73de3f9540d098c5dd603119e852b6fbcaaab80b5cbd9c2,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_03_059_020,3,59,20,"Mahabharata, Book 3 Chapter 59, Shloka 20",mbh_json+itihasa_train_full_25126,"इयं वस्त्रावकर्तेन संवीता चारुहासिनी
+उन्मत्तेव वरारॊहा कथं बुद्ध्वा भविष्यति","iyaṃ vastrāvakartena saṃvītā cāruhāsinī
+unmatteva varāròhā kathaṃ buddhvā bhaviṣyati","How will this sweet smiling and slenderwaisted Damayanti live, when awaking, she shall find herself clothed, like one mad, in half a piece of cloth?",e6de942e150839aeec0e9216714913b109b60659feb9253e0f6d4854d0640768,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_03_061_122,3,61,122,"Mahabharata, Book 3 Chapter 61, Shloka 122",mbh_json+itihasa_train_full_25256,"अहं सार्थस्य नेता वै सार्थवाहः शुचिस्मिते
+मनुष्यं नलनामानं न पश्यामि यशस्विनि","ahaṃ sārthasya netā vai sārthavāhaḥ śucismite
+manuṣyaṃ nalanāmānaṃ na paśyāmi yaśasvini","O you of pure smiles, I am a merchant and the guide of this caravan. O renowned lady, I have not seen any man bearing the name of Nala.",fe568ea111c7952d4df663355647bcf12e2cb3a416dfd214831648a7e18319e8,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_03_074_007,3,74,7,"Mahabharata, Book 3 Chapter 74, Shloka 7",mbh_json+itihasa_train_full_25486,"तं तु दृष्ट्वा तथायुक्तं दमयन्ती नलं तदा
+तीव्रशॊकसमाविष्टा बभूव वरवर्णिनी","taṃ tu dṛṣṭvā tathāyuktaṃ damayantī nalaṃ tadā
+tīvraśòkasamāviṣṭā babhūva varavarṇinī","Then that excellent of women, Damayanti, beholding Nala is that plight, was greatly afflicted with sorrow.",c9920ac6102efed06d649c363cd2cee123448d243a8c106b4b976cba2a2003c4,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_03_233_002,3,233,2,"Mahabharata, Book 3 Chapter 233, Shloka 2",mbh_json+itihasa_train_full_29715,"अभेद्यानि ततः सर्वे समनह्यन्त भारत
+जाम्बूनदविचित्राणि कवचानि महारथाः","abhedyāni tataḥ sarve samanahyanta bhārata
+jāmbūnadavicitrāṇi kavacāni mahārathāḥ","O descendant of Bharata, those great carwarriors then put on impenetrable armours that were a decked with gold.",939947183006c1e8c4aeaab95f2f47874e88f3e7cedbe0a5db2a27c2fff1aed8,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_03_274_008,3,274,8,"Mahabharata, Book 3 Chapter 274, Shloka 8",mbh_json+itihasa_train_full_30859,"कृत्वा रामस्य रूपाणि लक्ष्मणस्य च भारत
+अभिदुद्राव रामं च लक्ष्मणं च दशाननः","kṛtvā rāmasya rūpāṇi lakṣmaṇasya ca bhārata
+abhidudrāva rāmaṃ ca lakṣmaṇaṃ ca daśānanaḥ","(And) O Bharata, the ten-headed creating several Rakshasas wearing the shape of Rama and Lakshmana, rushed upon them.",24b42506e8808a57ea2a674144b786de96c6d18e46dab3e551da63d0f4605e4e,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_04_003_014,4,3,14,"Mahabharata, Book 4 Chapter 3, Shloka 14",mbh_json+itihasa_train_full_31622,"सुकुमारी च बाला च राजपुत्री यशस्विनी
+पतिव्रता महाभागा कथं नु विचरिष्यति","sukumārī ca bālā ca rājaputrī yaśasvinī
+pativratā mahābhāgā kathaṃ nu vicariṣyati","Tender and young is the king's daughter, endowed with eminence, devoted to her lords and highly virtuous; how will she pass her days?",eb5814c9c1c48fd385219d1ff9165eb49f7ee2cd696c7a34c2b6d586acdbfb95,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_04_005_030,4,5,30,"Mahabharata, Book 4 Chapter 5, Shloka 30",mbh_json+itihasa_train_full_31706,"जयॊ जयन्तॊ विजयॊ जयत्सेनॊ जयद्बलः
+इति गुह्यानि नामानि चक्रे तेषां युधिष्ठिरः","jayò jayantò vijayò jayatsenò jayadbalaḥ
+iti guhyāni nāmāni cakre teṣāṃ yudhiṣṭhiraḥ","(In order to live incognito) Yudhishthira selected for himself and his brothers these false names-Jaya, Jayanta, Vijaya, Jayatsena and Jayadbala.",2cd4c8601ed8152c1574f16b78207aa2fae7bc31a3ee20f2bc60fac2d5b2b0d1,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_04_039_017,4,39,17,"Mahabharata, Book 4 Chapter 39, Shloka 17",mbh_json+itihasa_train_full_32553,"उभौ मे दक्षिणौ पाणी गाण्डीवस्य विकर्षणे
+तेन देवमनुष्येषु सव्यसाचीति मां विदुः","ubhau me dakṣiṇau pāṇī gāṇḍīvasya vikarṣaṇe
+tena devamanuṣyeṣu savyasācīti māṃ viduḥ",Both of my hands are capable of drawing Gandiva: hence they know me as Savyasachi amongst men and celestials.,4be0762279e78e0cfe128c481dfda0ca17ffe0ded7d68492958f4a3e4163e5bf,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_04_065_004,4,65,4,"Mahabharata, Book 4 Chapter 65, Shloka 4",mbh_json+itihasa_train_full_33135,"तेषु तत्रॊपविष्टेषु विराटः पृथिवीपतिः
+आजगाम सभां कर्तुं राजकार्याणि सर्वशः","teṣu tatròpaviṣṭeṣu virāṭaḥ pṛthivīpatiḥ
+ājagāma sabhāṃ kartuṃ rājakāryāṇi sarvaśaḥ","They, having taken their seats, the Emperor Virata came there to perform his manifold royal duties.",202da729fe7a7e54046e2d9363ea9a0d86687a69d1a18b2de7a85f8279daa520,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_05_033_041,5,33,41,"Mahabharata, Book 5 Chapter 33, Shloka 41",mbh_json+itihasa_train_full_33979,"एकः पापानि कुरुते फलं भुङ्क्ते महाजनः
+भॊक्तारॊ विप्रमुच्यन्ते कर्ता दॊषेण लिप्यते","ekaḥ pāpāni kurute phalaṃ bhuṅkte mahājanaḥ
+bhòktārò vipramucyante kartā dòṣeṇa lipyate",One man dose wicked deeds while the fruit is enjoyed by many; others enjoy while the doer alone is blamed.,0d2478ec351abc94462eabe194e45407c9cee208736f4bb1b3de569aeeeeb815,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_05_034_051,5,34,51,"Mahabharata, Book 5 Chapter 34, Shloka 51",mbh_json+itihasa_train_full_34105,"ऐश्वर्यमदपापिष्ठा मदाः पानमदादयः
+ऐश्वर्यमदमत्तॊ हि नापतित्वा विबुध्यते","aiśvaryamadapāpiṣṭhā madāḥ pānamadādayaḥ
+aiśvaryamadamattò hi nāpatitvā vibudhyate","The devils who are proud of their wealth are worse than those intoxicated with wine; for he, who is intoxicated with the pride of wealth, is not brought to his senses unless he meet with the reverse.",4e44623002e855eb652054558ae1243b817d1e1c4d526b9750158b01af41702f,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_05_071_006,5,71,6,"Mahabharata, Book 5 Chapter 71, Shloka 6",mbh_json+itihasa_train_full_35380,"अतिगृद्धाः कृतस्नेहा दीर्घकालं सहॊषिताः
+कृतमित्राः कृतबला धार्तराष्ट्राः परंतप","atigṛddhāḥ kṛtasnehā dīrghakālaṃ sahòṣitāḥ
+kṛtamitrāḥ kṛtabalā dhārtarāṣṭrāḥ paraṃtapa","The exceedingly avaricious of Dhritarashtra, has, O chastiser of your enemies, lived for too long a time united with other, enjoying their affection and their friendship and supported by them.",c7db0df82d0946cc6fbc88b11dba6a23c6b91edd17c71d1bfdc1812033a867d2,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_05_139_038,5,139,38,"Mahabharata, Book 5 Chapter 139, Shloka 38",mbh_json+itihasa_train_full_36966,"कर्णिनालीकनाराचा वत्सदन्तॊपबृंहणाः
+तॊमराः सॊमकलशाः पवित्राणि धनूंषि च","karṇinālīkanārācā vatsadantòpabṛṃhaṇāḥ
+tòmarāḥ sòmakalaśāḥ pavitrāṇi dhanūṃṣi ca",Karnir (arrows with barbs) Nalikas (a rude sorts of muskets) Narachas (daggers fastened to sticks) and arrows like the spoons and vessels for the Soma juice; while bows will be substitutes for Pavitrus ((Kusha leaves for springing clarified butter).,d6efba29bd818ad05e920d4b374c2fe1336b98927d8cdbf7046677a7f7a379fd,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_05_139_049,5,139,49,"Mahabharata, Book 5 Chapter 139, Shloka 49",mbh_json+itihasa_train_full_36977,"दुर्यॊधनं यदा हन्ता भीमसेनॊ महाबलः
+तदा समाप्स्यते यज्ञॊ धार्तराष्ट्रस्य माधव","duryòdhanaṃ yadā hantā bhīmasenò mahābalaḥ
+tadā samāpsyate yajñò dhārtarāṣṭrasya mādhava",When Bhimasena of great strength will be the slayer of Duryodhana then will the ceremonies be finished.,88b02cc6d89339786493f1d8ecf8d00b8026984276b56d2ac3046c2bce5d7125,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_05_148_009,5,148,9,"Mahabharata, Book 5 Chapter 148, Shloka 9",mbh_json+itihasa_train_full_37189,"यदा नाद्रियते वाक्यं सामपूर्वं सुयॊधनः
+तदा मया समानीय भेदिताः सर्वपार्थिवाः","yadā nādriyate vākyaṃ sāmapūrvaṃ suyòdhanaḥ
+tadā mayā samānīya bheditāḥ sarvapārthivāḥ","When I saw that Suyodhana did not accept my words of conciliation, I had all the rulers of the earth brought before me and tried to create disunion among them.",de3d4a2fc58de940bf5587f88389cc38e998bf1307594d5e7bfa9885033f25cd,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_05_190_012,5,190,12,"Mahabharata, Book 5 Chapter 190, Shloka 12",mbh_json+itihasa_train_full_38241,"कृते विवाहे तु तदा सा कन्या राजसत्तम
+यौवनं समनुप्राप्ता सा च कन्या शिखण्डिनी","kṛte vivāhe tu tadā sā kanyā rājasattama
+yauvanaṃ samanuprāptā sā ca kanyā śikhaṇḍinī","And some time after the wedding had been performed, that daughter, O best of kings, attained her youth; and that daughter, Shikhandin, had also attained her youth.",e819d618a4dc9d47beaa6eaab2d473fecefb51911756abc32619b27b18f4275e,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_06_017_004,6,17,4,"Mahabharata, Book 6 Chapter 17, Shloka 4",mbh_json+itihasa_train_full_38806,"ववाशिरे च दीप्तायां दिशि गॊमायुवायसाः
+लिप्समानाः शरीराणि मांसशॊणितभॊजनाः","vavāśire ca dīptāyāṃ diśi gòmāyuvāyasāḥ
+lipsamānāḥ śarīrāṇi māṃsaśòṇitabhòjanāḥ","Carnivorous animals, jacks and crows cried from all directions which appeared in a blaze expecting to feed on (dead) bodies.",a0e5f7d4b0d5f811b532b01191da95892763286d85d04b9fbc3c0ce810205b70,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_06_024_069,6,24,69,"Mahabharata, Book 6 Chapter 24, Shloka 69",mbh_json+itihasa_train_full_39060,"या निशा सर्वभूतानां तस्यां जागर्ति संयमी
+यस्यां जाग्रति भूतानि सा निशा पश्यतॊ मुनेः","yā niśā sarvabhūtānāṃ tasyāṃ jāgarti saṃyamī
+yasyāṃ jāgrati bhūtāni sā niśā paśyatò muneḥ","When it is night for all beings, the selfcontrolled man is wide awake, when all men are awake, then such sages would be night.",0829454e024c95c890c5a69df1b7eeeeb210fa01cc6c23efa26a6c97aa8d7d5e,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_06_028_017,6,28,17,"Mahabharata, Book 6 Chapter 28, Shloka 17",mbh_json+itihasa_train_full_39191,"युक्ताहारविहारस्य युक्तचेष्टस्य कर्मसु
+युक्तस्वप्नावबॊधस्य यॊगॊ भवति दुःखहा","yuktāhāravihārasya yuktaceṣṭasya karmasu
+yuktasvapnāvabòdhasya yògò bhavati duḥkhahā","The devotion that destroys misery is achieved by the man who is temperate in food and amusements, who toils duly in all his works and who is temperate in both sleep and vigils.",48a129858b24815b4ff73d6e1a43c0ecdf05f544bdd8892007845beb9626e6d4,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_06_031_003,6,31,3,"Mahabharata, Book 6 Chapter 31, Shloka 3",mbh_json+itihasa_train_full_39279,"अश्रद्दधानाः पुरुषा धर्मस्यास्य परंतप
+अप्राप्य मां निवर्तन्ते मृत्युसंसारवर्त्मनि","aśraddadhānāḥ puruṣā dharmasyāsya paraṃtapa
+aprāpya māṃ nivartante mṛtyusaṃsāravartmani","Those men, O terror of foes, who have no faith in this sacred doctrine, return to this mortal world without attaining to Me.",ce3c975ff091b92af08745625f9535c2affb0da703c00e5e4962c906e1ec7c61,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_06_032_026,6,32,26,"Mahabharata, Book 6 Chapter 32, Shloka 26",mbh_json+itihasa_train_full_39335,"अश्वत्थः सर्ववृक्षाणां देवर्षीणां च नारदः
+गन्धर्वाणां चित्ररथः सिद्धानां कपिलॊ मुनिः","aśvatthaḥ sarvavṛkṣāṇāṃ devarṣīṇāṃ ca nāradaḥ
+gandharvāṇāṃ citrarathaḥ siddhānāṃ kapilò muniḥ","And the fig tree among all trees; I am Narada among celestial Rishis, and Chitraratha among Gandharvas. I un Kapila among all ascetics successful in Yoga.",6e768c81f3b695aed1a6a3d52ac03a2f456195641a6b7863f3c143bd88dcfe79,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_06_040_033,6,40,33,"Mahabharata, Book 6 Chapter 40, Shloka 33",mbh_json+itihasa_test_4971,"धृत्या यया धारयते मनःप्राणेन्द्रियक्रियाः
+यॊगेनाव्यभिचारिण्या धृतिः सा पार्थ सात्त्विकी","dhṛtyā yayā dhārayate manaḥprāṇendriyakriyāḥ
+yògenāvyabhicāriṇyā dhṛtiḥ sā pārtha sāttvikī","Sattva constancy, O Partha, is that by which through devotion one controls the function of the mind, the life-breaths and the senses.",4c19b803a2d6845b32317ed062ff23f98ee430925b249fce3f6c55c782105f6e,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_06_073_068,6,73,68,"Mahabharata, Book 6 Chapter 73, Shloka 68",mbh_json+itihasa_train_full_40856,"ततः सरथनागाश्वा समकम्पत वाहिनी
+पश्यतॊ भीमसेनस्य पार्षतस्य च पश्यतः","tataḥ sarathanāgāśvā samakampata vāhinī
+paśyatò bhīmasenasya pārṣatasya ca paśyataḥ","Then the Pandava host, consisting of chariots, elephants and steeds, begin to quake with the fear (of Drona) even before the very eyes of Bhimasena and the intelligent son of Prishata.",37ae42ea7ae419f2364e162232ca7d5d2292804c527f830951197c19d81af91f,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_06_079_033,6,79,33,"Mahabharata, Book 6 Chapter 79, Shloka 33",mbh_json+itihasa_dev_1807,"स ताड्यमानॊ बहुभिः शरैः संनतपर्वभिः
+न विव्यथे राक्षसेन्द्रॊ भिद्यमान इवाचलः","sa tāḍyamānò bahubhiḥ śaraiḥ saṃnataparvabhiḥ
+na vivyathe rākṣasendrò bhidyamāna ivācalaḥ","Wounded with innumerable this straight jointed shafts, that foremost of the Rakshusas did not fight, (but stood firm) like a mountain though cleft open.",354f829da6b1796973c3a6fda33466af3ea24047612c2b7dc1ca3817c459bab1,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_06_084_011,6,84,11,"Mahabharata, Book 6 Chapter 84, Shloka 11",mbh_json+itihasa_dev_5284,"ततॊ दुर्यॊधनॊ राजा सॊदर्यैः परिवारितः
+भीष्मं जुगॊप समरे वर्तमाने जनक्षये","tatò duryòdhanò rājā sòdaryaiḥ parivāritaḥ
+bhīṣmaṃ jugòpa samare vartamāne janakṣaye","Thereupon king Duryodhana surrounded by his uterine brothers, protected Bhishma when that battle destructive of creatures was raging furiously.",c90a5a28b7199fc3f342433edbce8158902c681c73bc2923bf70973f89ad5570,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_06_100_002,6,100,2,"Mahabharata, Book 6 Chapter 100, Shloka 2",mbh_json+itihasa_train_full_41718,"सुशर्मापि ततॊ बाणैः पार्थं विव्याध संयुगे
+वासुदेवं च सप्तत्या पार्थं च नवभिः पुनः","suśarmāpi tatò bāṇaiḥ pārthaṃ vivyādha saṃyuge
+vāsudevaṃ ca saptatyā pārthaṃ ca navabhiḥ punaḥ",Thereupon in that battle Susharma pierced Pritha's son with many shafts; he then pierced the son of Vasudeva with seventy shafts and Arjuna again with nine.,3e4431669408591ff9886a091ea2b289b9d0aa39340edfbeda0bf46d4594f2e2,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_06_112_090,6,112,90,"Mahabharata, Book 6 Chapter 112, Shloka 90",mbh_json+itihasa_train_full_42343,"कर्मणा तेन समरे तव पुत्रस्य धन्विनः
+दुःशासनस्य तुतुषुः सर्वे लॊका महात्मनः","karmaṇā tena samare tava putrasya dhanvinaḥ
+duḥśāsanasya tutuṣuḥ sarve lòkā mahātmanaḥ",Then all people were gratified with the feat achieved by your high-minded son Dushasana wielding his bow;,1ffbc842409c0dc9b7b11c0675e9401fdc5c0a1afed1dcc48e1175437a6c7a78,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_07_028_031,7,28,31,"Mahabharata, Book 7 Chapter 28, Shloka 31",mbh_json+itihasa_train_full_43469,"अनेनास्त्रेण ते गुप्तः सुतः परबलार्दनः
+भविष्यति दुराधर्षः सर्वलॊकेषु सर्वदा","anenāstreṇa te guptaḥ sutaḥ parabalārdanaḥ
+bhaviṣyati durādharṣaḥ sarvalòkeṣu sarvadā","'Protected by this weapon, your son, the crusher of hostile hosts, will, in all times and everywhere, be invincible.",c630a5c7903fc31d8683acd70bf24f6faf4a73db7e6cc61c3758d560f3df12a1,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_07_057_006,7,57,6,"Mahabharata, Book 7 Chapter 57, Shloka 6",mbh_json+itihasa_train_full_44713,"मा विषादे मनः पार्थ कृथाः कालॊ हि दुर्जयः
+कालः सर्वाणि भूतानि नियच्छति परे विधौ","mā viṣāde manaḥ pārtha kṛthāḥ kālò hi durjayaḥ
+kālaḥ sarvāṇi bhūtāni niyacchati pare vidhau","O Son of Pritha, let not your heart give way to sorrow. Time is invincible. It is time that compels all creatures to take to the inevitable course.",c4b3a9e16cb6caf6bd6dffacd1eb5f845718e16b17b4a23c7356ff1960324e38,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_07_069_008,7,69,8,"Mahabharata, Book 7 Chapter 69, Shloka 8",mbh_json+itihasa_train_full_45060,"अतिक्रान्ते हि कौन्तेये भित्त्वा सैन्यं परंतप
+जयद्रथस्य गॊप्तारः संशयं परमं गताः","atikrānte hi kaunteye bhittvā sainyaṃ paraṃtapa
+jayadrathasya gòptāraḥ saṃśayaṃ paramaṃ gatāḥ","O afflicter of your foes, being informed that the son of Kunti had passed through the division having pierced through it, the warriors entrusted with the protection of Jayadratha, are being preyed upon by anxiety.",61afe41b4a2dec21f65debfef29ea2a96774a49a95146890e07550a7f8b9eb27,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_07_069_028,7,69,28,"Mahabharata, Book 7 Chapter 69, Shloka 28",mbh_json+itihasa_train_full_45080,"अपि शक्यॊ रणे जेतुं वज्रहस्तः पुरंदरः
+नार्जुनः समरे शक्यॊ जेतुं परपुरंजयः","api śakyò raṇe jetuṃ vajrahastaḥ puraṃdaraḥ
+nārjunaḥ samare śakyò jetuṃ parapuraṃjayaḥ","It may be possible for me to conquer in battle Purandara armed with his thunder-bolt, but it is not possible for me to conquer Arjuna that subjugator of hostile towns,",1de008318b712f8834082190898859846c1c2902b79e5ac566a1d51d7f89a3f1,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_07_069_049,7,69,49,"Mahabharata, Book 7 Chapter 69, Shloka 49",mbh_json+itihasa_train_full_45101,"गान्धारे युधि विक्रम्य निर्जिताः सुरसत्तमाः
+पुरा वृत्रेण दैत्येन भिन्नदेहाः सहस्रशः","gāndhāre yudhi vikramya nirjitāḥ surasattamāḥ
+purā vṛtreṇa daityena bhinnadehāḥ sahasraśaḥ","O Son of Gandhari, in days gone by, the Asura named Vritra, exerting his might in battle, had defeated the foremost of celestials in battle.",cf216291a4ecf2f6513da05b4b81469bb32e327154764ff231348fa35827d557,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_07_096_006,7,96,6,"Mahabharata, Book 7 Chapter 96, Shloka 6",mbh_json+itihasa_train_full_45877,"वृषभस्कन्धविक्रान्तॊ वृषभाक्षॊ नरर्षभः
+तावकानां बभौ मध्ये गवां मध्ये यथा वृषः","vṛṣabhaskandhavikrāntò vṛṣabhākṣò nararṣabhaḥ
+tāvakānāṃ babhau madhye gavāṃ madhye yathā vṛṣaḥ","That foremost of men graced with shoulders, tread and eyes, resembling those of the moon, appeared in the centre of your army, like a bull in the midst of a cowpen.",61fce29c3241c4f2e244233dbc40df8adb9773b22638ca7e18d91c4502de3f7a,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_07_098_038,7,98,38,"Mahabharata, Book 7 Chapter 98, Shloka 38",mbh_json+itihasa_train_full_45955,"अभ्यद्रवन्त सहिता भारद्वाजं युयुत्सवः
+मुञ्चन्तः शरवर्षाणि तपान्ते जलदा इव","abhyadravanta sahitā bhāradvājaṃ yuyutsavaḥ
+muñcantaḥ śaravarṣāṇi tapānte jaladā iva","Unitedly and with a desire for fighting, rushed against the of Bharadvaja, discharging their showers of shafts like so many clouds discharging their contents at the expiration of the summer season.",5d308a5c9209e29a7e751bf9336a46330f577d71dc0d0cb9574bc6f3781e63ce,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_07_098_047,7,98,47,"Mahabharata, Book 7 Chapter 98, Shloka 47",mbh_json+itihasa_train_full_45967,"स गाढविद्धॊ बलिना भारद्वाजॊ महायशाः
+निषसाद रथॊपस्थे कश्मलं च जगाम ह","sa gāḍhaviddhò balinā bhāradvājò mahāyaśāḥ
+niṣasāda rathòpasthe kaśmalaṃ ca jagāma ha","Pierced deeply by that powerful hero, the illustrious son of Bharadvaja, squatted down on the terrace of his chariot and fainted away in a",73e3873963ffd0fd5e434f7426af93bd577ef0c3002df844094d4deb95c076bf,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_07_149_004,7,149,4,"Mahabharata, Book 7 Chapter 149, Shloka 4",mbh_json+itihasa_train_full_48185,"कर्णॊ वैकर्तनॊ युद्धे राक्षसेन युयुत्सति
+रक्ष कर्णं रणे यत्तॊ वृतः सैन्येन मानद","karṇò vaikartanò yuddhe rākṣasena yuyutsati
+rakṣa karṇaṃ raṇe yattò vṛtaḥ sainyena mānada","Karna the son of Vikartana is fighting with the Rakshasa. O bestower of honor, putting forth your best energies in battle and supported by the troops do you protect Karna in battle.",a423ffe4832902d05dd29db9ee0ce32bcf982e7862791932febfaa5ec2a43e41,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_07_151_013,7,151,13,"Mahabharata, Book 7 Chapter 151, Shloka 13",mbh_json+itihasa_test_2934,"दीप्यमानेन वपुषा रथेनादित्यवर्चसा
+तादृशेनैव राजेन्द्र यादृशेन घटॊत्कचः","dīpyamānena vapuṣā rathenādityavarcasā
+tādṛśenaiva rājendra yādṛśena ghaṭòtkacaḥ","His person was effulgent and his chariot burnt with the splendour of the solar disc. Indeed, O foremost of kings, he looked as beautiful as Ghatotkacha himself.",e8b4b672c52a50196546bcba62d5c7924ccd5cf208020e1a196580381e097b88,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_07_164_050,7,164,50,"Mahabharata, Book 7 Chapter 164, Shloka 50",mbh_json+itihasa_train_full_48820,"किं तिष्ठत यथा मूढाः सर्वे विगतचेतसः
+तत्र गच्छत यत्रैते युध्यन्ते मामका रथाः","kiṃ tiṣṭhata yathā mūḍhāḥ sarve vigatacetasaḥ
+tatra gacchata yatraite yudhyante māmakā rathāḥ","Why are you then standing as if stupefied and with you, senses confounded? Hie there where my warriors are valorously fighting.",90f1bad3b1f568f799c68c1571a55bdaedf5214b6df7b196c7ef548f6f5e83bf,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_07_164_082,7,164,82,"Mahabharata, Book 7 Chapter 164, Shloka 82",mbh_json+itihasa_train_full_48852,"कुञ्जराणां च पततां हयौघानां च भारत
+अगम्यरूपा पृथिवी मांसशॊणितकर्दमा","kuñjarāṇāṃ ca patatāṃ hayaughānāṃ ca bhārata
+agamyarūpā pṛthivī māṃsaśòṇitakardamā","Miry with the flesh and blood of all the elephants and horses fallen in the battle, O Bharata, the earth appeared to he impassable.",1dc9fbbd4e886b4f070a4bd0dc8c330da0f945df97d6bc395e405d845624f174,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_07_165_070,7,165,70,"Mahabharata, Book 7 Chapter 165, Shloka 70",mbh_json+itihasa_train_full_49006,"रजस्वला वेपमाना वीक्षमाणा दिशॊ दश
+अश्रुकण्ठा यथा दैत्या हिरण्याक्षे पुरा हते","rajasvalā vepamānā vīkṣamāṇā diśò daśa
+aśrukaṇṭhā yathā daityā hiraṇyākṣe purā hate","Covered with dust, trembling (in every limbs), gazing (vacantly) at the ten points of the compass, their eyes flooded with tears, they looked like the Daityas upon the fall of Hiranyaksha in days of yore.",145f4aca71e96b1a2935920c53e4f57d08f2a58c13324577b52d8a0961135c06,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_07_173_020,7,173,20,"Mahabharata, Book 7 Chapter 173, Shloka 20",mbh_json+itihasa_dev_1140,"नमस्कुरुष्व कौन्तेय तस्मै शान्ताय वै सदा
+रुद्राय शितिकण्ठाय कनिष्ठाय सुवर्चसे","namaskuruṣva kaunteya tasmai śāntāya vai sadā
+rudrāya śitikaṇṭhāya kaniṣṭhāya suvarcase","O son of Kunti, bow down to him who is peace incarnate, to him called Rudra (of the fierce), who is of blue throat, exceedingly subtle and of great effulgence.",c3b13d714fa167a59735f5fc4615e6c3b5dc38dc26da7f4b04fbcde6faafc88b,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_07_173_028,7,173,28,"Mahabharata, Book 7 Chapter 173, Shloka 28",mbh_json+itihasa_dev_1146,"सहस्रशिरसे चैव सहस्रनयनाय च
+सहस्रबाहवे चैव सहस्रचरणाय च","sahasraśirase caiva sahasranayanāya ca
+sahasrabāhave caiva sahasracaraṇāya ca",To him who has a thousand heads; him who has a thousand eyes; and him who has a thousand arms and a thousand legs.,a7124a14b41bd7fc9d44c3257aaeb16a62db9de1ee0a2a41a15b32813ca3d4fb,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_08_024_050,8,24,50,"Mahabharata, Book 8 Chapter 24, Shloka 50",mbh_json+itihasa_train_full_50521,"वनस्पतीनां पतये नराणां पतये नमः
+गवां च पतये नित्यं यज्ञानां पतये नमः","vanaspatīnāṃ pataye narāṇāṃ pataye namaḥ
+gavāṃ ca pataye nityaṃ yajñānāṃ pataye namaḥ",You are nourisher to vegetation and king to human-beings. You are the defender of cows and governor to all offerings (yajna). Frequent salute to you.,ea79db411a711de6f95cb3bbb08b2fa540fe78100229b4fb3507182df16a206c,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_08_026_025,8,26,25,"Mahabharata, Book 8 Chapter 26, Shloka 25",mbh_json+itihasa_train_full_50740,"अद्य पश्यतु मे शल्य बाहुवीर्यं धनंजयः
+अस्यतः कङ्कपत्राणां सहस्राणि शतानि च","adya paśyatu me śalya bāhuvīryaṃ dhanaṃjayaḥ
+asyataḥ kaṅkapatrāṇāṃ sahasrāṇi śatāni ca","O Shalya, Arjuna will witness today the strength of my arms when I will discharge hundreds and thousands of Kanka feather were arrows.",a1d71c7e3467dcf141c1e9d39f064506124330d6d929bfc3add164808a99e5ac,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_08_052_025,8,52,25,"Mahabharata, Book 8 Chapter 52, Shloka 25",mbh_json+itihasa_train_full_52288,"अद्य कर्णे हते युद्धे सॊमकानां महारथाः
+कृतं कार्यं च मन्यन्तां मित्रकार्येप्सवॊ युधि","adya karṇe hate yuddhe sòmakānāṃ mahārathāḥ
+kṛtaṃ kāryaṃ ca manyantāṃ mitrakāryepsavò yudhi","With the fall of Karna in battle, today, let the mighty car-warriors of the line of Somakas, all anxious for the interests of their allies, rest assured of the issue of this, their engagement.",2a12d5fcc064ba558a3f4985bf491648045c9b3329d6d67c78fb32bc4a4d0aba,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_09_007_014,9,7,14,"Mahabharata, Book 9 Chapter 7, Shloka 14",mbh_json+itihasa_train_full_53361,"कथं रणे हतः शल्यॊ धर्मराजेन संजय
+भीमेन च महाबाहुः पुत्रॊ दुर्यॊधनॊ मम","kathaṃ raṇe hataḥ śalyò dharmarājena saṃjaya
+bhīmena ca mahābāhuḥ putrò duryòdhanò mama","How, O Sanjaya, was Shalya killed by the . righteous king Yudhishthira? And how was my son Duryodhana slain by the powerful Bhimasena?",99f8dae0c8bbd2a4f65d2d404434b78172abfcf8c790b6ea2cb58619276723cc,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_09_033_017,9,33,17,"Mahabharata, Book 9 Chapter 33, Shloka 17",mbh_json+itihasa_train_full_54440,"स बभौ राजमध्यस्थॊ नीलवासाः सितप्रभः
+दिवीव नक्षत्रगणैः परिकीर्णॊ निशाकरः","sa babhau rājamadhyasthò nīlavāsāḥ sitaprabhaḥ
+divīva nakṣatragaṇaiḥ parikīrṇò niśākaraḥ","Clad in blue robes and possessed of a fair complexion, Rama, as he sat midst those kings shone like the Moon in the sky encircled by a number of stars.",7de6d96bf59eb3ed78b0e0434879f267a2fac3321cc5bc5f5281a6bba62c4ce0,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_09_036_012,9,36,12,"Mahabharata, Book 9 Chapter 36, Shloka 12",mbh_json+itihasa_dev_6095,"तत्र दत्त्वा हलधरॊ विप्रेभ्यॊ विविधं वसु
+अजाविकं गॊखरॊष्ट्रं सुवर्णं रजतं तथा","tatra dattvā haladharò viprebhyò vividhaṃ vasu
+ajāvikaṃ gòkharòṣṭraṃ suvarṇaṃ rajataṃ tathā","Giving away various kinds of riches to the Brahmanas, as also goat and sheep and kine and mules and camels and gold and silver.",868f8235db641e2ffffaa2f597230b50374c78df43634b33908c8e57ea1c6cc4,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_09_039_026,9,39,26,"Mahabharata, Book 9 Chapter 39, Shloka 26",mbh_json+itihasa_test_5975,"ततः परेण यत्नेन तप्त्वा बहुविधं तपः
+तेजसा भास्कराकारॊ गाधिजः समपद्यत","tataḥ pareṇa yatnena taptvā bahuvidhaṃ tapaḥ
+tejasā bhāskarākārò gādhijaḥ samapadyata","Then having practised various austerities with great devotion, the son of Gadhi became effulgent like the Sun himself.",f14031761a65ac1fa971aa47bb134445d2e64186fb906e9eff9efa9c39118b1d,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_09_053_010,9,53,10,"Mahabharata, Book 9 Chapter 53, Shloka 10",mbh_json+itihasa_train_full_55008,"नातिदूरं ततॊ गत्वा नगं तालध्वजॊ बली
+पुण्यं तीर्थवरं दृष्ट्वा विस्मयं परमं गतः","nātidūraṃ tatò gatvā nagaṃ tāladhvajò balī
+puṇyaṃ tīrthavaraṃ dṛṣṭvā vismayaṃ paramaṃ gataḥ",The powerful Valarama having the emblem of the palmyra of his banner had not ascended far when he saw a sacred and goodly Tirtha and was stricken with wonder at the sight.,8effa9c92d782d245a2ede1f3ae75050fdf481ff5171f03a26da3f891c0c3eb0,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_11_011_003,11,11,3,"Mahabharata, Book 11 Chapter 11, Shloka 3",mbh_json+itihasa_train_full_56034,"अन्वीयमानॊ वीरेण दाशार्हेण महात्मना
+युयुधानेन च तथा तथैव च युयुत्सुना","anvīyamānò vīreṇa dāśārheṇa mahātmanā
+yuyudhānena ca tathā tathaiva ca yuyutsunā","The son of Kunti was followed by the great and heroic Krishna of Dasharha's race, by Yuyudhana, as also by Yuyutsu.",887d07bccafeeffab22a7464c8c19bf2947bf37fc58b3b5663b91330d4453467,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_11_017_025,11,17,25,"Mahabharata, Book 11 Chapter 17, Shloka 25",mbh_json+itihasa_train_full_56193,"कथं तु शतधा नेदं हृदयं मम दीर्यते
+पश्यन्त्या निहतं पुत्रं पुत्रेण सहितं रणे","kathaṃ tu śatadhā nedaṃ hṛdayaṃ mama dīryate
+paśyantyā nihataṃ putraṃ putreṇa sahitaṃ raṇe","Why, indeed, does not my heart break into a hundred pieces seeing my son and grandson killed in battle.",6ce100465c4ff763db28b69199d2e77ab33f1f36dda6d6a3af33f02f02745fab,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_11_018_008,11,18,8,"Mahabharata, Book 11 Chapter 18, Shloka 8",mbh_json+itihasa_train_full_56206,"मध्यमानां तु नारीणां वृद्धानां चापराजित
+आक्रन्दं हतबन्धूनां दारुणे वैशसे शृणु","madhyamānāṃ tu nārīṇāṃ vṛddhānāṃ cāparājita
+ākrandaṃ hatabandhūnāṃ dāruṇe vaiśase śṛṇu","Hear, O unvanquished one, the loud lamentations of those elderly ladies and those others of middle age on witnessing this terrible destruction.",8f3b08ab78b5d42edc3256a349f6ad4a51516f0e0bcefbb6fbddcafaa2b8a6fa,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_12_005_010,12,5,10,"Mahabharata, Book 12 Chapter 5, Shloka 10",mbh_json+itihasa_train_full_56535,"विमुक्तः कुण्डलाभ्यां च सहजेन च वर्मणा
+निहतॊ विजयेनाजौ वासुदेवस्य पश्यतः","vimuktaḥ kuṇḍalābhyāṃ ca sahajena ca varmaṇā
+nihatò vijayenājau vāsudevasya paśyataḥ","Deprived of his ear-rings and his natural armour, he was killed by Arjuna before Vasudeva.",383dd85bef2813ea8a6171fa1a4bc4d500686b09c63d08097d7112ffa601446e,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_12_010_002,12,10,2,"Mahabharata, Book 12 Chapter 10, Shloka 2",mbh_json+itihasa_train_full_56624,"आलस्ये कृतचित्तस्य राजधर्मानसूयतः
+विनाशे धार्तराष्ट्राणां किं फलं भरतर्षभ","ālasye kṛtacittasya rājadharmānasūyataḥ
+vināśe dhārtarāṣṭrāṇāṃ kiṃ phalaṃ bharatarṣabha","If censuring the duties of kings you would lead an idle life, then, O foremost of Bharata's race, this destruction of the Dhartarashtras was perfectly useless.",f9f19f96d50346f1bd7dfce7233b131b2a21f0afe8d7e83ea03f89012a669498,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_12_049_068,12,49,68,"Mahabharata, Book 12 Chapter 49, Shloka 68",mbh_json+itihasa_train_full_57759,"तथानुकम्पमानेन यज्वनाथामितौजसा
+पराशरेण दायादः सौदासस्याभिरक्षितः","tathānukampamānena yajvanāthāmitaujasā
+parāśareṇa dāyādaḥ saudāsasyābhirakṣitaḥ","Another, viz., the son of Saudasa, has been protected, through pity, by the highly energetic Parashara ever engaged in sacrifices.",6f8198d0b82a7a5b5a040284f370bf870a197ef5d440af84ec0ae7ef6b71c0d9,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_12_105_050,12,105,50,"Mahabharata, Book 12 Chapter 105, Shloka 50",mbh_json+itihasa_train_full_59157,"अपि मूलफलाजीवॊ रमस्वैकॊ महावने
+वाग्यतः संगृहीतात्मा सर्वभूतदयान्वितः","api mūlaphalājīvò ramasvaikò mahāvane
+vāgyataḥ saṃgṛhītātmā sarvabhūtadayānvitaḥ","Do you go to the great forest and lead a life of happiness there, all alone and subsisting upon fruits and roots, restraining words and soul, and filled with mercy for all creatures.",9961b4b06e4a6da32bb575610855faec7842caf5bbb8bf5d030250c4c0e517b6,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_12_108_019,12,108,19,"Mahabharata, Book 12 Chapter 108, Shloka 19",mbh_json+itihasa_train_full_59198,"चारमन्त्रविधानेषु कॊशसंनिचयेषु च
+नित्ययुक्ता महाबाहॊ वर्धन्ते सर्वतॊ गणाः","cāramantravidhāneṣu kòśasaṃnicayeṣu ca
+nityayuktā mahābāhò vardhante sarvatò gaṇāḥ","By always engaging spies and concerting measures of policy, and filling up their treasuries, the aristocracy, O you of mighty arms, grow prosperous.",4534024d2540b9290dbe7feada31fda9ffb6552c415c8d9999404e6dfda9aa91,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_12_149_101,12,149,101,"Mahabharata, Book 12 Chapter 149, Shloka 101",mbh_json+itihasa_train_full_60703,"यदि गृध्रस्य वाक्यानि तीव्राणि रभसानि च
+गृह्णीत मॊहितात्मानः सुतॊ वॊ न भविष्यति","yadi gṛdhrasya vākyāni tīvrāṇi rabhasāni ca
+gṛhṇīta mòhitātmānaḥ sutò vò na bhaviṣyati","If, being stupefied, you follow the cruel and harsh words of the vulture, then your child will never regain life.",603888c5e957d0b7eddb0efd09dcbf850c5ae657745a3baf26895a68f6b414ab,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_12_167_022,12,167,22,"Mahabharata, Book 12 Chapter 167, Shloka 22",mbh_json+itihasa_train_full_61229,"परित्याज्यॊ बुधैः पापः कृतघ्नॊ निरपत्रपः
+मित्रद्रॊही कुलाङ्गारः पापकर्मा नराधमः","parityājyò budhaiḥ pāpaḥ kṛtaghnò nirapatrapaḥ
+mitradròhī kulāṅgāraḥ pāpakarmā narādhamaḥ","An ungrateful, shameless and sinful wretch should be shunned by the wise. One who injures his friends is a despicable character. Such a sinful person is the vilest of men.",3924fbbe600f6ddcd2cad46d690b26d79f77d2b54a894dd37a12fec99cab85a3,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_12_252_020,12,252,20,"Mahabharata, Book 12 Chapter 252, Shloka 20",mbh_json+itihasa_train_full_63148,"चिराभिपन्नः कविभिः पूर्वं धर्म उदाहृतः
+तेनाचारेण पूर्वेण संस्था भवति शाश्वती","cirābhipannaḥ kavibhiḥ pūrvaṃ dharma udāhṛtaḥ
+tenācāreṇa pūrveṇa saṃsthā bhavati śāśvatī","It seems, therefore, that only that which the learned of old denominated righteousness is righteousness to this day; and through that course of conduct the distinctions and limitations have become eternal.",c5ccdb960ae8cdb1992800afc4f8d7de7d6c7ef5a15d49db99a019222654ca5f,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_12_258_003,12,258,3,"Mahabharata, Book 12 Chapter 258, Shloka 3",mbh_json+itihasa_train_full_63321,"चिरकारिक भद्रं ते भद्रं ते चिरकारिक
+चिरकारी हि मेधावी नापराध्यति कर्मसु","cirakārika bhadraṃ te bhadraṃ te cirakārika
+cirakārī hi medhāvī nāparādhyati karmasu",Twice blessed be the man who thinks long before he acts! One man who thinks long before he acts is surely possessed of great intelligence. Such a man never offends in an act.,5201245347fe0ca353186cc015cb150517a1de205db0800871e227ce0afa3bc2,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_12_268_007,12,268,7,"Mahabharata, Book 12 Chapter 268, Shloka 7",mbh_json+itihasa_train_full_63673,"यथैव शृङ्गं गॊः काले वर्धमानस्य वर्धते
+तथैव तृष्णा वित्तेन वर्धमानेन वर्धते","yathaiva śṛṅgaṃ gòḥ kāle vardhamānasya vardhate
+tathaiva tṛṣṇā vittena vardhamānena vardhate","As the horns of a cow grow with the growth of the cow itself, similarly the thirst for riches multiplies with increasing acquisitions of wealth.",6807a7ca8d214d6c6398af005ded248bd2c47d0bb4559e7bc7932264e16d2eac,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_12_309_042,12,309,42,"Mahabharata, Book 12 Chapter 309, Shloka 42",mbh_json+itihasa_train_full_65018,"पुरा वृका भयंकरा मनुष्यदेहगॊचराः
+अभिद्रवन्ति सर्वतॊ यतस्व पुण्यशीलने","purā vṛkā bhayaṃkarā manuṣyadehagòcarāḥ
+abhidravanti sarvatò yatasva puṇyaśīlane","Very soon will those terrible wolves that live within your body, attack from all sides. Do you try, therefore, to achieve acts acts of righteousness.",cd70cf76590258af977fe2db4c185a60e27d869dbfe98e12237c5e3b4fda5dea,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_12_309_051,12,309,51,"Mahabharata, Book 12 Chapter 309, Shloka 51",mbh_json+itihasa_train_full_65027,"हिरण्यरत्नसंचयाः शुभाशुभेन संचिताः
+न तस्य देहसंक्षये भवन्ति कार्यसाधकाः","hiraṇyaratnasaṃcayāḥ śubhāśubhena saṃcitāḥ
+na tasya dehasaṃkṣaye bhavanti kāryasādhakāḥ",The gold and gems that one has acquired by good and bad means do not do any good to man after death.,3e230fffd68f534f03e1cb3da86a733c980661c0fc3942ac1e14e57d8f43e1d4,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_12_327_091,12,327,91,"Mahabharata, Book 12 Chapter 327, Shloka 91",mbh_json+itihasa_train_full_65723,"महाभूताधिपतये रुद्राणां पतये तथा
+आदित्यपतये चैव वसूनां पतये तथा","mahābhūtādhipataye rudrāṇāṃ pataye tathā
+ādityapataye caiva vasūnāṃ pataye tathā","Do you bow to Him who is the Supreme Lord of all creatures, who is the Lord of the Rudras, who is the Lord of the Adityas, and of the Vasus as well.",0b366c072f08093411d99afe1a09aaaa6da0510ace49e787aa97f757ccce1d6e,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_12_337_060,12,337,60,"Mahabharata, Book 12 Chapter 337, Shloka 60",mbh_json+itihasa_train_full_66070,"सांख्यस्य वक्ता कपिलः परमर्षिः स उच्यते
+हिरण्यगर्भॊ यॊगस्य वेत्ता नान्यः पुरातनः","sāṃkhyasya vaktā kapilaḥ paramarṣiḥ sa ucyate
+hiraṇyagarbhò yògasya vettā nānyaḥ purātanaḥ","The promulgator of the Sankhya religion is said to be the great Rishi Kapila. The primeval Hiranyagarbha, and none else, is the promulgator of the Yoga system.",d4c580f2441806ad56c38c9615e96337beaf58bd82f9044470b88647992d0053,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_12_341_002,12,341,2,"Mahabharata, Book 12 Chapter 341, Shloka 2",mbh_json+itihasa_train_full_66135,"सौम्यः सॊमान्वये वेदे गताध्वा छिन्नसंशयः
+धर्मनित्यॊ जितक्रॊधॊ नित्यतृप्तॊ जितेन्द्रियः","saumyaḥ sòmānvaye vede gatādhvā chinnasaṃśayaḥ
+dharmanityò jitakròdhò nityatṛptò jitendriyaḥ","Born in the family of Atri, he was amiable by nature. All his doubts had been removed and he was well conversant with the path he was to follow. Ever practising the duties of religion, he had a complete hold over his passion. Always contented, he was the perfect master of his senses.",e0873565e5ad38a0e0da3cf24195e371cb336fd0954a1b88fe303cf3740848f6,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_13_004_002,13,4,2,"Mahabharata, Book 13 Chapter 4, Shloka 2",mbh_json+itihasa_train_full_66364,"भरतस्यान्वये चैवाजमीढॊ नाम पार्थिवः
+बभूव भरतश्रेष्ठ यज्वा धर्मभृतां वरः","bharatasyānvaye caivājamīḍhò nāma pārthivaḥ
+babhūva bharataśreṣṭha yajvā dharmabhṛtāṃ varaḥ","There was O foremost of Bharata's descendants, in the family of Bharata, a king named Ajamida, who celebrated many sacrifices and was the best of all virtuous men.",d593877e8d5e858f5348a1f2f62dee4b2695f44ed3609f4fddc02e1d6535fe8a,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_13_004_019,13,4,19,"Mahabharata, Book 13 Chapter 4, Shloka 19",mbh_json+itihasa_train_full_66378,"ततः स विस्मितॊ राजा गाधिः शापभयेन च
+ददौ तां समलंकृत्य कन्यां भृगुसुताय वै","tataḥ sa vismitò rājā gādhiḥ śāpabhayena ca
+dadau tāṃ samalaṃkṛtya kanyāṃ bhṛgusutāya vai","King Gadhi, stricken with wonder and fearing to be cursed, gave his daughter, adorned with jewels, to that son of Bhrigu.",cc3aea04d84d9d33d7a1244520211e135c72e34ad8d6a109f7adc22b54dd45ad,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_13_014_134,13,14,134,"Mahabharata, Book 13 Chapter 14, Shloka 134",mbh_json+itihasa_train_full_66860,"महाबलॊ महावीर्यः शक्रतुल्यपराक्रमः
+करस्थेनैव गॊविन्द लवणस्येह रक्षसः","mahābalò mahāvīryaḥ śakratulyaparākramaḥ
+karasthenaiva gòvinda lavaṇasyeha rakṣasaḥ","Gifted with great might and great energy and resembling Shakra himself in prowess, that king, O Govinda, was killed by the Rakshasa Lavana with the help of this Shula which he had got from Shiva.",83e08296addf22c811bd5083eb174c647c9a6e751244c336ee9bba0745bfdc0d,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_13_080_028,13,80,28,"Mahabharata, Book 13 Chapter 80, Shloka 28",mbh_json+itihasa_train_full_69371,"विमानेषु विचित्रेषु रमणीयेषु भारत
+मॊदन्ते पुण्यकर्माणॊ विहरन्तॊ यशस्विनः","vimāneṣu vicitreṣu ramaṇīyeṣu bhārata
+mòdante puṇyakarmāṇò viharantò yaśasvinaḥ","Pious and illustrious persons sport there happily, moving from place to place, O Bharata, on delightful and highly beautiful cars.",9d95d87089719de82f240cd065e0f3a7d3d56117dbbd1adf72df5ae2d1586402,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_13_093_013,13,93,13,"Mahabharata, Book 13 Chapter 93, Shloka 13",mbh_json+itihasa_train_full_69823,"भृत्यातिथिषु यॊ भुङ्क्ते भुक्तवत्सु नरः सदा
+अमृतं केवलं भुङ्क्ते इति विद्धि युधिष्ठिर","bhṛtyātithiṣu yò bhuṅkte bhuktavatsu naraḥ sadā
+amṛtaṃ kevalaṃ bhuṅkte iti viddhi yudhiṣṭhira","He who always eats what remains after serving the guests and servants, know, O Yuthishthira, is said to always eat nectar.",9d708d0e3ba06c08d9a1cee6410e20c9cda930faebaefa7ee62eb5052cf6f05b,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_13_110_118,13,110,118,"Mahabharata, Book 13 Chapter 110, Shloka 118",mbh_json+itihasa_train_full_70357,"तत्र चैनं शुभा नार्यॊ दिव्याभरणभूषिताः
+मनॊऽभिरामा मधुरा रमयन्ति मदॊत्कटाः","tatra cainaṃ śubhā nāryò divyābharaṇabhūṣitāḥ
+manò'bhirāmā madhurā ramayanti madòtkaṭāḥ","Thereon he is attended by auspicious ladies adorned with celestial ornaments of every sort. Gifted with sweet dispositions and agreeable features, and endued with great energy, se gladden him with their company.",ced8b08f9b94b09030752a3a7129c188678344421b0db89f1c0fe90cc97624c8,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_13_133_008,13,133,8,"Mahabharata, Book 13 Chapter 133, Shloka 8",mbh_json+itihasa_train_full_71234,"तत्र कामगुणैः सर्वैः समुपेतॊ मुदा युतः
+महाभॊगॊ महाकॊशॊ धनी भवति मानवः","tatra kāmaguṇaiḥ sarvaiḥ samupetò mudā yutaḥ
+mahābhògò mahākòśò dhanī bhavati mānavaḥ","In that life he gets all articles for gratifying his wishes and appetites. Indeed, blessed with the possession of such articles, he gets riches and a wellfilled treasury.",f6f74c533bd0dda939dd669b435e14fbbd19541d58518ad8523ab66f5c3b9c4e,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_13_133_042,13,133,42,"Mahabharata, Book 13 Chapter 133, Shloka 42",mbh_json+itihasa_train_full_71259,"सुखभागी निरायासॊ निरुद्वेगः सदा नरः
+एष देवि सतां मार्गॊ बाधा यत्र न विद्यते","sukhabhāgī nirāyāsò nirudvegaḥ sadā naraḥ
+eṣa devi satāṃ mārgò bādhā yatra na vidyate","Happy and not compelled to work for his livelihood, he lives freed from every kind of anxiety. Even this, O goddess, is the path of the virtuous. In it there are no obstacles or afflictions.",3c153970422a807cbfb29a041a2506d9b46722f8fd9201b6764a660aea3b03d4,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_13_135_013,13,135,13,"Mahabharata, Book 13 Chapter 135, Shloka 13",mbh_json+itihasa_train_full_71449,"यानि नामानि गौणानि विख्यातानि महात्मनः
+ऋषिभिः परिगीतानि तानि वक्ष्यामि भूतये","yāni nāmāni gauṇāni vikhyātāni mahātmanaḥ
+ṛṣibhiḥ parigītāni tāni vakṣyāmi bhūtaye","All those names, derived from His attributes, secret and wellknown, of the great Vasudeva, which were sung by the Rishis, I shall recite to you for the good of all.",27a72453d1612128147d10c807e3cf031433c7914a917ff01eb1d3140f724f94,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_14_057_033,14,57,33,"Mahabharata, Book 14 Chapter 57, Shloka 33",mbh_json+itihasa_train_full_73199,"स तेन मार्गेण तदा नागलॊकं विवेश ह
+ददर्श नागलॊकं च यॊजनानि सहस्रशः","sa tena mārgeṇa tadā nāgalòkaṃ viveśa ha
+dadarśa nāgalòkaṃ ca yòjanāni sahasraśaḥ",By that path Utanka entered the world of Nagas. He saw that that region lying thousands of Yojanas on all sides.,9063297c95dd26ba13d3502b3954f3a812dfe393b6872c1db29c90381af27225,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_14_066_005,14,66,5,"Mahabharata, Book 14 Chapter 66, Shloka 5",mbh_json+itihasa_train_full_73349,"किं नु वक्ष्यति धर्मात्मा धर्मराजॊ युधिष्ठिरः
+भीमसेनार्जुनौ चापि माद्रवत्याः सुतौ च तौ","kiṃ nu vakṣyati dharmātmā dharmarājò yudhiṣṭhiraḥ
+bhīmasenārjunau cāpi mādravatyāḥ sutau ca tau","What will the righteous-souled king Yudhishthira the just say? What will Bhimasena and Arjuna, and the two sons of Madravati also say?",9d844f622480363d553f35bc97f49898b9bd7dd02c515dae89e6722119a4a075,unverified_aligned,0,,,,,
+mbh_review_20261126T080608Z,MBH_15_044_047,15,44,47,"Mahabharata, Book 15 Chapter 44, Shloka 47",mbh_json+itihasa_train_full_74608,"अर्जुनं च समाश्लिष्य यमौ च पुरुषर्षभौ
+अनुजज्ञे स कौरव्यः परिष्वज्याभिनन्द्य च","arjunaṃ ca samāśliṣya yamau ca puruṣarṣabhau
+anujajñe sa kauravyaḥ pariṣvajyābhinandya ca","Embracing Arjuna and clasping those foremost of men, viz., the twins also, and blessing them repeatedly, the Kuru king gave them permission to go.",1972bdbcce088bf8f276f37ab96b66aa90759ee599b67239eabde88984f14a5c,unverified_aligned,0,,,,,

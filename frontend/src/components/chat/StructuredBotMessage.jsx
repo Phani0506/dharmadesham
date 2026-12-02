@@ -80,6 +80,25 @@ export default function StructuredBotMessage({
                 {structured.citation.translation}
               </div>
             )}
+            {(structured.citation.translationProvenanceLabel || structured.citation.sanskritProvenanceLabel) && (
+              <div
+                style={{
+                  marginTop: 8,
+                  paddingTop: 6,
+                  borderTop: '1px dashed #e6cdb2',
+                  fontSize: 10.5,
+                  color: '#7a5a43',
+                  lineHeight: 1.4
+                }}
+              >
+                {[
+                  structured.citation.translationProvenanceLabel,
+                  structured.citation.sanskritProvenanceLabel
+                ]
+                  .filter(Boolean)
+                  .join(' · ')}
+              </div>
+            )}
           </div>
         )}
 
