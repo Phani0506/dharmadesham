@@ -293,6 +293,7 @@ CREATE TABLE IF NOT EXISTS commentaries (
         CHECK (granularity IN ('work_intro', 'discourse_intro', 'verse', 'verse_span', 'footnote')),
     content_type TEXT NOT NULL
         CHECK (content_type IN (
+            'shankara_bhashyam_translation',
             'bhashyam_translation',
             'bhashyam_sanskrit',
             'sub_commentary_translation',
@@ -476,6 +477,7 @@ class CommentaryRecord(BaseModel):
     covered_verse_ids: str = "[]"
     granularity: Literal["work_intro", "discourse_intro", "verse", "verse_span", "footnote"]
     content_type: Literal[
+        "shankara_bhashyam_translation",
         "bhashyam_translation",
         "bhashyam_sanskrit",
         "sub_commentary_translation",
