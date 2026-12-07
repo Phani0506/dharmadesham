@@ -1,5 +1,7 @@
 import React from 'react';
 import { ArrowLeft, MoreHorizontal } from 'lucide-react';
+import LanguageToggle from '../common/LanguageToggle';
+import { useLanguage } from '../../i18n/LanguageContext';
 
 export default function ChatHeader({
   currentTextType,
@@ -7,10 +9,11 @@ export default function ChatHeader({
   onBack,
   onOpenHistoryDrawer
 }) {
+  const { t } = useLanguage();
   const scriptures = [
-    { id: 'GITA', label: 'Bhagavad Gita' },
-    { id: 'RAMAYANA', label: 'Ramayana' },
-    { id: 'MAHABHARATA', label: 'Mahabharata' }
+    { id: 'GITA', label: t.scriptureGita },
+    { id: 'RAMAYANA', label: t.scriptureRamayana },
+    { id: 'MAHABHARATA', label: t.scriptureMahabharata }
   ];
 
   return (
@@ -29,24 +32,27 @@ export default function ChatHeader({
         <div className="dd-chat-identity">
           <img
             src="/assets/dharmadeva-avatar.jpg"
-            alt="Dharmadeva"
+            alt={t.companionName}
             className="dd-avatar"
           />
           <div className="dd-chat-title-wrap">
-            <h2>Dharmadeva</h2>
-            <p>Your Dharma Companion</p>
+            <h2>{t.companionName}</h2>
+            <p>{t.companionSub}</p>
           </div>
         </div>
 
-        <button
-          type="button"
-          className="dd-icon-btn"
-          aria-label="Chat history and options"
-          onClick={onOpenHistoryDrawer}
-          style={{ border: 'none', background: 'transparent', boxShadow: 'none' }}
-        >
-          <MoreHorizontal size={20} />
-        </button>
+        <div style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+          <LanguageToggle />
+          <button
+            type="button"
+            className="dd-icon-btn"
+            aria-label="Chat history and options"
+            onClick={onOpenHistoryDrawer}
+            style={{ border: 'none', background: 'transparent', boxShadow: 'none' }}
+          >
+            <MoreHorizontal size={20} />
+          </button>
+        </div>
       </div>
 
       {/* Active Scripture Context Selector (Preserves Backend text_type parameter) */}

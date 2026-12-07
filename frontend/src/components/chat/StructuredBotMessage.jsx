@@ -1,6 +1,7 @@
 import React from 'react';
 import { BookOpen, CheckSquare, Bookmark } from 'lucide-react';
 import { LotusEmblem } from '../common/Icons';
+import { useLanguage } from '../../i18n/LanguageContext';
 
 const GROUNDING_BADGE_STYLES = {
   supported: {
@@ -23,11 +24,22 @@ export default function StructuredBotMessage({
   onOpenContextModal,
   onToggleBookmark
 }) {
+  const { t } = useLanguage();
   const { structured, content, isDemo, demoLabel, groundingStatus } = message;
+  const localizedGroundingLabel =
+    groundingStatus === 'supported'
+      ? t.groundingSupported
+      : groundingStatus === 'limited_evidence'
+      ? t.groundingLimited
+      : groundingStatus === 'insufficient_evidence'
+      ? t.groundingInsufficient
+      : groundingStatus;
   const badgeConfig = groundingStatus
-    ? GROUNDING_BADGE_STYLES[groundingStatus] || {
-        label: groundingStatus,
-        style: { background: '#f3f4f6', color: '#374151', borderColor: '#d1d5db' }
+    ? {
+        ...(GROUNDING_BADGE_STYLES[groundingStatus] || {
+          style: { background: '#f3f4f6', color: '#374151', borderColor: '#d1d5db' }
+        }),
+        label: localizedGroundingLabel
       }
     : null;
 
@@ -42,7 +54,7 @@ export default function StructuredBotMessage({
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: isDemo || badgeConfig ? 6 : 0 }}>
           {isDemo && (
             <span className="dd-demo-badge">
-              {demoLabel || 'DEMO SAMPLE'}
+              {demoLabel || t.demoSampleBadge}
             </span>
           )}
           {!isDemo && badgeConfig && (
@@ -51,7 +63,7 @@ export default function StructuredBotMessage({
               data-grounding-status={groundingStatus}
               style={badgeConfig.style}
             >
-              Grounding: {badgeConfig.label}
+              {t.groundingPrefix}: {badgeConfig.label}
             </span>
           )}
         </div>
@@ -105,7 +117,7 @@ export default function StructuredBotMessage({
         {/* Practical Guidance Section ("How to apply this today:") */}
         {structured?.applicationSteps && structured.applicationSteps.length > 0 && (
           <div className="dd-apply-section">
-            <h4>{structured.applicationTitle || 'How to apply this today:'}</h4>
+            <h4>{t.howToApplyToday}</h4>
             <ul className="dd-apply-list">
               {structured.applicationSteps.map((step, i) => (
                 <li key={i}>
@@ -127,7 +139,7 @@ export default function StructuredBotMessage({
                 onClick={() => onOpenContextModal(structured.citation, 'context', isDemo)}
               >
                 <BookOpen size={13} color="#b84c0c" />
-                <span>Read full context</span>
+                <span>{t.readFullContext}</span>
               </button>
 
               <button
@@ -136,7 +148,7 @@ export default function StructuredBotMessage({
                 onClick={() => onOpenContextModal(structured.citation, 'related', isDemo)}
               >
                 <CheckSquare size={13} color="#b84c0c" />
-                <span>Related verses</span>
+                <span>{t.relatedVerses}</span>
               </button>
             </>
           )}

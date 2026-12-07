@@ -5,6 +5,8 @@ import StructuredBotMessage from '../components/chat/StructuredBotMessage';
 import VerseContextModal from '../components/chat/VerseContextModal';
 import ChatHistoryDrawer from '../components/chat/ChatHistoryDrawer';
 import { SUGGESTED_QUESTIONS } from '../data/mockData';
+import { DEMO_STARTER_PROMPTS, DEMO_STARTER_PROMPTS_TE } from '../data/demoMockChat';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export default function ChatScreen({
   messages,
@@ -22,11 +24,16 @@ export default function ChatScreen({
   onBack,
   onShowToast
 }) {
+  const { lang, t } = useLanguage();
   const [inputValue, setInputValue] = useState('');
   const [contextModal, setContextModal] = useState(null);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [showSuggestions, setShowSuggestions] = useState(false);
   const feedEndRef = useRef(null);
+  const starterPrompts =
+    lang === 'te'
+      ? DEMO_STARTER_PROMPTS_TE[currentTextType] || DEMO_STARTER_PROMPTS_TE.GITA
+      : DEMO_STARTER_PROMPTS[currentTextType] || SUGGESTED_QUESTIONS;
 
   useEffect(() => {
     feedEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -75,7 +82,7 @@ export default function ChatScreen({
               <Loader2 size={15} className="animate-spin" />
             </div>
             <div className="dd-bot-body" style={{ paddingTop: 4, color: 'var(--muted)' }}>
-              Consulting the scriptures…
+              {t.consultingScriptures}
             </div>
           </div>
         )}
@@ -83,9 +90,9 @@ export default function ChatScreen({
         {/* Quick Suggested Prompts Drawer when '+' is clicked */}
         {showSuggestions && (
           <div className="dd-wisdom-card" style={{ marginTop: 4 }}>
-            <b style={{ fontSize: 13, marginBottom: 6 }}>Suggested Questions</b>
+            <b style={{ fontSize: 13, marginBottom: 6 }}>{t.suggestedQuestions}</b>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-              {SUGGESTED_QUESTIONS.map((q, idx) => (
+              {starterPrompts.map((q, idx) => (
                 <button
                   key={idx}
                   type="button"
@@ -127,8 +134,8 @@ export default function ChatScreen({
         <div className="dd-composer-pill">
           <input
             type="text"
-            placeholder="Ask a follow-up..."
-            aria-label="Ask a follow-up"
+            placeholder={t.askFollowUp}
+            aria-label={t.askFollowUp}
             value={inputValue}
             onChange={(e) => setInputValue(e.target.value)}
             disabled={isLoading}
@@ -136,7 +143,7 @@ export default function ChatScreen({
           <button
             type="button"
             aria-label="Voice input placeholder"
-            onClick={() => onShowToast('Voice input coming in Phase 1')}
+            onClick={() => onShowToast(t.voiceComingSoon)}
             style={{ color: '#6b4c35', display: 'inline-flex', alignItems: 'center' }}
           >
             <Mic size={16} />

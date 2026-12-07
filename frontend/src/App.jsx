@@ -12,6 +12,8 @@ import {
   DEMO_CHAT_MESSAGES,
   INITIAL_SAVED_ITEMS
 } from './data/mockData';
+import { DEMO_CHAT_MESSAGES_TE } from './data/demoMockChat';
+import { useLanguage } from './i18n/LanguageContext';
 import {
   fetchChatSessions,
   fetchChatMessages,
@@ -20,9 +22,12 @@ import {
 } from './services/api';
 
 function App() {
+  const { lang, t } = useLanguage();
   const [activeScreen, setActiveScreen] = useState('home'); // 'home' | 'chat' | 'knowledge' | 'verify' | 'saved'
   const [knowledgeSection, setKnowledgeSection] = useState('hub');
-  const [messages, setMessages] = useState(DEMO_CHAT_MESSAGES);
+  const [messages, setMessages] = useState(() =>
+    lang === 'te' ? DEMO_CHAT_MESSAGES_TE : DEMO_CHAT_MESSAGES
+  );
   const [isLoading, setIsLoading] = useState(false);
   const [chatHistory, setChatHistory] = useState([]);
   const [currentChatId, setCurrentChatId] = useState(null);
@@ -89,13 +94,26 @@ function App() {
     }
   };
 
+  // Keep initial reference demo thread synchronized when toggling EN <-> TE before starting a live chat
+  useEffect(() => {
+    if (!currentChatIdRef.current) {
+      setMessages(lang === 'te' ? DEMO_CHAT_MESSAGES_TE : DEMO_CHAT_MESSAGES);
+    }
+  }, [lang]);
+
   const handleStartNewChat = async (textType = 'GITA') => {
     setCurrentTextType(textType);
     try {
-      const data = await createChatSession(textType);
+      const data = await createChatSession(textType, lang);
       updateCurrentChatId(data.chat_id);
       const greeting =
-        textType === 'RAMAYANA'
+        lang === 'te'
+          ? textType === 'RAMAYANA'
+            ? 'స్వాగతం జిజ్ఞాసువా. నేను ధర్మదేవ, పవిత్ర రామాయణం నుండి మాట్లాడుతున్నాను. శ్రీరాముని ఆదర్శాలు నేడు మీకు ఎలా మార్గదర్శనం చేయగలవు?'
+            : textType === 'MAHABHARATA'
+            ? 'జై శ్రీకృష్ణ. నేను ధర్మదేవ, మహాభారత ఇతిహాసం నుండి మీ సందేహాలను నివృత్తి చేయడానికి సిద్ధంగా ఉన్నాను.'
+            : 'ఓ సత్యాన్వేషీ, నేను ధర్మదేవ, భగవద్గీత సహచరుడిని. మీ సందేహాలను అడగండి.'
+          : textType === 'RAMAYANA'
           ? 'Welcome, seeker. I am an oracle of the Ramayana. How may its boundless wisdom guide you today?'
           : textType === 'MAHABHARATA'
           ? 'Jai Shri Krishna. I am here to illuminate the eternal wisdom of the Mahabharata. What seeks your heart today?'
@@ -135,7 +153,8 @@ function App() {
       const botMsg = await sendChatQuery({
         query,
         chatId: activeChatId,
-        textType: currentTextType
+        textType: currentTextType,
+        lang
       });
       // Persist backend-assigned chat_id immediately for subsequent multi-turn messages
       if (botMsg?.chatId && botMsg.chatId !== currentChatIdRef.current) {
@@ -191,7 +210,7 @@ function App() {
     };
     const alreadySaved = savedItems.some((x) => x.id === msg.id);
     handleBookmarkItem(item);
-    showToast(alreadySaved ? 'Removed from Saved' : 'Saved to Bookmarks');
+    showToast(alreadySaved ? t.removedFromSaved : t.savedToBookmarks);
   };
 
   const savedIds = new Set(savedItems.map((x) => x.id));
@@ -210,9 +229,9 @@ function App() {
         <TopBar
           onProfileClick={() => {
             setActiveScreen('chat');
-            showToast('Use ••• in Chat to switch sessions');
+            showToast(t.profileHintToast);
           }}
-          onNotificationsClick={() => showToast('Today’s Wisdom: Bhagavad Gita 2.50')}
+          onNotificationsClick={() => showToast(t.notifWisdomToast)}
         />
       )}
 
@@ -245,7 +264,7 @@ function App() {
             if (type !== currentTextType) {
               setCurrentTextType(type);
               updateCurrentChatId(null);
-              showToast(`Scripture context set to ${type} (new session)`);
+              showToast(t.switchedScopeToast(type));
             }
           }}
           onSendMessage={handleSendMessage}

@@ -13,6 +13,8 @@ import {
 } from 'lucide-react';
 import { LotusEmblem } from '../components/common/Icons';
 import { SCRIPTURES_CATALOG, KNOWLEDGE_TILES } from '../data/mockData';
+import { useLanguage } from '../i18n/LanguageContext';
+import { TE_CONTENT } from '../i18n/translations';
 
 export default function KnowledgeScreen({
   initialSection = 'hub',
@@ -26,7 +28,35 @@ export default function KnowledgeScreen({
     initialSection && initialSection !== 'hub' ? initialSection : 'scriptures'
   );
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedScripture, setSelectedScripture] = useState(null);
+  const [selectedScriptureId, setSelectedScriptureId] = useState(null);
+  const { lang, t } = useLanguage();
+  const isTe = lang === 'te';
+
+  const localizedScriptures = isTe
+    ? SCRIPTURES_CATALOG.map((sc) => {
+        const teSc = TE_CONTENT.scriptures[sc.id];
+        if (!teSc) return sc;
+        return {
+          ...sc,
+          ...teSc,
+          sampleVerses: sc.sampleVerses.map((v, idx) => ({
+            ...v,
+            ...(teSc.sampleVerses?.[idx] || {})
+          }))
+        };
+      })
+    : SCRIPTURES_CATALOG;
+
+  const localizedTiles = isTe
+    ? KNOWLEDGE_TILES.map((tile) => ({
+        ...tile,
+        ...(TE_CONTENT.knowledgeTiles[tile.id] || {})
+      }))
+    : KNOWLEDGE_TILES;
+
+  const selectedScripture = selectedScriptureId
+    ? localizedScriptures.find((s) => s.id === selectedScriptureId) || null
+    : null;
 
   const renderTileIcon = (iconName) => {
     switch (iconName) {
@@ -43,13 +73,13 @@ export default function KnowledgeScreen({
     }
   };
 
-  const filteredScriptures = SCRIPTURES_CATALOG.filter(
+  const filteredScriptures = localizedScriptures.filter(
     (s) =>
       s.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       s.subtitle.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
-  const activeTileGroup = KNOWLEDGE_TILES.find((t) => t.id === activeTab);
+  const activeTileGroup = localizedTiles.find((tItem) => tItem.id === activeTab);
 
   return (
     <section aria-label="Explore Knowledge">
@@ -60,9 +90,9 @@ export default function KnowledgeScreen({
             <span className="glyph">
               <BookOpen size={24} strokeWidth={2} />
             </span>
-            <h2>Knowledge</h2>
+            <h2>{t.knowledgeTitle}</h2>
           </div>
-          <p className="dd-subtitle">Learn, explore and verify with authentic sources.</p>
+          <p className="dd-subtitle">{t.knowledgeSubtitle}</p>
 
           {/* Large Image-Led Card 1: Scripture Library */}
           <button
@@ -80,10 +110,8 @@ export default function KnowledgeScreen({
               />
             </div>
             <div className="dd-knowledge-copy">
-              <h3>Scripture Library</h3>
-              <p>
-                Read, browse and study our ancient scriptures with explanations and translations.
-              </p>
+              <h3>{t.scriptureLibraryTitle}</h3>
+              <p>{t.scriptureLibraryDesc}</p>
             </div>
             <span className="dd-arrow-circle" aria-hidden="true">
               <ChevronRight size={16} strokeWidth={2.8} />
@@ -103,10 +131,8 @@ export default function KnowledgeScreen({
               />
             </div>
             <div className="dd-knowledge-copy">
-              <h3>Claim Verification</h3>
-              <p>
-                Verify statements, reels and videos about our scriptures. Myth or reality? Get a fact-based report.
-              </p>
+              <h3>{t.claimVerificationTitle}</h3>
+              <p>{t.claimVerificationDesc}</p>
             </div>
             <span className="dd-arrow-circle" aria-hidden="true">
               <ChevronRight size={16} strokeWidth={2.8} />
@@ -114,10 +140,10 @@ export default function KnowledgeScreen({
           </button>
 
           {/* "Also Explore" Divider + 4 Smaller Explore Tiles */}
-          <div className="dd-explore-title">Also Explore</div>
+          <div className="dd-explore-title">{t.alsoExplore}</div>
 
           <div className="dd-tile-grid">
-            {KNOWLEDGE_TILES.map((tile) => (
+            {localizedTiles.map((tile) => (
               <button
                 key={tile.id}
                 type="button"
@@ -153,10 +179,10 @@ export default function KnowledgeScreen({
             </span>
             <div>
               <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: 22, margin: 0 }}>
-                Explore Knowledge
+                {t.exploreKnowledgeTitle}
               </h2>
               <p style={{ fontSize: 11.5, color: 'var(--muted)', margin: '2px 0 0' }}>
-                Read, learn and understand our scriptures in depth.
+                {t.exploreKnowledgeSub}
               </p>
             </div>
           </div>
@@ -166,8 +192,8 @@ export default function KnowledgeScreen({
             <Search size={16} color="#806958" />
             <input
               type="text"
-              placeholder="Search scriptures, topics, verses..."
-              aria-label="Search scriptures, topics, verses"
+              placeholder={t.searchPlaceholder}
+              aria-label={t.searchPlaceholder}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
             />
@@ -176,11 +202,11 @@ export default function KnowledgeScreen({
           {/* Category Filter Pills */}
           <div className="dd-filter-pills" role="tablist">
             {[
-              { id: 'scriptures', label: 'Scriptures' },
-              { id: 'topics', label: 'Topics' },
-              { id: 'concepts', label: 'Concepts' },
-              { id: 'guides', label: 'Guides' },
-              { id: 'glossary', label: 'Glossary' }
+              { id: 'scriptures', label: t.tabScriptures },
+              { id: 'topics', label: t.tabTopics },
+              { id: 'concepts', label: t.tabConcepts },
+              { id: 'guides', label: t.tabGuides },
+              { id: 'glossary', label: t.tabGlossary }
             ].map((tab) => (
               <button
                 key={tab.id}
@@ -203,7 +229,7 @@ export default function KnowledgeScreen({
                   key={sc.id}
                   type="button"
                   className="dd-scripture-card"
-                  onClick={() => setSelectedScripture(sc)}
+                  onClick={() => setSelectedScriptureId(sc.id)}
                 >
                   <img
                     src={sc.image}
@@ -244,7 +270,7 @@ export default function KnowledgeScreen({
 
       {/* Scripture Reader & Overview Modal */}
       {selectedScripture && (
-        <div className="dd-modal-backdrop" onClick={() => setSelectedScripture(null)}>
+        <div className="dd-modal-backdrop" onClick={() => setSelectedScriptureId(null)}>
           <div className="dd-modal-sheet" onClick={(e) => e.stopPropagation()}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 10 }}>
               <div>
@@ -258,7 +284,7 @@ export default function KnowledgeScreen({
               <button
                 type="button"
                 className="dd-icon-btn"
-                onClick={() => setSelectedScripture(null)}
+                onClick={() => setSelectedScriptureId(null)}
                 aria-label="Close scripture reader"
               >
                 <X size={16} />
@@ -270,7 +296,7 @@ export default function KnowledgeScreen({
             </p>
 
             <h4 style={{ fontFamily: 'var(--font-serif)', fontSize: 14.5, marginBottom: 8 }}>
-              Key Verses (Demo Preview)
+              {t.keyVersesPreview}
             </h4>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginBottom: 14 }}>
@@ -285,17 +311,17 @@ export default function KnowledgeScreen({
                           id: `verse_${selectedScripture.id}_${i}`,
                           type: 'verse',
                           isDemo: true,
-                          demoLabel: 'Sample Bookmark',
+                          demoLabel: t.demoSampleBadge,
                           reference: v.reference,
                           sanskrit: v.sanskrit,
                           translation: v.translation,
                           savedAt: 'Just now'
                         });
-                        onShowToast(`Saved ${v.reference}`);
+                        onShowToast(t.savedRefToast(v.reference));
                       }}
                       style={{ fontSize: 11, color: '#9c4114', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 3 }}
                     >
-                      <Bookmark size={12} /> Save
+                      <Bookmark size={12} /> {t.save}
                     </button>
                   </div>
                   <div className="dd-verse-sanskrit">{v.sanskrit}</div>
@@ -310,11 +336,11 @@ export default function KnowledgeScreen({
                 className="dd-primary-btn"
                 onClick={() => {
                   const id = selectedScripture.id;
-                  setSelectedScripture(null);
+                  setSelectedScriptureId(null);
                   onStartScriptureChat(id);
                 }}
               >
-                <MessageCircle size={15} /> Ask Dharmadeva about {selectedScripture.title}
+                <MessageCircle size={15} /> {t.dharmaVicharaWith(selectedScripture.title)}
               </button>
             ) : (
               <button
@@ -322,10 +348,10 @@ export default function KnowledgeScreen({
                 className="dd-primary-btn"
                 style={{ opacity: 0.85 }}
                 onClick={() =>
-                  onShowToast(`${selectedScripture.title} corpus indexing is planned for Phase 1 Backend`)
+                  onShowToast(t.plannedCanonicalToast(selectedScripture.title))
                 }
               >
-                Planned for Phase 1 Canonical Database
+                {t.plannedCanonicalDb}
               </button>
             )}
           </div>

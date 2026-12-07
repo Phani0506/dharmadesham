@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { MessageCircle, BookOpen, ChevronRight, X, Bookmark } from 'lucide-react';
 import { LotusEmblem, TopicIcon } from '../components/common/Icons';
 import { TODAYS_WISDOM, DAILY_VERSES_COLLECTION, EXPLORE_TOPICS } from '../data/mockData';
+import { useLanguage } from '../i18n/LanguageContext';
+import { TE_CONTENT } from '../i18n/translations';
 
 export default function HomeScreen({
   onOpenChat,
@@ -11,6 +13,16 @@ export default function HomeScreen({
   onShowToast
 }) {
   const [showAllWisdom, setShowAllWisdom] = useState(false);
+  const { lang, t } = useLanguage();
+  const isTe = lang === 'te';
+
+  const wisdom = isTe ? { ...TODAYS_WISDOM, ...TE_CONTENT.todaysWisdom } : TODAYS_WISDOM;
+  const dailyCollection = isTe
+    ? DAILY_VERSES_COLLECTION.map((v, idx) => ({ ...v, ...(TE_CONTENT.dailyVerses[idx] || {}) }))
+    : DAILY_VERSES_COLLECTION;
+  const topics = isTe
+    ? EXPLORE_TOPICS.map((tp) => ({ ...tp, ...(TE_CONTENT.exploreTopics[tp.id] || {}) }))
+    : EXPLORE_TOPICS;
 
   return (
     <section aria-label="Home">
@@ -19,8 +31,8 @@ export default function HomeScreen({
         <div className="dd-brand-mark">
           <LotusEmblem size={30} color="#d86d1c" />
         </div>
-        <h1>Dharmadesham</h1>
-        <p>Scriptures. Context. Clarity.</p>
+        <h1>{t.brandName}</h1>
+        <p>{t.brandTagline}</p>
       </div>
 
       {/* Photographic Golden Sunrise Temple Hero */}
@@ -31,20 +43,18 @@ export default function HomeScreen({
           className="dd-hero-img"
         />
         <div className="dd-hero-caption">
-          <strong>Where timeless wisdom meets everyday life</strong>
-          <span>Ancient knowledge · A clearer path forward</span>
+          <strong>{t.heroTitle}</strong>
+          <span>{t.heroSubtitle}</span>
         </div>
       </div>
 
       {/* Welcome Copy */}
       <div className="dd-welcome">
-        <h2>Namaste, Seeker</h2>
-        <p>
-          Explore Sanatana Dharma, ask your questions, verify claims and discover timeless wisdom for today&apos;s life.
-        </p>
+        <h2>{t.welcomeTitle}</h2>
+        <p>{t.welcomeBody}</p>
       </div>
 
-      {/* Vertically Stacked Primary CTA Cards (Preserving Original Reference Layout) */}
+      {/* Vertically Stacked Primary CTA Cards */}
       <div className="dd-cta-stack">
         <button
           type="button"
@@ -55,10 +65,8 @@ export default function HomeScreen({
             <MessageCircle size={22} strokeWidth={2} />
           </span>
           <span className="dd-action-copy">
-            <b>Ask Dharmadeva</b>
-            <small>
-              Get answers from our scriptures with context and real-life guidance.
-            </small>
+            <b>{t.ctaChatTitle}</b>
+            <small>{t.ctaChatDesc}</small>
           </span>
           <span className="dd-arrow-circle" aria-hidden="true">
             <ChevronRight size={16} strokeWidth={2.8} />
@@ -74,10 +82,8 @@ export default function HomeScreen({
             <BookOpen size={22} strokeWidth={2} />
           </span>
           <span className="dd-action-copy">
-            <b>Explore Knowledge</b>
-            <small>
-              Read scriptures, verify claims and go deeper into key concepts.
-            </small>
+            <b>{t.ctaKnowledgeTitle}</b>
+            <small>{t.ctaKnowledgeDesc}</small>
           </span>
           <span className="dd-arrow-circle" aria-hidden="true">
             <ChevronRight size={16} strokeWidth={2.8} />
@@ -85,16 +91,16 @@ export default function HomeScreen({
         </button>
       </div>
 
-      {/* Explore Topics Strip (Matching Screen 1 Mockup) */}
+      {/* Explore Topics Strip */}
       <div className="dd-section-head">
-        <h3>Explore Topics</h3>
+        <h3>{t.exploreTopics}</h3>
         <button type="button" onClick={() => onOpenKnowledge('topics')}>
-          See All <ChevronRight size={13} />
+          {t.seeAll} <ChevronRight size={13} />
         </button>
       </div>
 
       <div className="dd-topics-row">
-        {EXPLORE_TOPICS.map((topic) => (
+        {topics.map((topic) => (
           <button
             key={topic.id}
             type="button"
@@ -107,35 +113,35 @@ export default function HomeScreen({
         ))}
       </div>
 
-      {/* Today's Wisdom Card (Matching HTML v2 Reference) */}
+      {/* Today's Wisdom Card */}
       <div className="dd-section-head">
-        <h3>Today’s Wisdom</h3>
+        <h3>{t.todaysWisdom}</h3>
         <button type="button" onClick={() => setShowAllWisdom(true)}>
-          View All →
+          {t.viewAll}
         </button>
       </div>
 
       <div className="dd-wisdom-card">
         <div className="dd-wisdom-quote">“</div>
-        <b>{TODAYS_WISDOM.sanskritTranslit}</b>
-        <p>{TODAYS_WISDOM.translation}</p>
+        <b>{wisdom.sanskritTranslit}</b>
+        <p>{wisdom.translation}</p>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 4 }}>
-          <small>— {TODAYS_WISDOM.reference}</small>
+          <small>— {wisdom.reference}</small>
           <button
             type="button"
             onClick={() => {
               onBookmarkItem({
-                id: TODAYS_WISDOM.id,
+                id: wisdom.id,
                 type: 'verse',
                 isDemo: true,
-                demoLabel: 'Sample Verse',
-                reference: TODAYS_WISDOM.reference,
-                sanskrit: TODAYS_WISDOM.fullSanskrit,
-                translation: TODAYS_WISDOM.translation,
-                note: TODAYS_WISDOM.context,
+                demoLabel: t.demoSampleBadge,
+                reference: wisdom.reference,
+                sanskrit: wisdom.fullSanskrit,
+                translation: wisdom.translation,
+                note: wisdom.context,
                 savedAt: 'Just now'
               });
-              onShowToast('Saved Today’s Wisdom to Bookmarks');
+              onShowToast(t.savedTodaysWisdomToast);
             }}
             style={{
               fontSize: 10.5,
@@ -147,7 +153,7 @@ export default function HomeScreen({
               zIndex: 2
             }}
           >
-            <Bookmark size={12} /> Save
+            <Bookmark size={12} /> {t.save}
           </button>
         </div>
       </div>
@@ -157,13 +163,13 @@ export default function HomeScreen({
         <div className="dd-modal-backdrop" onClick={() => setShowAllWisdom(false)}>
           <div className="dd-modal-sheet" onClick={(e) => e.stopPropagation()}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
-              <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: 18 }}>Daily Scriptural Wisdom</h3>
+              <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: 18 }}>{t.dailyWisdomTitle}</h3>
               <button type="button" className="dd-icon-btn" onClick={() => setShowAllWisdom(false)}>
                 <X size={16} />
               </button>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-              {DAILY_VERSES_COLLECTION.map((item) => (
+              {dailyCollection.map((item) => (
                 <div key={item.id} className="dd-wisdom-card">
                   <b style={{ marginBottom: 2 }}>{item.sanskritTranslit}</b>
                   <div style={{ fontFamily: 'var(--font-devanagari)', fontSize: 12.5, color: '#7a310d', margin: '3px 0' }}>

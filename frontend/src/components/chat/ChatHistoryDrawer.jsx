@@ -1,5 +1,6 @@
 import React from 'react';
 import { X, MessageSquare, PlusCircle, Sparkles } from 'lucide-react';
+import { useLanguage } from '../../i18n/LanguageContext';
 
 export default function ChatHistoryDrawer({
   isOpen,
@@ -10,19 +11,20 @@ export default function ChatHistoryDrawer({
   onStartNewChat,
   onLoadDemoThread
 }) {
+  const { t } = useLanguage();
   if (!isOpen) return null;
 
   return (
     <div className="dd-modal-backdrop" onClick={onClose}>
       <div className="dd-modal-sheet" onClick={(e) => e.stopPropagation()}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
-          <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: 18 }}>Conversations & Context</h3>
+          <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: 18 }}>{t.conversationsTitle}</h3>
           <button type="button" className="dd-icon-btn" onClick={onClose} aria-label="Close drawer">
             <X size={16} />
           </button>
         </div>
 
-        {/* New Backend Chat Creation Buttons (Preserving existing /api/chats POST logic) */}
+        {/* New Chat Creation Buttons */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 6, marginBottom: 12 }}>
           <button
             type="button"
@@ -30,7 +32,7 @@ export default function ChatHistoryDrawer({
             style={{ justifyContent: 'center', padding: '8px 6px' }}
             onClick={() => onStartNewChat('GITA')}
           >
-            <PlusCircle size={13} /> Gita Chat
+            <PlusCircle size={13} /> {t.newGitaChat}
           </button>
           <button
             type="button"
@@ -38,7 +40,7 @@ export default function ChatHistoryDrawer({
             style={{ justifyContent: 'center', padding: '8px 6px' }}
             onClick={() => onStartNewChat('RAMAYANA')}
           >
-            <PlusCircle size={13} /> Ramayana
+            <PlusCircle size={13} /> {t.newRamayanaChat}
           </button>
           <button
             type="button"
@@ -46,7 +48,7 @@ export default function ChatHistoryDrawer({
             style={{ justifyContent: 'center', padding: '8px 6px' }}
             onClick={() => onStartNewChat('MAHABHARATA')}
           >
-            <PlusCircle size={13} /> Mahabharata
+            <PlusCircle size={13} /> {t.newMahabharataChat}
           </button>
         </div>
 
@@ -56,16 +58,16 @@ export default function ChatHistoryDrawer({
           style={{ marginBottom: 14, padding: '10px 14px', fontSize: 11.5 }}
           onClick={onLoadDemoThread}
         >
-          <Sparkles size={14} /> View Reference Demo Thread (Gita 2.48)
+          <Sparkles size={14} /> {t.viewDemoThread}
         </button>
 
         <h4 style={{ fontSize: 12, color: 'var(--muted)', textTransform: 'uppercase', letterSpacing: 0.4, marginBottom: 8 }}>
-          Saved Backend Sessions ({chatHistory.length})
+          {t.savedSessionsTitle} ({chatHistory.length})
         </h4>
 
         {chatHistory.length === 0 ? (
           <p style={{ fontSize: 12, color: 'var(--muted)', padding: '8px 0' }}>
-            No previous backend sessions found. Start a new conversation above or ask a question directly.
+            {t.noSavedSessions}
           </p>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 6, maxHeight: 240, overflowY: 'auto' }}>

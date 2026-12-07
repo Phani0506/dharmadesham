@@ -1,5 +1,6 @@
 import React from 'react';
 import { User, Bell } from 'lucide-react';
+import LanguageToggle from '../common/LanguageToggle';
 
 export default function TopBar({ onProfileClick, onNotificationsClick }) {
   return (
@@ -12,6 +13,9 @@ export default function TopBar({ onProfileClick, onNotificationsClick }) {
       >
         <User size={17} strokeWidth={2} />
       </button>
+
+      <LanguageToggle />
+
       <button
         type="button"
         className="dd-icon-btn"

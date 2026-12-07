@@ -11,38 +11,57 @@ import {
   Bookmark
 } from 'lucide-react';
 import { DEMO_VERIFICATION_SAMPLES } from '../data/mockData';
+import { useLanguage } from '../i18n/LanguageContext';
+import { TE_CONTENT } from '../i18n/translations';
 
 export default function VerifyScreen({ onBack, onBookmarkItem, onShowToast }) {
+  const { lang, t } = useLanguage();
+  const isTe = lang === 'te';
   const [mode, setMode] = useState('Link');
   const [claimInput, setClaimInput] = useState('');
-  const [activeSampleReport, setActiveSampleReport] = useState(null);
+  const [activeSampleId, setActiveSampleId] = useState(null);
+
+  const localizedSamples = isTe
+    ? DEMO_VERIFICATION_SAMPLES.map((s, idx) => {
+        const teS = TE_CONTENT.verificationSamples[idx];
+        if (!teS) return s;
+        return {
+          ...s,
+          ...teS,
+          scripturalEvidence: {
+            ...s.scripturalEvidence,
+            ...(teS.scripturalEvidence || {})
+          }
+        };
+      })
+    : DEMO_VERIFICATION_SAMPLES;
+
+  const activeSampleReport = activeSampleId
+    ? localizedSamples.find((s) => s.id === activeSampleId) || null
+    : null;
 
   const placeholders = {
-    Link: 'Paste Instagram, YouTube or any video link…',
-    Upload: 'Choose a video or paste a file name (demo)…',
-    'Write Claim': 'Write or paste the claim you want to verify…'
+    Link: t.placeholderLink,
+    Upload: t.placeholderUpload,
+    'Write Claim': t.placeholderWriteClaim
   };
 
   const handleModeSwitch = (newMode) => {
     setMode(newMode);
     if (newMode === 'Upload') {
-      onShowToast('Upload interaction is a visual placeholder');
+      onShowToast(t.uploadPlaceholderToast);
     }
   };
 
   const handleVerifySubmit = () => {
     const trimmed = claimInput.trim();
     if (!trimmed) {
-      onShowToast('Add a link or claim to continue');
+      onShowToast(t.addLinkOrClaimToast);
       return;
     }
-    onShowToast('Prototype only — showing clearly labeled Demo Sample Report');
-    const matchedSample =
-      mode === 'Link' ? DEMO_VERIFICATION_SAMPLES[1] : DEMO_VERIFICATION_SAMPLES[0];
-    setActiveSampleReport({
-      ...matchedSample,
-      userSubmittedInput: trimmed
-    });
+    onShowToast(t.verifyPrototypeToast);
+    const matchedSample = mode === 'Link' ? localizedSamples[1] : localizedSamples[0];
+    setActiveSampleId(matchedSample.id);
   };
 
   return (
@@ -60,13 +79,13 @@ export default function VerifyScreen({ onBack, onBookmarkItem, onShowToast }) {
         <span className="glyph">
           <ShieldCheck size={23} />
         </span>
-        <h2>Claim Verification</h2>
+        <h2>{t.claimVerificationTitle}</h2>
       </div>
 
       <p className="dd-subtitle">
-        Paste a link, upload a video or enter a claim to
+        {t.verifySubtitleLine1}
         <br />
-        check it against our scriptures.
+        {t.verifySubtitleLine2}
       </p>
 
       {/* Original Compact Verification Panel */}
@@ -79,7 +98,7 @@ export default function VerifyScreen({ onBack, onBookmarkItem, onShowToast }) {
             className={mode === 'Link' ? 'active' : ''}
             onClick={() => handleModeSwitch('Link')}
           >
-            <ArrowUpRight size={13} /> Link
+            <ArrowUpRight size={13} /> {t.modeLink}
           </button>
           <button
             type="button"
@@ -88,7 +107,7 @@ export default function VerifyScreen({ onBack, onBookmarkItem, onShowToast }) {
             className={mode === 'Upload' ? 'active' : ''}
             onClick={() => handleModeSwitch('Upload')}
           >
-            <Upload size={13} /> Upload
+            <Upload size={13} /> {t.modeUpload}
           </button>
           <button
             type="button"
@@ -97,7 +116,7 @@ export default function VerifyScreen({ onBack, onBookmarkItem, onShowToast }) {
             className={mode === 'Write Claim' ? 'active' : ''}
             onClick={() => handleModeSwitch('Write Claim')}
           >
-            <PenTool size={13} /> Write Claim
+            <PenTool size={13} /> {t.modeWriteClaim}
           </button>
         </div>
 
@@ -111,7 +130,7 @@ export default function VerifyScreen({ onBack, onBookmarkItem, onShowToast }) {
         />
 
         <div className="dd-platforms">
-          <small>Supported Platforms</small>
+          <small>{t.supportedPlatforms}</small>
           <div className="dd-platform-row">
             <span className="dd-platform-item">
               <Play size={11} fill="currentColor" /> YouTube
@@ -130,31 +149,31 @@ export default function VerifyScreen({ onBack, onBookmarkItem, onShowToast }) {
           className="dd-primary-btn"
           onClick={handleVerifySubmit}
         >
-          Verify Claim &nbsp; →
+          {t.verifyBtn} &nbsp; →
         </button>
 
         <div className="dd-report-checklist">
-          <h3>You’ll Get a Detailed Report</h3>
+          <h3>{t.detailedReportTitle}</h3>
           <ul>
             <li>
               <span className="dd-check-mark">✓</span>
-              <span>Claim analysis (what’s being said)</span>
+              <span>{t.checklist1}</span>
             </li>
             <li>
               <span className="dd-check-mark">✓</span>
-              <span>Scriptural evidence with references</span>
+              <span>{t.checklist2}</span>
             </li>
             <li>
               <span className="dd-check-mark">✓</span>
-              <span>Context and interpretation</span>
+              <span>{t.checklist3}</span>
             </li>
             <li>
               <span className="dd-check-mark">✓</span>
-              <span>Final verdict (e.g., Supported, Misrepresented, Needs Context)</span>
+              <span>{t.checklist4}</span>
             </li>
             <li>
               <span className="dd-check-mark">✓</span>
-              <span>Shareable report</span>
+              <span>{t.checklist5}</span>
             </li>
           </ul>
         </div>
@@ -162,13 +181,13 @@ export default function VerifyScreen({ onBack, onBookmarkItem, onShowToast }) {
         {/* Quick Demo Triggers Clearly Badged as Sample Demonstrations */}
         <div style={{ marginTop: 10, paddingTop: 10, borderTop: '1px dashed #e2c6a8' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
-            <span className="dd-demo-badge">UI Demo Preview</span>
+            <span className="dd-demo-badge">{t.uiDemoPreview}</span>
             <small style={{ fontSize: 10, color: 'var(--muted)' }}>
-               Backend verification planned for Phase 1
+              {t.backendVerifyPlanned}
             </small>
           </div>
           <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-            {DEMO_VERIFICATION_SAMPLES.map((sample, i) => (
+            {localizedSamples.map((sample, i) => (
               <button
                 key={sample.id}
                 type="button"
@@ -176,10 +195,10 @@ export default function VerifyScreen({ onBack, onBookmarkItem, onShowToast }) {
                 onClick={() => {
                   setMode(sample.mode);
                   setClaimInput(sample.claimInput);
-                  setActiveSampleReport(sample);
+                  setActiveSampleId(sample.id);
                 }}
               >
-                Load Sample #{i + 1}: {sample.verdict}
+                {t.loadSamplePrefix} #{i + 1}: {sample.verdict}
               </button>
             ))}
           </div>
@@ -205,19 +224,19 @@ export default function VerifyScreen({ onBack, onBookmarkItem, onShowToast }) {
                   activeSampleReport.verdictTone === 'supported' ? '#166534' : '#92400e'
               }}
             >
-              Sample Verdict: {activeSampleReport.verdict}
+              {t.sampleVerdictLabel}: {activeSampleReport.verdict}
             </span>
           </div>
 
           <h4 style={{ fontFamily: 'var(--font-serif)', fontSize: 14.5, margin: '4px 0' }}>
-            1. Claim Analysis
+            {t.reportSection1}
           </h4>
           <p style={{ fontSize: 12, color: '#4d3322', lineHeight: 1.45, marginBottom: 8 }}>
             {activeSampleReport.claimAnalysis}
           </p>
 
           <h4 style={{ fontFamily: 'var(--font-serif)', fontSize: 14.5, margin: '6px 0 4px' }}>
-            2. Scriptural Evidence
+            {t.reportSection2}
           </h4>
           <div className="dd-verse-box" style={{ margin: '4px 0 8px' }}>
             <span className="dd-verse-ref">{activeSampleReport.scripturalEvidence.reference}</span>
@@ -226,7 +245,7 @@ export default function VerifyScreen({ onBack, onBookmarkItem, onShowToast }) {
           </div>
 
           <h4 style={{ fontFamily: 'var(--font-serif)', fontSize: 14.5, margin: '6px 0 4px' }}>
-            3. Context & Interpretation
+            {t.reportSection3}
           </h4>
           <p style={{ fontSize: 12, color: '#4d3322', lineHeight: 1.45, marginBottom: 10 }}>
             {activeSampleReport.contextAndInterpretation}
@@ -240,16 +259,16 @@ export default function VerifyScreen({ onBack, onBookmarkItem, onShowToast }) {
                 id: activeSampleReport.id,
                 type: 'report',
                 isDemo: true,
-                demoLabel: 'Sample Verification Report',
+                demoLabel: t.demoSampleBadge,
                 reference: `${activeSampleReport.verdict} — ${activeSampleReport.scripturalEvidence.reference}`,
                 sanskrit: activeSampleReport.claimInput,
                 translation: activeSampleReport.contextAndInterpretation,
                 savedAt: 'Just now'
               });
-              onShowToast('Saved sample report to Saved tab');
+              onShowToast(t.savedSampleReportToast);
             }}
           >
-            <Bookmark size={13} /> Save Sample Report
+            <Bookmark size={13} /> {t.saveSampleReport}
           </button>
         </div>
       )}

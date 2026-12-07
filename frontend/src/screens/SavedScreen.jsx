@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
 import { Bookmark, Trash2 } from 'lucide-react';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export default function SavedScreen({ savedItems, onRemoveSaved }) {
+  const { t } = useLanguage();
   const [filter, setFilter] = useState('all');
 
   const filtered = savedItems.filter((item) =>
@@ -14,16 +16,16 @@ export default function SavedScreen({ savedItems, onRemoveSaved }) {
         <span className="glyph">
           <Bookmark size={23} />
         </span>
-        <h2>Saved</h2>
+        <h2>{t.savedTitle}</h2>
       </div>
-      <p className="dd-subtitle">Your bookmarked verses, answers and reports.</p>
+      <p className="dd-subtitle">{t.savedSubtitle}</p>
 
       <div className="dd-filter-pills" role="tablist">
         {[
-          { id: 'all', label: `All (${savedItems.length})` },
-          { id: 'verse', label: 'Verses' },
-          { id: 'answer', label: 'Answers' },
-          { id: 'report', label: 'Reports' }
+          { id: 'all', label: `${t.filterAll} (${savedItems.length})` },
+          { id: 'verse', label: t.filterVerses },
+          { id: 'answer', label: t.filterAnswers },
+          { id: 'report', label: t.filterReports }
         ].map((tab) => (
           <button
             key={tab.id}
@@ -40,8 +42,8 @@ export default function SavedScreen({ savedItems, onRemoveSaved }) {
 
       {filtered.length === 0 ? (
         <div className="dd-wisdom-card">
-          <b>Nothing saved yet</b>
-          <p>Save meaningful verses and answers to revisit them here.</p>
+          <b>{t.nothingSavedTitle}</b>
+          <p>{t.nothingSavedDesc}</p>
         </div>
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
@@ -49,10 +51,10 @@ export default function SavedScreen({ savedItems, onRemoveSaved }) {
             <div key={item.id} className="dd-wisdom-card" style={{ padding: '12px 14px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
                 {item.isDemo ? (
-                  <span className="dd-demo-badge">{item.demoLabel || 'DEMO SAMPLE'}</span>
+                  <span className="dd-demo-badge">{item.demoLabel || t.demoSampleBadge}</span>
                 ) : (
                   <span className="dd-demo-badge" style={{ background: '#e0f2fe', color: '#0369a1', borderColor: '#7dd3fc' }}>
-                    Saved Session Answer
+                    {t.savedSessionAnswerBadge}
                   </span>
                 )}
                 <button
@@ -61,7 +63,7 @@ export default function SavedScreen({ savedItems, onRemoveSaved }) {
                   aria-label="Remove bookmark"
                   style={{ color: '#9c4114', display: 'inline-flex', alignItems: 'center', gap: 3, fontSize: 11 }}
                 >
-                  <Trash2 size={13} /> Remove
+                  <Trash2 size={13} /> {t.removeBtn}
                 </button>
               </div>
 

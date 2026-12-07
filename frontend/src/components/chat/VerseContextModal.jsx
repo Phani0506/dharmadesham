@@ -1,7 +1,9 @@
 import React from 'react';
 import { X } from 'lucide-react';
+import { useLanguage } from '../../i18n/LanguageContext';
 
 export default function VerseContextModal({ modalData, onClose }) {
+  const { t } = useLanguage();
   if (!modalData) return null;
 
   const { citation, mode, isDemo } = modalData;
@@ -11,9 +13,9 @@ export default function VerseContextModal({ modalData, onClose }) {
       <div className="dd-modal-sheet" onClick={(e) => e.stopPropagation()}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
           <div>
-            {isDemo && <span className="dd-demo-badge" style={{ marginBottom: 4 }}>DEMO SAMPLE</span>}
+            {isDemo && <span className="dd-demo-badge" style={{ marginBottom: 4 }}>{t.demoSampleBadge}</span>}
             <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: 18 }}>
-              {mode === 'related' ? 'Related Scriptural Verses' : citation.reference || 'Scriptural Context'}
+              {mode === 'related' ? t.relatedModalTitle : citation.reference || t.contextModalFallbackTitle}
             </h3>
           </div>
           <button type="button" className="dd-icon-btn" onClick={onClose} aria-label="Close modal">
@@ -36,10 +38,10 @@ export default function VerseContextModal({ modalData, onClose }) {
               )}
             </div>
             <h4 style={{ fontFamily: 'var(--font-serif)', fontSize: 14.5, margin: '12px 0 5px' }}>
-              Historical & Philosophical Context
+              {t.historicalContextTitle}
             </h4>
             <p style={{ fontSize: 12.5, lineHeight: 1.5, color: '#4d3322' }}>
-              {citation.fullContext || 'Context details will be populated from the canonical scripture database.'}
+              {citation.fullContext || t.contextFallbackBody}
             </p>
           </div>
         ) : (
@@ -54,7 +56,7 @@ export default function VerseContextModal({ modalData, onClose }) {
               ))
             ) : (
               <p style={{ fontSize: 12.5, color: '#6b4c35', margin: '4px 0' }}>
-                No additional secondary verses were cited for this response.
+                {t.noRelatedVerses}
               </p>
             )}
           </div>

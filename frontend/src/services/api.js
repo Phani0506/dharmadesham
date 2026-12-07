@@ -12,8 +12,18 @@
  * verdicts. Those fields are only populated if explicitly returned by the backend.
  */
 
-const CHATS_URL = '/api/chats';
-const CHAT_QUERY_URL = '/api/chat';
+import {
+  demoFetchChatSessions,
+  demoFetchChatMessages,
+  demoCreateChatSession,
+  demoSendChatQuery
+} from '../data/demoMockChat';
+
+export const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '');
+export const IS_DEMO_MODE = import.meta.env.VITE_DEMO_MODE === 'true';
+
+const CHATS_URL = `${API_BASE_URL}/api/chats`;
+const CHAT_QUERY_URL = `${API_BASE_URL}/api/chat`;
 
 function buildProvenanceLabels(rawCitation) {
   const translator = (rawCitation.translator || '').trim();
@@ -154,6 +164,9 @@ export function adaptBackendMessage(rawMsg, index = 0) {
  * Fetch saved chat sessions from GET /api/chats
  */
 export async function fetchChatSessions() {
+  if (IS_DEMO_MODE) {
+    return await demoFetchChatSessions();
+  }
   const res = await fetch(CHATS_URL);
   if (!res.ok) {
     throw new Error(`Failed to fetch chats (${res.status})`);
@@ -165,6 +178,10 @@ export async function fetchChatSessions() {
  * Fetch message history for a specific chat session from GET /api/chats/{chat_id}
  */
 export async function fetchChatMessages(chatId) {
+  if (IS_DEMO_MODE) {
+    const data = await demoFetchChatMessages(chatId);
+    return Array.isArray(data) ? data.map((m, idx) => adaptBackendMessage(m, idx)) : [];
+  }
   const res = await fetch(`${CHATS_URL}/${chatId}`);
   if (!res.ok) {
     throw new Error(`Failed to fetch chat history (${res.status})`);
@@ -177,7 +194,10 @@ export async function fetchChatMessages(chatId) {
  * Create a new chat session via POST /api/chats
  * Preserves `{ text_type: 'GITA' | 'RAMAYANA' | 'MAHABHARATA' }` contract.
  */
-export async function createChatSession(textType = 'GITA') {
+export async function createChatSession(textType = 'GITA', lang = 'en') {
+  if (IS_DEMO_MODE) {
+    return await demoCreateChatSession(textType, lang);
+  }
   const res = await fetch(CHATS_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -193,7 +213,15 @@ export async function createChatSession(textType = 'GITA') {
  * Send a user query to POST /api/chat
  * Preserves `{ query, chat_id, text_type }` request and `{ answer }` response contract.
  */
-export async function sendChatQuery({ query, chatId = null, textType = 'GITA' }) {
+export async function sendChatQuery({ query, chatId = null, textType = 'GITA', lang = 'en' }) {
+  if (IS_DEMO_MODE) {
+    const data = await demoSendChatQuery({ query, chatId, textType, lang });
+    return adaptBackendMessage({
+      role: 'bot',
+      content: data.answer,
+      ...data
+    });
+  }
   const res = await fetch(CHAT_QUERY_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

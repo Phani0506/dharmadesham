@@ -1,12 +1,14 @@
 import React from 'react';
 import { Home, MessageCircle, BookOpen, Bookmark } from 'lucide-react';
+import { useLanguage } from '../../i18n/LanguageContext';
 
 export default function BottomNav({ activeScreen, onNavigate }) {
+  const { t } = useLanguage();
   const navItems = [
-    { id: 'home', label: 'Home', icon: Home },
-    { id: 'chat', label: 'Chat', icon: MessageCircle },
-    { id: 'knowledge', label: 'Knowledge', icon: BookOpen },
-    { id: 'saved', label: 'Saved', icon: Bookmark }
+    { id: 'home', label: t.navHome, icon: Home },
+    { id: 'chat', label: t.navChat, icon: MessageCircle },
+    { id: 'knowledge', label: t.navKnowledge, icon: BookOpen },
+    { id: 'saved', label: t.navSaved, icon: Bookmark }
   ];
 
   // Keep 'knowledge' highlighted when user is inside 'verify' sub-screen
