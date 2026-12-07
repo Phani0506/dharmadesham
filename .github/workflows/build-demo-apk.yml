@@ -2,6 +2,9 @@ name: Build Dharmadesham Demo APK
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - feat/mock
 
 jobs:
   build-demo-apk:
